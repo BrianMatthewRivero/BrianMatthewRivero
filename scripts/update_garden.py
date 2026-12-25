@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
 """
-Updates garden_state.json (from live Open-Meteo Naga City weather and/or visitor
-watering actions) and renders the animated pixel-art assets/garden.svg featuring:
-  - 4 physical plant evolution stages (Seed -> Growing -> Blooming -> Golden Harvest)
-  - Both pixel mascots: Ginger Pixel Cat & Walking Saba Banana Buddy
-  - Live Naga City weather (clear, cloudy, rain, storm, windy, rainbow, typhoon)
-  - Seasonal events (Holiday fairy lights in Dec/Jan, Peñafrancia banderitas in Sept)
-  - "Last watered by @user" HUD strip
+High-detail 16-bit pixel-art GitHub Profile Garden generator (assets/garden.svg).
+
+Features:
+  - High-resolution 24x26 pixel-art plants (2.25x more pixels per sprite)
+  - 4 physical evolution stages: Sprout -> Growing -> Bloom -> Golden Harvest
+  - Detailed pixel mascots: Ginger Tabby Cat (20x16) & Walking Saba Banana Buddy (16x18)
+  - Live Naga City, PH weather via Open-Meteo (clear, cloudy, rain, storm, typhoon, rainbow, windy)
+  - 6 Automatic Calendar Holiday Themes (Asia/Manila):
+      christmas (Pasko + Filipino Parol + fairy lights + sparkle snow)
+      new_year  (Midnight gold + animated pixel fireworks)
+      valentines (Rose trim + floating pixel hearts)
+      independence (PH flag bunting + 8-ray Philippine Sun & 3 stars)
+      penafrancia (Naga City fiesta banderitas + glowing fluvial lanterns)
+      halloween (Pumpkin trim + pixel Jack-o'-Lantern + drifting pixel ghost)
+      regular   (Classic CRT phosphor greenhouse)
 
 Uses Python standard library only — zero external dependencies.
 """
@@ -35,12 +43,20 @@ def grid_to_rects(grid, palette, ox, oy, px, indent="      "):
     return "\n".join(rects)
 
 
-def detect_season(now_pht: datetime.datetime) -> str:
+def detect_holiday(now_pht: datetime.datetime) -> str:
     m, d = now_pht.month, now_pht.day
-    if m == 12 or (m == 1 and d <= 6):
-        return "holiday"
-    if m == 9 and d <= 21:
+    if (m == 12 and d == 31) or (m == 1 and d <= 3):
+        return "new_year"
+    if m == 12 and d <= 30:
+        return "christmas"
+    if m == 2 and 12 <= d <= 15:
+        return "valentines"
+    if m == 6 and 10 <= d <= 13:
+        return "independence"
+    if m == 9 and 1 <= d <= 21:
         return "penafrancia"
+    if (m == 10 and d >= 25) or (m == 11 and d <= 2):
+        return "halloween"
     return "regular"
 
 
@@ -78,7 +94,7 @@ def fetch_naga_weather(state: dict) -> None:
         f"&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m"
         f"&timezone=Asia%2FManila"
     )
-    req = urllib.request.Request(url, headers={"User-Agent": "pinakro-garden-bot/2.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "pinakro-garden-bot/3.0"})
     with urllib.request.urlopen(req, timeout=15) as resp:
         data = json.loads(resp.read().decode("utf-8"))
 
@@ -92,7 +108,7 @@ def fetch_naga_weather(state: dict) -> None:
     tod = hour_to_time_of_day(now_pht.hour)
     prev_cond = state.get("weather", {}).get("condition", "clear")
     condition = wmo_to_condition(wmo, wind_kmh, prev_cond, tod)
-    season = detect_season(now_pht)
+    holiday = detect_holiday(now_pht)
 
     state["weather"] = {
         "condition": condition,
@@ -101,11 +117,10 @@ def fetch_naga_weather(state: dict) -> None:
         "temp_c": temp_c,
         "wind_kmh": wind_kmh,
         "humidity": humidity,
-        "season": season,
+        "holiday": holiday,
         "updated_pht": now_pht.strftime("%H:%M PHT"),
     }
 
-    # Natural rain bonus: gentle hydration for all plants during Naga City rain/storm
     if condition in ("rain", "storm", "typhoon"):
         g = state.setdefault("garden", {"last_gardener": "naga-rain", "last_watered_plant": "all", "total_waters": 0})
         for p in state["plants"].values():
@@ -115,106 +130,152 @@ def fetch_naga_weather(state: dict) -> None:
 
 
 # =============================================================================
-# Pixel-art sprites
+# HIGH-RESOLUTION 24x26 PIXEL-ART SPRITES (px=4 -> 96x104px)
 # =============================================================================
-POT_PALETTE = {"K": "#05070b", "P": "#a0522d", "p": "#c87143", "r": "#6d3318"}
+POT_PALETTE = {
+    "K": "#05070b",  # crisp outline
+    "l": "#e08e5a",  # bright clay rim highlight
+    "p": "#c87143",  # light terracotta
+    "P": "#a0522d",  # rich terracotta
+    "r": "#6d3318",  # deep clay shadow
+    "s": "#3b281c",  # dark rich potting soil
+    "S": "#523828",  # soil highlight pebble
+}
+# 24x8 detailed terracotta pot with visible potting soil & rim specular
 POT_GRID = [
-    "..KKKKKKKKKKKK..",
-    "..KppppppppppK..",
-    "...KPPPPPPPPrK..",
-    "...KPPpPPPPrK...",
-    "....KPPPPPPrK...",
-    "....KKKKKKKK....",
+    "....KKKKsSSssSSsKKKK....",
+    "...KlllpppppppppppppK...",
+    "...KlpPPPPPPPPPPPPPrrK..",
+    "....KKKKKKKKKKKKKKKK....",
+    "....KPPllPPPPPPPPrrK....",
+    ".....KPPllPPPPPPrrK.....",
+    ".....KPPPllPPPPrrrK.....",
+    "......KKKKKKKKKKKK......",
 ]
 
-# Stage 1: Seed / Sprout (0-4 waters)
+# Stage 1: High-Detail Sprout (24x18)
 STAGE1_GRID = [
-    "................",
-    "................",
-    "................",
-    "................",
-    "................",
-    "................",
-    "................",
-    ".....KK..KK.....",
-    "....KGGKKGGK....",
-    ".....KKgGKK.....",
-    "......KgK.......",
-    ".....KAgAK......",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    ".......KKKK..KKKK.......",
+    "......KGGGGKKGGGGK......",
+    ".....KGGgGGKKGGgGGK.....",
+    "......KKKggKKggKKK......",
+    ".........KKgGKK.........",
+    ".........KAgAgK.........",
+    "........KKAgAgKK........",
+    ".........KKggKK.........",
 ]
 
-# Stage 2: Growing Sapling (5-11 waters)
+# Stage 2: High-Detail Growing Sapling (24x18)
 STAGE2_GRID = [
-    "................",
-    "................",
-    "................",
-    "......KKKK......",
-    ".....KAAAAK.....",
-    ".....KAGAgK.....",
-    "....KKGggGKK....",
-    "...KGGdKgKdGK...",
-    "....KKKgGKKK....",
-    ".....KKgKK......",
-    "....KGGgGGK.....",
-    ".....KKgKK......",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    ".........KKKKKK.........",
+    "........KAAaAAAK........",
+    ".......KAAaAAaAAK.......",
+    ".......KAGAAAAgAK.......",
+    "......KKGGgGGgGGKK......",
+    "....KKGGGdKggKdGGGKK....",
+    "...KGGGddKKggKKddGGGK...",
+    "....KKKK..KggK..KKKK....",
+    ".......KK.KggK.KK.......",
+    "......KGGKKggKKGGK......",
+    "......KddgKggKgddK......",
+    ".......KKKKggKKKK.......",
+    "..........KggK..........",
 ]
 
-# Floating Golden Harvest Crown Star (Stage 4: 20+ waters)
-STAR_PALETTE = {"K": "#05070b", "Y": "#facc15", "H": "#fef08a", "W": "#ffffff"}
+# High-Detail Golden Harvest Star (11x10, px=2)
+STAR_PALETTE = {"K": "#05070b", "Y": "#facc15", "H": "#fef08a", "W": "#ffffff", "D": "#ca8a04"}
 STAR_GRID = [
-    "...K...",
-    "..KHK..",
-    "KKHWHKK",
-    ".KYHYK.",
-    "..KYK..",
-    ".KY.YK.",
+    ".....K.....",
+    "....KHK....",
+    "....KWHK...",
+    "KKKKHWHKKKK",
+    ".KYHHWHHYK.",
+    "..KYHHHHK..",
+    "..KYHYYDK..",
+    ".KYYK.KDDK.",
+    ".KK.....KK.",
 ]
 
-# Mascot 1: Ginger Pixel Cat (11x9)
+# Detailed Ginger Tabby Pixel Cat (20x16, px=2 -> 40x32px)
 CAT_PALETTE = {
-    "K": "#05070b",
-    "O": "#f59e0b",
-    "L": "#fde68a",
-    "W": "#f8fafc",
-    "E": "#39d353",
-    "P": "#fb7185",
+    "K": "#05070b",  # outline
+    "O": "#f59e0b",  # ginger coat
+    "D": "#b45309",  # tabby stripes
+    "L": "#fde68a",  # soft cream highlight
+    "W": "#f8fafc",  # white bib & paws
+    "E": "#39d353",  # emerald eyes
+    "P": "#fb7185",  # pink inner ear & nose
 }
 CAT_GRID = [
-    ".K...K.....",
-    "KOK.KOK..K.",
-    "KOLOLOK.KOK",
-    "KOEOEOK..KO",
-    "KOOLOOK..KO",
-    ".KKKKOKKKO.",
-    ".KOOOWOOK..",
-    ".KWWWWWOK..",
-    ".K.K..K.K..",
+    "..KK....KK..........",
+    ".KOPK..KPOK.....KK..",
+    ".KOPKKKKPOK....KODK.",
+    ".KODODOODOK....KOOK.",
+    ".KOLLLLLLOK.....KOK.",
+    ".KOLKEKLKEK.....KDK.",
+    ".KOLLPLLLOK.....KOK.",
+    ".KOOLWWLOOK....KODK.",
+    "..KKKWWKKKKKK..KOOK.",
+    "..KODWWOOODOKKKOOK..",
+    "..KOOOWWOODOOOOOK...",
+    "..KOOOWWOOOOOOOK....",
+    "..KWWWWWOOOWWWK.....",
+    "..KWWKKWWWKKWWK.....",
+    "..KK...KK...KK......",
 ]
 
-# Mascot 2: Walking Pixel Saba Banana Buddy (8x10)
+# Detailed Walking Saba Banana Buddy (16x18, px=2 -> 32x36px)
 BUDDY_PALETTE = {
     "K": "#05070b",
+    "b": "#6b4423",
+    "g": "#4d7c0f",
     "G": "#84cc16",
+    "W": "#fefce8",
     "H": "#fef08a",
     "Y": "#facc15",
     "S": "#eab308",
     "D": "#ca8a04",
-    "E": "#0b1017",
+    "E": "#05070b",
     "P": "#fb7185",
+    "R": "#e11d48",
 }
 BUDDY_GRID = [
-    "....KK..",
-    "...KGGK.",
-    "..KHYYSK",
-    ".KHEYEYK",
-    ".KHPYYPK",
-    ".KYYYYDK",
-    "..KYYDK.",
-    "...KKK..",
-    "..K..K..",
-    ".KK..KK.",
+    "........KK......",
+    ".......KbBK.....",
+    "......KgGGK.....",
+    ".....KgWHYYK....",
+    "....KWHYYYYSK...",
+    "...KWHYYYYSSK...",
+    "..KWHYEWYYEWYK..",
+    "..KWHYYYYYYSDK..",
+    ".KKWPPYYYYPPDK..",
+    "KYYKYYYYYYSSDK..",
+    ".KK.KYYYYSSDK...",
+    "....KYYYSSDDK...",
+    ".....KYYSDDK....",
+    "......KKKKK.....",
+    ".....KK...KK....",
+    ".....K.....K....",
+    "....KRRK..KRRK..",
+    "....KKKK..KKKK..",
 ]
 
+# 5 High-Resolution 24x18 Project Plants
 PLANT_SPECS = [
     {
         "id": "framesight",
@@ -223,22 +284,29 @@ PLANT_SPECS = [
         "pcls": "plant1",
         "palette": {
             **POT_PALETTE,
-            "g": "#2ea043", "G": "#39d353", "d": "#1b5e20", "A": "#facc15",
-            "Y": "#facc15", "H": "#fef08a", "C": "#111827", "L": "#38bdf8", "W": "#ffffff",
+            "g": "#2ea043", "G": "#39d353", "d": "#1b5e20", "A": "#facc15", "a": "#fef08a",
+            "Y": "#facc15", "H": "#fef08a", "O": "#ca8a04",
+            "C": "#0f172a", "B": "#1e3a5f", "L": "#38bdf8", "I": "#bae6fd", "W": "#ffffff",
         },
         "top": [
-            ".....KKKKKK.....",
-            "...KKHYYYYHKK...",
-            "..KHYKKCCKKYHK..",
-            ".KHYKCLWWLCKYHK.",
-            ".KYYKCLCCLCKYYK.",
-            ".KHYKCCLLCCKYHK.",
-            "..KHYKKCCKKYHK..",
-            "...KKHYYYYHKK...",
-            ".....KKgKKK.....",
-            "...KKGKgKGKK....",
-            "..KGGdKgKdGGK...",
-            "...KKKdgdKKK....",
+            ".......KKKKKKKKKK.......",
+            ".....KKHHYYYYYYHHKK.....",
+            "....KHHYYOOOOOOYYHHK....",
+            "...KHYOOKKCCCCKKOOYHK...",
+            "..KHYOKCCBBBBBBCCKOYHK..",
+            "..KYYKCBLLIIIILLBCKYYK..",
+            "..KHYKCBLIWWCCILBCKYHK..",
+            "..KYYKCBLIWCBCILBCKYYK..",
+            "..KHYKCBBLLIILLBBCKYHK..",
+            "..KHYOKCCBBBBBBCCKOYHK..",
+            "...KHYOOKKCCCCKKOOYHK...",
+            "....KHHYYOOOOOOYYHHK....",
+            ".....KKHHYYYYYYHHKK.....",
+            ".......KKKKggKKKK.......",
+            "....KKKGGGKgGKGGGKKK....",
+            "...KGGGdddKggKdddGGGK...",
+            "....KKKKddKggKddKKKK....",
+            "..........KggK..........",
         ],
     },
     {
@@ -248,22 +316,29 @@ PLANT_SPECS = [
         "pcls": "plant2",
         "palette": {
             **POT_PALETTE,
-            "G": "#39d353", "g": "#238636", "d": "#14532d", "A": "#39d353",
-            "Y": "#facc15", "R": "#f85149",
+            "G": "#39d353", "g": "#238636", "L": "#86efac", "d": "#14532d",
+            "A": "#39d353", "a": "#86efac",
+            "Y": "#facc15", "H": "#fef08a", "R": "#f85149", "P": "#fda4af",
         },
         "top": [
-            "...........KK...",
-            "..........KYYK..",
-            ".......KK.KGGK..",
-            "......KYYKKGgK..",
-            "......KGGKKGgK..",
-            "...KK.KGgKKGgK..",
-            "..KRRKKGgKKGgK..",
-            "..KGGKKGgKKGgK..",
-            "..KGgKKGgKKGgK..",
-            "..KGgKKGgKKGgK..",
-            "..KGgdKGgdKGgdK.",
-            "..KKKKKKKKKKKKK.",
+            "................KKKK....",
+            "...............KHHYYK...",
+            "...............KYYYYK...",
+            "..........KKKK.KGLGgK...",
+            ".........KHHYYKKGLGgK...",
+            ".........KYYYYKKGLGgdK..",
+            ".........KGLGgKKGLGgdK..",
+            "....KKKK.KGLGgKKGLGgdK..",
+            "...KPPRRKKGLGgdKGLGgdK..",
+            "...KRRRRKKGLGgdKGLGgdK..",
+            "...KGLGgKKGLGgdKGLGgdK..",
+            "...KGLGgKKGLGgdKGLGgdK..",
+            "...KGLGgdKGLGgdKGLGgdK..",
+            "...KGLGgdKGLGgdKGLGgdK..",
+            "...KGLGgdKGLGgdKGLGgdK..",
+            "...KGggddKGggddKGggddK..",
+            "...KdddddKdddddKdddddK..",
+            "...KKKKKKKKKKKKKKKKKKK..",
         ],
     },
     {
@@ -273,22 +348,30 @@ PLANT_SPECS = [
         "pcls": "plant3",
         "palette": {
             **POT_PALETTE,
-            "T": "#6b4423", "t": "#8c5a32", "V": "#a855f7", "v": "#d8b4fe", "A": "#c084fc",
-            "G": "#39d353", "g": "#2ea043", "d": "#1b5e20",
+            "T": "#6b4423", "t": "#9c663a", "b": "#472a14",
+            "V": "#a855f7", "v": "#d8b4fe", "W": "#f3e8ff",
+            "A": "#c084fc", "a": "#f3e8ff",
+            "G": "#39d353", "g": "#2ea043", "L": "#86efac", "d": "#1b5e20",
         },
         "top": [
-            "....KKKKKKKK....",
-            "..KKGGvVVvGGKK..",
-            ".KGGGVvvvvVGGGK.",
-            ".KGgGGVVVVGGgGK.",
-            "KGGgGggGGggGgGGK",
-            "KddgggGGGGgggddK",
-            ".KKddddggddddKK.",
-            "...KKKKTTKKKK...",
-            ".....KKtTKK.....",
-            "....KKTtTTKK....",
-            "....KTtTTTtK....",
-            "...KKTTTTTTKK...",
+            "......KKKKKKKKKKKK......",
+            "....KKLLGGvVVvGGLLKK....",
+            "...KLLGGGVvWWvVGGGLLK...",
+            "..KGGgGGVVvvvvVVGGgGGK..",
+            ".KGGgGggGGVVVVGGggGgGGK.",
+            "KGGgGGvVggGGGGggVvGGgGGK",
+            "KddgggVVggGGGGggVVgggddK",
+            "KdddggggGGGGGGGGggggdddK",
+            ".KKddddggggggggggddddKK.",
+            "...KKKKKddTTTTddKKKKK...",
+            ".......KKKtTTbKKK.......",
+            "........KKtTTbKK........",
+            ".......KKtTTTbbKK.......",
+            "......KKtTTTTTbbKK......",
+            "......KtTTTTTTTbbK......",
+            ".....KKtTTTTTTTTbKK.....",
+            "....KKttTTTTTTTTbbKK....",
+            "....KKKKKKKKKKKKKKKK....",
         ],
     },
     {
@@ -298,22 +381,30 @@ PLANT_SPECS = [
         "pcls": "plant4",
         "palette": {
             **POT_PALETTE,
-            "C": "#38bdf8", "c": "#bae6fd", "M": "#2dd4bf", "m": "#14b8a6", "A": "#38bdf8",
+            "W": "#e0f2fe", "c": "#7dd3fc", "C": "#38bdf8",
+            "M": "#2dd4bf", "m": "#14b8a6",
+            "A": "#38bdf8", "a": "#bae6fd",
             "G": "#39d353", "g": "#238636", "d": "#14532d",
         },
         "top": [
-            "......KK..KK....",
-            "..KK.KcCKKcCK...",
-            ".KcCKKMCKKCMKK..",
-            ".KMCKKmCKKCmKCK.",
-            "..KMCKmGKKGmKMK.",
-            ".KKmCKmGKKGmKmK.",
-            "KcCmGKgGKKGgKmK.",
-            ".KMGgKgGKKGgGMK.",
-            "..KGGggGKKggGGK.",
-            "...KKgGGGGgKK...",
-            ".....KGGGGK.....",
-            ".....KKggKK.....",
+            ".........KK..KK.........",
+            "....KK..KcWKKWcK..KK....",
+            "...KcWK.KCCKKCCK.KWcK...",
+            "..KcCCK.KMCKKCMK.KCCcK..",
+            "..KCMCK.KmCKKCmK.KCMCK..",
+            "...KmCKKmGCKCGmKKCmK....",
+            ".KK.KmCKmGMKKMGmKCmK.KK.",
+            "KcWK.KmKmGGKKGGmKmK.KWcK",
+            "KCCKK.KmGGGKKGGGmK.KKCCK",
+            ".KCMGK.KGGgKKgGGK.KGMCK.",
+            "..KGGgKKGGgKKgGGKKgGGK..",
+            "...KGGGgGGgKKgGGgGGGK...",
+            "....KKGGggGGGGggGGKK....",
+            "......KKgGGGGGGgKK......",
+            "........KGGGGGGK........",
+            "........KKgGGgKK........",
+            ".........KggggK.........",
+            ".........KKddKK.........",
         ],
     },
     {
@@ -323,32 +414,182 @@ PLANT_SPECS = [
         "pcls": "plant5",
         "palette": {
             **POT_PALETTE,
-            "R": "#e11d48", "r": "#be123c", "H": "#fb7185", "W": "#ffe4e6", "A": "#fb7185",
-            "G": "#39d353", "g": "#2ea043", "d": "#1b5e20",
+            "W": "#fff1f2", "H": "#fda4af", "R": "#fb7185", "M": "#e11d48", "r": "#9f1239",
+            "A": "#fb7185", "a": "#fff1f2",
+            "G": "#39d353", "g": "#2ea043", "L": "#86efac", "d": "#1b5e20",
         },
         "top": [
-            ".....KKKKKK.....",
-            "...KKHHRRHHKK...",
-            "..KHWRHRRHRWHK..",
-            "..KHRRHRRHRRHK..",
-            "..KRRHHRRHHRRK..",
-            "...KRRrRRrRRK...",
-            "....KKrrrrKK....",
-            ".....KKgKKK.....",
-            "...KKGKgKGKK....",
-            "..KGGdKgKdGGK...",
-            "....KKKgdKK.....",
-            "......KgK.......",
+            ".......KKKKKKKKKK.......",
+            ".....KKHHHMMMMHHHKK.....",
+            "....KHWWRRMMMMRRWWHK....",
+            "...KHWWRMMHHHMMRRWWHK...",
+            "...KRRMMHHRRRHHMMRRK....",
+            "...KMMHHRMMMMMRRHHMK....",
+            "...KMMRRMMrrrMMRRMMK....",
+            "....KMMrMMrrrMMrMMK.....",
+            ".....KMMrrrrrrrMMK......",
+            "......KKrrrrrrrKK.......",
+            "........KKKgKKK.........",
+            ".......KKKgGKggK........",
+            "....KKLLGGKggKGGLLKK....",
+            "...KLLGGddKggKddGGLLK...",
+            "....KKKdddKggKdddKKK....",
+            "..........KggK..........",
+            ".........KKggKK.........",
+            "..........KggK..........",
         ],
     },
 ]
 
+# High-Detail Layered Volumetric Pixel Cloud (18x6)
 CLOUD_GRID = [
-    "...CCCC.....",
-    ".CCccccCC...",
-    "CccccccccCC.",
-    "CCCCCCCCCCCC",
+    ".....CCCCCC.......",
+    "...CCccccccCC.....",
+    ".CCcchhhhhhccCC...",
+    "CccchhhhhhhhcccCC.",
+    "CccccccccccccccccC",
+    ".CCCCCCCCCCCCCCCC.",
 ]
+
+# =============================================================================
+# HOLIDAY THEME DECOR SPRITES
+# =============================================================================
+# Filipino Christmas Parol (Star Lantern, 17x19 at px=3 -> 51x57px)
+PAROL_PALETTE = {
+    "K": "#05070b", "Y": "#facc15", "H": "#fef08a", "W": "#ffffff",
+    "R": "#f85149", "G": "#39d353", "C": "#38bdf8",
+}
+PAROL_GRID = [
+    "........K........",
+    ".......KYK.......",
+    "......KYHYK......",
+    ".....KYHWHY......",
+    ".KKKKYHRRHYKKKK..",
+    "..KYHHRWWWHHHYK..",
+    "...KYHRWWWRHYK...",
+    "....KYHWWWHYK....",
+    "...KYHHRRRHHYK...",
+    "..KYHYK...KYHYK..",
+    ".KYK..K...K..KYK.",
+    ".K....R...R....K.",
+    "......G...G......",
+    "......Y...Y......",
+    "......C...C......",
+    "......R...R......",
+]
+
+# Halloween Jack-o'-Lantern (14x12 at px=2 -> 28x24px)
+PUMPKIN_PALETTE = {
+    "K": "#05070b", "G": "#39d353", "g": "#1b5e20",
+    "O": "#f97316", "L": "#fb923c", "D": "#c2410c", "Y": "#fef08a", "H": "#facc15",
+}
+PUMPKIN_GRID = [
+    "......KK......",
+    ".....KGGK.....",
+    "...KKKggKKK...",
+    "..KLLOOOODDK..",
+    ".KLLOOOOOODDK.",
+    ".KLOYYOOYYODK.",
+    ".KLOYYOOYYODK.",
+    ".KLOOOYYOODDK.",
+    ".KLOYOYOYODDK.",
+    ".KLLYYYYYYDDK.",
+    "..KDDDOOODDK..",
+    "...KKKKKKKK...",
+]
+
+# Halloween Cute Drifting Ghost (12x13 at px=2 -> 24x26px)
+GHOST_PALETTE = {"K": "#334155", "W": "#f8fafc", "S": "#cbd5e1", "E": "#0f172a", "P": "#f472b6"}
+GHOST_GRID = [
+    "....KKKK....",
+    "..KKWWWWKK..",
+    ".KWWWWWWWWK.",
+    ".KWWWWWWWWK.",
+    "KWWWEWWWEWWK",
+    "KWWPWWWWPWWK",
+    "KWWWWWWWWWSK",
+    "KWWWWWWWWWSK",
+    "KWWWWWWWWWSK",
+    "KWWKWWWWKWKK",
+    "KWK.KWWK.KWK",
+    ".K...KK...K.",
+]
+
+# Valentine's Pixel Heart (9x8 at px=2)
+HEART_PALETTE = {"K": "#4c0519", "R": "#f43f5e", "P": "#fb7185", "W": "#fff1f2"}
+HEART_GRID = [
+    ".KK...KK.",
+    "KPPK.KPPK",
+    "KPWPKPRPK",
+    "KPRRRRPPK",
+    ".KRRRRPK.",
+    "..KRRPK..",
+    "...KPK...",
+    "....K....",
+]
+
+# Philippine 8-Ray Sun (15x15 at px=2)
+PHSUN_PALETTE = {"Y": "#facc15", "H": "#fef08a", "W": "#ffffff"}
+PHSUN_GRID = [
+    ".......Y.......",
+    "..Y....H....Y..",
+    "...Y...H...Y...",
+    "....Y.HHH.Y....",
+    ".....HWWWH.....",
+    "....HWWWWWH....",
+    "YHHHWYYYYYWHHHY",
+    "....HWWWWWH....",
+    ".....HWWWH.....",
+    "....Y.HHH.Y....",
+    "...Y...H...Y...",
+    "..Y....H....Y..",
+    ".......Y.......",
+]
+
+HOLIDAY_META = {
+    "christmas": {
+        "tag": "PASKO 🎄",
+        "border": "#2ea043",
+        "corner": "#f85149",
+        "tag_color": "#facc15",
+    },
+    "new_year": {
+        "tag": "NEW YEAR 🎆",
+        "border": "#facc15",
+        "corner": "#818cf8",
+        "tag_color": "#fef08a",
+    },
+    "valentines": {
+        "tag": "VALENTINES ♥",
+        "border": "#f472b6",
+        "corner": "#fb7185",
+        "tag_color": "#fda4af",
+    },
+    "independence": {
+        "tag": "KALAYAAN PH",
+        "border": "#2563eb",
+        "corner": "#facc15",
+        "tag_color": "#facc15",
+    },
+    "penafrancia": {
+        "tag": "PEÑAFRANCIA",
+        "border": "#eab308",
+        "corner": "#38bdf8",
+        "tag_color": "#facc15",
+    },
+    "halloween": {
+        "tag": "SPOOKY SZN 🎃",
+        "border": "#f97316",
+        "corner": "#a855f7",
+        "tag_color": "#fb923c",
+    },
+    "regular": {
+        "tag": "TROPICAL",
+        "border": "#2ea043",
+        "corner": "#39d353",
+        "tag_color": "#39d353",
+    },
+}
 
 SKY_THEMES = {
     "dawn": ("#1b1d36", "#58355e", "#c96c5b"),
@@ -378,11 +619,10 @@ def stage_for_waters(waters: int, max_w: int):
     return 1, "SPROUT"
 
 
-def build_seasonal_decor(season: str) -> str:
-    if season == "holiday":
-        # Twinkling pixel fairy lights draped across top greenhouse glass (Dec / Pasko!)
+def build_holiday_decor(holiday: str) -> str:
+    if holiday == "christmas":
         colors = ["#f85149", "#facc15", "#39d353", "#38bdf8", "#fb7185"]
-        lines = ['    <!-- Seasonal: Holiday Pixel Fairy Lights -->']
+        lines = ['    <!-- Holiday Theme: Pasko Fairy Lights + Filipino Parol + Snow Sparkles -->']
         lines.append('    <rect x="8" y="42" width="864" height="2" fill="#30363d" />')
         for i, bx in enumerate(range(24, 860, 44)):
             col = colors[i % len(colors)]
@@ -390,18 +630,87 @@ def build_seasonal_decor(season: str) -> str:
             drop = 44 if i % 2 == 0 else 46
             lines.append(f'    <rect x="{bx + 2}" y="42" width="2" height="{drop - 42}" fill="#484f58" />')
             lines.append(f'    <rect x="{bx}" y="{drop}" width="6" height="6" fill="{col}" class="{cls}" />')
+        # Hanging Filipino Parol star lantern!
+        parol_svg = grid_to_rects(PAROL_GRID, PAROL_PALETTE, ox=32, oy=52, px=3)
+        lines.append('    <g class="parolGlow">')
+        lines.append('      <rect x="56" y="42" width="2" height="12" fill="#facc15" />')
+        lines.append(parol_svg)
+        lines.append('    </g>')
+        # Soft drifting snow/sparkle dust
+        for i, sx in enumerate([160, 310, 465, 620, 740]):
+            lines.append(f'    <rect x="{sx}" y="{62 + (i % 3) * 14}" width="3" height="3" fill="#e2e8f0" class="snow{(i % 2) + 1}" />')
         return "\n".join(lines)
-    if season == "penafrancia":
-        # Festive Naga City Peñafrancia fiesta banderitas!
+
+    if holiday == "new_year":
+        # 3 Animated Pixel Fireworks Bursts!
+        lines = ['    <!-- Holiday Theme: New Year Pixel Fireworks -->']
+        bursts = [
+            (190, 74, "#facc15", "#fef08a", "fw1"),
+            (460, 68, "#fb7185", "#fff1f2", "fw2"),
+            (690, 76, "#38bdf8", "#bae6fd", "fw3"),
+        ]
+        for bx, by, c1, c2, cls in bursts:
+            lines.append(f'    <g class="{cls}">')
+            lines.append(f'      <rect x="{bx - 2}" y="{by - 2}" width="4" height="4" fill="#ffffff" />')
+            for dx, dy in [(-16, 0), (14, 0), (0, -16), (0, 14), (-12, -12), (10, -12), (-12, 10), (10, 10)]:
+                lines.append(f'      <rect x="{bx + dx}" y="{by + dy}" width="4" height="4" fill="{c1}" />')
+            for dx, dy in [(-8, 0), (6, 0), (0, -8), (0, 6), (-6, -6), (4, -6), (-6, 4), (4, 4)]:
+                lines.append(f'      <rect x="{bx + dx}" y="{by + dy}" width="3" height="3" fill="{c2}" />')
+            lines.append('    </g>')
+        return "\n".join(lines)
+
+    if holiday == "valentines":
+        lines = ['    <!-- Holiday Theme: Floating Pixel Hearts -->']
+        for i, (hx, hy, cls) in enumerate([(165, 86, "heart1"), (360, 72, "heart2"), (545, 92, "heart1"), (715, 76, "heart2")]):
+            lines.append(f'    <g class="{cls}">')
+            lines.append(grid_to_rects(HEART_GRID, HEART_PALETTE, ox=hx, oy=hy, px=2))
+            lines.append('    </g>')
+        return "\n".join(lines)
+
+    if holiday == "independence":
+        colors = ["#2563eb", "#e11d48", "#facc15"]
+        lines = ['    <!-- Holiday Theme: Philippine Independence Day Bunting & 8-Ray Sun -->']
+        lines.append('    <rect x="8" y="42" width="864" height="2" fill="#484f58" />')
+        for i, bx in enumerate(range(20, 860, 36)):
+            col = colors[i % 3]
+            lines.append(f'    <rect x="{bx}" y="44" width="16" height="4" fill="{col}" />')
+            lines.append(f'    <rect x="{bx + 4}" y="48" width="8" height="4" fill="{col}" />')
+            lines.append(f'    <rect x="{bx + 6}" y="52" width="4" height="4" fill="{col}" />')
+        lines.append('    <g class="sunPulse">')
+        lines.append(grid_to_rects(PHSUN_GRID, PHSUN_PALETTE, ox=42, oy=62, px=2))
+        lines.append('      <rect x="26" y="62" width="4" height="4" fill="#facc15" class="star1" />')
+        lines.append('      <rect x="82" y="62" width="4" height="4" fill="#facc15" class="star2" />')
+        lines.append('      <rect x="54" y="96" width="4" height="4" fill="#facc15" class="star1" />')
+        lines.append('    </g>')
+        return "\n".join(lines)
+
+    if holiday == "penafrancia":
         colors = ["#facc15", "#38bdf8", "#f85149", "#39d353", "#c084fc"]
-        lines = ['    <!-- Seasonal: Peñafrancia Fiesta Banderitas -->']
+        lines = ['    <!-- Holiday Theme: Naga City Peñafrancia Fiesta Banderitas & Fluvial Lanterns -->']
         lines.append('    <rect x="8" y="42" width="864" height="2" fill="#484f58" />')
         for i, bx in enumerate(range(20, 860, 36)):
             col = colors[i % len(colors)]
             lines.append(f'    <rect x="{bx}" y="44" width="16" height="4" fill="{col}" />')
             lines.append(f'    <rect x="{bx + 4}" y="48" width="8" height="4" fill="{col}" />')
             lines.append(f'    <rect x="{bx + 6}" y="52" width="4" height="4" fill="{col}" />')
+        for lx, ly, cls in [(185, 92, "heart1"), (495, 84, "heart2"), (680, 96, "heart1")]:
+            lines.append(f'    <g class="{cls}">')
+            lines.append(f'      <rect x="{lx}" y="{ly}" width="10" height="12" fill="#f59e0b" />')
+            lines.append(f'      <rect x="{lx + 2}" y="{ly + 2}" width="6" height="8" fill="#fef08a" />')
+            lines.append(f'      <rect x="{lx + 2}" y="{ly - 2}" width="6" height="2" fill="#b45309" />')
+            lines.append('    </g>')
         return "\n".join(lines)
+
+    if holiday == "halloween":
+        lines = ['    <!-- Holiday Theme: Halloween Jack-o-Lantern & Drifting Pixel Ghost -->']
+        lines.append('    <g class="ghostFloat">')
+        lines.append(grid_to_rects(GHOST_GRID, GHOST_PALETTE, ox=344, oy=74, px=2))
+        lines.append('    </g>')
+        lines.append('    <g class="parolGlow">')
+        lines.append(grid_to_rects(PUMPKIN_GRID, PUMPKIN_PALETTE, ox=340, oy=186, px=2))
+        lines.append('    </g>')
+        return "\n".join(lines)
+
     return ""
 
 
@@ -410,19 +719,13 @@ def build_sky_elements(condition: str, tod: str) -> str:
     is_stormy = condition in ("rain", "storm", "typhoon")
     is_night = tod == "night"
 
-    # Pixel Rainbow Arc (rainbow after rain!)
     if condition == "rainbow":
         bands = [
-            ("#f85149", 0),
-            ("#fb923c", 6),
-            ("#facc15", 12),
-            ("#39d353", 18),
-            ("#38bdf8", 24),
-            ("#a855f7", 30),
+            ("#f85149", 0), ("#fb923c", 6), ("#facc15", 12),
+            ("#39d353", 18), ("#38bdf8", 24), ("#a855f7", 30),
         ]
-        rb = ['    <!-- Pixel Rainbow After Rain -->', '    <g opacity="0.58">']
+        rb = ['    <!-- Pixel Rainbow After Rain -->', '    <g opacity="0.56">']
         for col, off in bands:
-            # Stepped pixel arch spanning x=180..700
             rb.append(f'      <rect x="{260 + off}" y="{66 + off}" width="{360 - off * 2}" height="6" fill="{col}" />')
             rb.append(f'      <rect x="{220 + off}" y="{72 + off}" width="46" height="6" fill="{col}" />')
             rb.append(f'      <rect x="{614 - off}" y="{72 + off}" width="46" height="6" fill="{col}" />')
@@ -433,55 +736,54 @@ def build_sky_elements(condition: str, tod: str) -> str:
         rb.append("    </g>")
         parts.append("\n".join(rb))
 
-    # Celestial body
     if is_night:
-        parts.append('''    <!-- Pixel Crescent Moon -->
+        parts.append('''    <!-- High-Detail Pixel Crescent Moon -->
     <rect x="822" y="54" width="16" height="4" fill="#fef08a" />
     <rect x="818" y="58" width="12" height="4" fill="#fef08a" />
     <rect x="814" y="62" width="12" height="12" fill="#fef08a" />
     <rect x="818" y="74" width="12" height="4" fill="#fef08a" />
     <rect x="822" y="78" width="16" height="4" fill="#fef08a" />
+    <rect x="816" y="64" width="4" height="8" fill="#ffffff" />
     <rect x="834" y="58" width="4" height="4" fill="#fde047" />
     <rect x="834" y="74" width="4" height="4" fill="#fde047" />''')
         if not is_stormy:
             parts.append('''    <!-- Twinkling Night Stars -->
-    <rect x="148" y="60" width="4" height="4" fill="#fef08a" class="star1" />
-    <rect x="276" y="74" width="4" height="4" fill="#58a6ff" class="star2" />
-    <rect x="410" y="56" width="4" height="4" fill="#fef08a" class="star2" />
-    <rect x="640" y="64" width="4" height="4" fill="#39d353" class="star1" />
-    <rect x="742" y="56" width="4" height="4" fill="#fb7185" class="star1" />''')
+    <rect x="148" y="60" width="3" height="3" fill="#fef08a" class="star1" />
+    <rect x="276" y="74" width="3" height="3" fill="#58a6ff" class="star2" />
+    <rect x="410" y="56" width="3" height="3" fill="#fef08a" class="star2" />
+    <rect x="640" y="64" width="3" height="3" fill="#39d353" class="star1" />
+    <rect x="742" y="56" width="3" height="3" fill="#fb7185" class="star1" />''')
     else:
         sun_core = "#fef08a" if tod == "day" else "#fdba74"
         sun_rim = "#facc15" if tod == "day" else "#fb923c"
-        parts.append(f'''    <!-- Pixel Sun + Animated Rays -->
+        parts.append(f'''    <!-- High-Detail Pixel Sun -->
     <g class="sunPulse">
       <rect x="814" y="58" width="20" height="20" fill="{sun_rim}" />
       <rect x="818" y="54" width="12" height="28" fill="{sun_rim}" />
       <rect x="810" y="62" width="28" height="12" fill="{sun_rim}" />
       <rect x="818" y="62" width="12" height="12" fill="{sun_core}" />
-      <rect x="822" y="48" width="4" height="4" fill="{sun_core}" />
-      <rect x="822" y="86" width="4" height="4" fill="{sun_core}" />
-      <rect x="802" y="66" width="4" height="4" fill="{sun_core}" />
-      <rect x="842" y="66" width="4" height="4" fill="{sun_core}" />
+      <rect x="820" y="64" width="6" height="6" fill="#ffffff" />
+      <rect x="822" y="46" width="4" height="5" fill="{sun_core}" />
+      <rect x="822" y="85" width="4" height="5" fill="{sun_core}" />
+      <rect x="801" y="66" width="5" height="4" fill="{sun_core}" />
+      <rect x="842" y="66" width="5" height="4" fill="{sun_core}" />
     </g>''')
 
-    # Clouds
     if is_stormy:
-        cpal = {"C": "#1e293b", "c": "#334155"}
+        cpal = {"C": "#1e293b", "c": "#334155", "h": "#475569"}
     elif tod == "day":
-        cpal = {"C": "#94a3b8", "c": "#e2e8f0"}
+        cpal = {"C": "#94a3b8", "c": "#cbd5e1", "h": "#f1f5f9"}
     elif tod in ("dawn", "sunset"):
-        cpal = {"C": "#6b4c6e", "c": "#d99b8c"}
+        cpal = {"C": "#6b4c6e", "c": "#b5767e", "h": "#f2b8a2"}
     else:
-        cpal = {"C": "#1e293b", "c": "#334155"}
+        cpal = {"C": "#1e293b", "c": "#334155", "h": "#475569"}
 
-    cloud_specs = [(40, 56, 5, "cloudA"), (470, 62, 4, "cloudB")]
+    cloud_specs = [(104, 56, 4, "cloudA"), (480, 62, 3, "cloudB")]
     if condition in ("cloudy", "rain", "storm", "typhoon"):
-        cloud_specs.extend([(230, 52, 5, "cloudB"), (640, 54, 5, "cloudA"), (360, 70, 4, "cloudA")])
+        cloud_specs.extend([(250, 52, 4, "cloudB"), (635, 54, 4, "cloudA"), (370, 72, 3, "cloudA")])
     for cx, cy, cpx, ccls in cloud_specs:
         parts.append(f'    <g class="{ccls}">\n{grid_to_rects(CLOUD_GRID, cpal, cx, cy, cpx)}\n    </g>')
 
-    # Rain streaks
     if is_stormy:
         rain_xs = [44, 96, 152, 206, 264, 326, 386, 446, 506, 566, 626, 686, 746, 806, 848]
         if condition == "rain":
@@ -490,44 +792,42 @@ def build_sky_elements(condition: str, tod: str) -> str:
         for i, rx in enumerate(rain_xs):
             rcls = f"rain{(i % 3) + 1}"
             ry = 58 + (i % 3) * 14
-            rain_lines.append(f'      <rect x="{rx}" y="{ry}" width="3" height="14" fill="#38bdf8" class="{rcls}" />')
-            rain_lines.append(f'      <rect x="{rx - 4}" y="{ry + 14}" width="3" height="10" fill="#7dd3fc" class="{rcls}" />')
+            rain_lines.append(f'      <rect x="{rx}" y="{ry}" width="2" height="12" fill="#38bdf8" class="{rcls}" />')
+            rain_lines.append(f'      <rect x="{rx - 3}" y="{ry + 12}" width="2" height="8" fill="#7dd3fc" class="{rcls}" />')
         parts.append("    <!-- Pixel Rain Streaks -->\n" + "\n".join(rain_lines))
 
-    # Lightning bolt(s)
     if condition in ("storm", "typhoon"):
         parts.append('''    <!-- Pixel Lightning Bolt -->
     <g class="lightning">
-      <rect x="444" y="66" width="12" height="8" fill="#fef08a" />
-      <rect x="436" y="74" width="12" height="8" fill="#ffffff" />
-      <rect x="428" y="82" width="16" height="8" fill="#fef08a" />
-      <rect x="440" y="90" width="16" height="8" fill="#ffffff" />
-      <rect x="436" y="98" width="12" height="8" fill="#facc15" />
-      <rect x="428" y="106" width="12" height="8" fill="#fef08a" />
-      <rect x="424" y="114" width="8" height="8" fill="#facc15" />
+      <rect x="444" y="66" width="10" height="7" fill="#fef08a" />
+      <rect x="437" y="73" width="10" height="7" fill="#ffffff" />
+      <rect x="430" y="80" width="14" height="7" fill="#fef08a" />
+      <rect x="440" y="87" width="14" height="7" fill="#ffffff" />
+      <rect x="436" y="94" width="10" height="7" fill="#facc15" />
+      <rect x="429" y="101" width="10" height="7" fill="#fef08a" />
+      <rect x="425" y="108" width="7" height="7" fill="#facc15" />
     </g>''')
     if condition == "typhoon":
         parts.append('''    <!-- Secondary Typhoon Lightning -->
     <g class="lightning2">
-      <rect x="692" y="62" width="10" height="8" fill="#fef08a" />
-      <rect x="684" y="70" width="10" height="8" fill="#ffffff" />
-      <rect x="690" y="78" width="12" height="8" fill="#facc15" />
-      <rect x="682" y="86" width="10" height="8" fill="#ffffff" />
+      <rect x="692" y="62" width="8" height="7" fill="#fef08a" />
+      <rect x="685" y="69" width="8" height="7" fill="#ffffff" />
+      <rect x="690" y="76" width="10" height="7" fill="#facc15" />
+      <rect x="683" y="83" width="8" height="7" fill="#ffffff" />
     </g>''')
 
-    # Wind gusts
     if condition in ("windy", "typhoon"):
         parts.append('''    <!-- Pixel Wind Gusts & Drifting Leaves -->
     <g class="wind1">
-      <rect x="60" y="88" width="44" height="3" fill="#7dd3fc" fill-opacity="0.75" />
-      <rect x="104" y="85" width="10" height="3" fill="#7dd3fc" fill-opacity="0.75" />
-      <rect x="180" y="120" width="6" height="4" fill="#39d353" />
-      <rect x="184" y="118" width="4" height="4" fill="#84cc16" />
+      <rect x="60" y="88" width="44" height="2" fill="#7dd3fc" fill-opacity="0.75" />
+      <rect x="104" y="86" width="10" height="2" fill="#7dd3fc" fill-opacity="0.75" />
+      <rect x="180" y="120" width="5" height="3" fill="#39d353" />
+      <rect x="184" y="118" width="3" height="3" fill="#84cc16" />
     </g>
     <g class="wind2">
-      <rect x="340" y="100" width="56" height="3" fill="#2dd4bf" fill-opacity="0.7" />
-      <rect x="520" y="136" width="6" height="4" fill="#39d353" />
-      <rect x="524" y="134" width="4" height="4" fill="#facc15" />
+      <rect x="340" y="100" width="56" height="2" fill="#2dd4bf" fill-opacity="0.7" />
+      <rect x="520" y="136" width="5" height="3" fill="#39d353" />
+      <rect x="524" y="134" width="3" height="3" fill="#facc15" />
     </g>''')
 
     return "\n".join(parts)
@@ -539,14 +839,24 @@ def render_garden_svg(state: dict) -> str:
     cond = w["condition"]
     tod = w["time_of_day"]
     temp_c = w["temp_c"]
-    season = w.get("season", "regular")
+    holiday = w.get("holiday") or w.get("season") or "regular"
+    if holiday == "holiday":
+        holiday = "christmas"
     updated_pht = w.get("updated_pht", "LIVE")
 
     last_gardener = g.get("last_gardener", "pinakro")
     last_plant = g.get("last_watered_plant", "col_lab4")
     total_waters = g.get("total_waters", sum(p["waters"] for p in state["plants"].values()))
 
+    hmeta = HOLIDAY_META.get(holiday, HOLIDAY_META["regular"])
+    border_col_main = hmeta["border"]
+    corner_col_main = hmeta["corner"]
+
     s0, s1, s2 = SKY_THEMES.get(tod, SKY_THEMES["night"])
+    if holiday == "halloween" and tod == "night":
+        s0, s1, s2 = ("#12081c", "#241136", "#2c1824")
+    elif holiday == "valentines" and tod in ("night", "sunset"):
+        s0, s1, s2 = ("#1b0b1e", "#3b1433", "#4c1d3d")
     if cond in ("storm", "typhoon"):
         s0, s1, s2 = ("#05080f", "#0d1526", "#161d29")
     elif cond == "rain" and tod == "day":
@@ -555,12 +865,13 @@ def render_garden_svg(state: dict) -> str:
     w_label, w_color = WEATHER_LABELS.get(cond, ("CLEAR", "#facc15"))
     sway_mult = 0.4 if cond == "typhoon" else (0.55 if cond == "windy" else (0.75 if cond == "storm" else 1.0))
 
+    # 5 plots across 880px width; each 24x26 sprite at px=4 is 96x104px!
     plot_centers = [96, 268, 440, 612, 784]
     card_w = 158
-    px = 5
-    sprite_w = 16 * px
-    top_y = 122
-    pot_y = top_y + 12 * px
+    px = 4
+    sprite_w = 24 * px  # 96px
+    top_y = 108         # 108 + 18*4 = 180 (pot starts at 180, pot bottom at 180 + 8*4 = 212!)
+    pot_y = top_y + 18 * px
 
     plant_blocks = []
     card_rects = []
@@ -590,19 +901,18 @@ def render_garden_svg(state: dict) -> str:
 
         crown_svg = ""
         if stage == 4:
-            # Golden Harvest floating star crown & golden aura sparkles!
-            star_svg = grid_to_rects(STAR_GRID, STAR_PALETTE, ox=cx - 10, oy=top_y - 24, px=3)
+            star_svg = grid_to_rects(STAR_GRID, STAR_PALETTE, ox=cx - 11, oy=top_y - 22, px=2)
             crown_svg = f'''    <g class="harvestCrown">
 {star_svg}
-      <rect x="{cx - 32}" y="{top_y + 8}" width="4" height="4" fill="#fef08a" class="star1" />
-      <rect x="{cx + 28}" y="{top_y + 14}" width="4" height="4" fill="#facc15" class="star2" />
+      <rect x="{cx - 34}" y="{top_y + 6}" width="3" height="3" fill="#fef08a" class="star1" />
+      <rect x="{cx + 31}" y="{top_y + 12}" width="3" height="3" fill="#facc15" class="star2" />
     </g>'''
 
-        plant_blocks.append(f'''    <!-- PLANT {idx+1}: {pid} (Stage {stage}: {stage_label}) -->
-    <rect x="{cx - 30}" y="210" width="60" height="6" fill="#05070b" fill-opacity="0.65" />
+        plant_blocks.append(f'''    <!-- PLANT {idx+1}: {pid} (24x26 High-Detail, Stage {stage}) -->
+    <rect x="{cx - 34}" y="210" width="68" height="6" fill="#05070b" fill-opacity="0.65" />
     <g class="drop{idx+1}" fill="#38bdf8">
-      <rect x="{cx - 6}" y="76" width="4" height="8" />
-      <rect x="{cx + 8}" y="84" width="4" height="6" />
+      <rect x="{cx - 6}" y="72" width="3" height="7" />
+      <rect x="{cx + 8}" y="80" width="3" height="5" />
     </g>
 {crown_svg}
     <g class="{spec['pcls']}">
@@ -619,20 +929,27 @@ def render_garden_svg(state: dict) -> str:
         card_labels.append(f'''  <text x="{cx}" y="250" text-anchor="middle" class="mono" font-size="12" font-weight="800" fill="{spec['color']}">{pid}</text>
   <text x="{cx}" y="267" text-anchor="middle" class="mono" font-size="10.5" fill="{sub_color}">{stage_label} · {waters}/{max_w}</text>''')
 
-    # Both mascots on the greenhouse floor!
-    cat_svg = grid_to_rects(CAT_GRID, CAT_PALETTE, ox=164, oy=186, px=3)
-    buddy_svg = grid_to_rects(BUDDY_GRID, BUDDY_PALETTE, ox=514, oy=183, px=3)
+    # Subtle pixel grass tufts along the greenhouse bench edge!
+    grass_tufts = []
+    for gx in [24, 152, 214, 336, 384, 502, 552, 676, 724, 848]:
+        grass_tufts.append(f'    <rect x="{gx}" y="206" width="2" height="6" fill="#2ea043" />')
+        grass_tufts.append(f'    <rect x="{gx + 3}" y="208" width="2" height="4" fill="#39d353" />')
+        grass_tufts.append(f'    <rect x="{gx - 3}" y="209" width="2" height="3" fill="#238636" />')
+
+    # Detailed Mascots (px=2) positioned cleanly between pots!
+    cat_svg = grid_to_rects(CAT_GRID, CAT_PALETTE, ox=160, oy=182, px=2)
+    buddy_svg = grid_to_rects(BUDDY_GRID, BUDDY_PALETTE, ox=508, oy=176, px=2)
 
     sky_elements = build_sky_elements(cond, tod)
-    seasonal_decor = build_seasonal_decor(season)
+    holiday_decor = build_holiday_decor(holiday)
 
     fireflies = ""
     if tod in ("night", "sunset") and cond not in ("storm", "typhoon"):
         fireflies = '''    <!-- Fireflies -->
-    <rect x="178" y="138" width="5" height="5" fill="#facc15" class="fly1" />
-    <rect x="354" y="124" width="5" height="5" fill="#39d353" class="fly2" />
-    <rect x="526" y="142" width="5" height="5" fill="#38bdf8" class="fly3" />
-    <rect x="698" y="128" width="5" height="5" fill="#fb7185" class="fly4" />'''
+    <rect x="178" y="138" width="4" height="4" fill="#facc15" class="fly1" />
+    <rect x="354" y="124" width="4" height="4" fill="#39d353" class="fly2" />
+    <rect x="526" y="142" width="4" height="4" fill="#38bdf8" class="fly3" />
+    <rect x="698" y="128" width="4" height="4" fill="#fb7185" class="fly4" />'''
 
     flash_overlay = (
         '  <rect x="4" y="38" width="872" height="174" fill="#ffffff" class="skyFlash" pointer-events="none" />'
@@ -641,10 +958,9 @@ def render_garden_svg(state: dict) -> str:
     )
 
     hud_text = f"[NAGA {temp_c}°C · {w_label} · {tod.upper()}]"
-    season_tag = "PASKO LIGHTS" if season == "holiday" else ("PEÑAFRANCIA" if season == "penafrancia" else "TROPICAL")
     hud_class = "mono typhoonBlink" if cond == "typhoon" else "mono"
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="pinakro's Live Weather Pixel Project Garden — Naga City {temp_c}C {w_label}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="pinakro's Live Weather &amp; Holiday Pixel Project Garden — Naga City {temp_c}C {w_label}">
   <defs>
     <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="{s0}" />
@@ -653,11 +969,12 @@ def render_garden_svg(state: dict) -> str:
     </linearGradient>
     <pattern id="soilDots" width="16" height="16" patternUnits="userSpaceOnUse">
       <rect width="16" height="16" fill="#18221e" />
-      <rect x="2" y="4" width="4" height="4" fill="#1f2e28" />
-      <rect x="10" y="10" width="4" height="4" fill="#111916" />
+      <rect x="2" y="4" width="3" height="3" fill="#1f2e28" />
+      <rect x="10" y="10" width="3" height="3" fill="#111916" />
+      <rect x="6" y="12" width="2" height="2" fill="#23332c" />
     </pattern>
     <pattern id="glassGrid" width="44" height="44" patternUnits="userSpaceOnUse">
-      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#39d353" stroke-opacity="0.06" stroke-width="1" />
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="{border_col_main}" stroke-opacity="0.07" stroke-width="1" />
     </pattern>
     <style>
       .mono {{
@@ -668,22 +985,26 @@ def render_garden_svg(state: dict) -> str:
       @keyframes sway3 {{ 0%, 100% {{ transform: translate(0px, 0px); }} 50% {{ transform: translate(-2px, -2px); }} }}
       @keyframes sway4 {{ 0%, 100% {{ transform: translate(0px, 0px); }} 33% {{ transform: translate(2px, -2px); }} 66% {{ transform: translate(-2px, -3px); }} }}
       @keyframes sway5 {{ 0%, 100% {{ transform: translate(0px, 0px); }} 50% {{ transform: translate(2px, -3px); }} }}
-      @keyframes cloudDrift {{ 0% {{ transform: translateX(-30px); }} 50% {{ transform: translateX(45px); }} 100% {{ transform: translateX(-30px); }} }}
+      @keyframes cloudDrift {{ 0% {{ transform: translateX(-28px); }} 50% {{ transform: translateX(42px); }} 100% {{ transform: translateX(-28px); }} }}
       @keyframes fireflyA {{ 0%, 100% {{ transform: translate(0px, 0px); opacity: 0.95; }} 50% {{ transform: translate(18px, -14px); opacity: 0.25; }} }}
       @keyframes fireflyB {{ 0%, 100% {{ transform: translate(0px, 0px); opacity: 0.3; }} 50% {{ transform: translate(-16px, -10px); opacity: 1; }} }}
-      @keyframes dropFall {{ 0% {{ transform: translateY(0px); opacity: 0; }} 15% {{ opacity: 0.95; }} 80% {{ opacity: 0.9; }} 100% {{ transform: translateY(44px); opacity: 0; }} }}
+      @keyframes dropFall {{ 0% {{ transform: translateY(0px); opacity: 0; }} 15% {{ opacity: 0.95; }} 80% {{ opacity: 0.9; }} 100% {{ transform: translateY(42px); opacity: 0; }} }}
       @keyframes rainFall {{ 0% {{ transform: translate(14px, -20px); opacity: 0; }} 15% {{ opacity: 0.85; }} 85% {{ opacity: 0.8; }} 100% {{ transform: translate(-18px, 130px); opacity: 0; }} }}
       @keyframes lightningFlash {{ 0%, 84%, 100% {{ opacity: 0; }} 86%, 89% {{ opacity: 1; }} 90% {{ opacity: 0.15; }} 92%, 94% {{ opacity: 0.95; }} }}
       @keyframes skyFlashAnim {{ 0%, 84%, 100% {{ opacity: 0; }} 86%, 89% {{ opacity: 0.2; }} 92%, 94% {{ opacity: 0.12; }} }}
       @keyframes windSweep {{ 0% {{ transform: translateX(-80px); opacity: 0; }} 20% {{ opacity: 0.9; }} 80% {{ opacity: 0.8; }} 100% {{ transform: translateX(260px); opacity: 0; }} }}
       @keyframes sunGlow {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.82; }} }}
-      @keyframes starBlink {{ 0%, 100% {{ opacity: 0.9; }} 50% {{ opacity: 0.2; }} }}
+      @keyframes starBlink {{ 0%, 100% {{ opacity: 0.95; }} 50% {{ opacity: 0.2; }} }}
       @keyframes crownBob {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-4px); }} }}
-      @keyframes catProwl {{ 0%, 100% {{ transform: translate(0px, 0px); }} 25% {{ transform: translate(12px, -2px); }} 50% {{ transform: translate(24px, 0px); }} 75% {{ transform: translate(12px, -2px); }} }}
-      @keyframes buddyWaddle {{ 0%, 100% {{ transform: translate(0px, 0px); }} 20% {{ transform: translate(34px, -3px); }} 40% {{ transform: translate(68px, 0px); }} 50% {{ transform: translate(170px, -2px); }} 75% {{ transform: translate(110px, -3px); }} 90% {{ transform: translate(28px, 0px); }} }}
+      @keyframes catProwl {{ 0%, 100% {{ transform: translate(0px, 0px); }} 25% {{ transform: translate(10px, -2px); }} 50% {{ transform: translate(20px, 0px); }} 75% {{ transform: translate(10px, -2px); }} }}
+      @keyframes buddyWaddle {{ 0%, 100% {{ transform: translate(0px, 0px); }} 25% {{ transform: translate(16px, -3px); }} 50% {{ transform: translate(32px, 0px); }} 75% {{ transform: translate(16px, -3px); }} }}
       @keyframes bulbFlashA {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0.35; }} }}
       @keyframes bulbFlashB {{ 0%, 49% {{ opacity: 0.35; }} 50%, 100% {{ opacity: 1; }} }}
       @keyframes alertPulse {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0.45; }} }}
+      @keyframes snowDrift {{ 0% {{ transform: translate(0px, 0px); opacity: 0; }} 20% {{ opacity: 0.85; }} 85% {{ opacity: 0.7; }} 100% {{ transform: translate(12px, 110px); opacity: 0; }} }}
+      @keyframes fwBurst {{ 0%, 100% {{ opacity: 0; transform: scale(0.92); }} 25%, 65% {{ opacity: 1; transform: scale(1); }} 85% {{ opacity: 0.2; }} }}
+      @keyframes heartRise {{ 0% {{ transform: translateY(18px); opacity: 0; }} 20% {{ opacity: 0.95; }} 80% {{ opacity: 0.85; }} 100% {{ transform: translateY(-28px); opacity: 0; }} }}
+      @keyframes ghostDrift {{ 0%, 100% {{ transform: translate(0px, 0px); opacity: 0.9; }} 50% {{ transform: translate(22px, -10px); opacity: 0.65; }} }}
 
       .plant1 {{ animation: sway1 {2.8 * sway_mult:.2f}s steps(2, end) infinite; }}
       .plant2 {{ animation: sway2 {3.2 * sway_mult:.2f}s steps(2, end) infinite 0.4s; }}
@@ -710,13 +1031,22 @@ def render_garden_svg(state: dict) -> str:
       .wind1 {{ animation: windSweep 2.4s linear infinite; }}
       .wind2 {{ animation: windSweep 3.0s linear infinite 1.1s; }}
       .sunPulse {{ animation: sunGlow 3s steps(2, end) infinite; }}
+      .parolGlow {{ animation: sunGlow 2.2s steps(2, end) infinite; }}
       .star1 {{ animation: starBlink 2.2s steps(2, end) infinite; }}
       .star2 {{ animation: starBlink 3.1s steps(2, end) infinite 1s; }}
       .harvestCrown {{ animation: crownBob 2.0s steps(2, end) infinite; }}
       .catMascot {{ animation: catProwl 6.4s steps(6, end) infinite; }}
-      .bananaBuddy {{ animation: buddyWaddle 10.5s steps(12, end) infinite; }}
+      .bananaBuddy {{ animation: buddyWaddle 5.6s steps(6, end) infinite; }}
       .bulbA {{ animation: bulbFlashA 1.6s steps(1, end) infinite; }}
       .bulbB {{ animation: bulbFlashB 1.6s steps(1, end) infinite; }}
+      .snow1 {{ animation: snowDrift 5.2s linear infinite; }}
+      .snow2 {{ animation: snowDrift 6.4s linear infinite 2.1s; }}
+      .fw1 {{ animation: fwBurst 2.4s steps(3, end) infinite; transform-box: fill-box; transform-origin: center; }}
+      .fw2 {{ animation: fwBurst 2.8s steps(3, end) infinite 0.8s; transform-box: fill-box; transform-origin: center; }}
+      .fw3 {{ animation: fwBurst 3.0s steps(3, end) infinite 1.5s; transform-box: fill-box; transform-origin: center; }}
+      .heart1 {{ animation: heartRise 3.8s linear infinite; }}
+      .heart2 {{ animation: heartRise 4.4s linear infinite 1.6s; }}
+      .ghostFloat {{ animation: ghostDrift 4.8s ease-in-out infinite; }}
       .typhoonBlink {{ animation: alertPulse 1.0s steps(1, end) infinite; }}
     </style>
   </defs>
@@ -725,28 +1055,30 @@ def render_garden_svg(state: dict) -> str:
   <rect x="4" y="38" width="872" height="174" fill="url(#glassGrid)" />
 
   <g shape-rendering="crispEdges">
-    <rect x="8" y="0" width="864" height="4" fill="#2ea043" />
-    <rect x="8" y="336" width="864" height="4" fill="#2ea043" />
-    <rect x="0" y="8" width="4" height="324" fill="#2ea043" />
-    <rect x="876" y="8" width="4" height="324" fill="#2ea043" />
-    <rect x="4" y="4" width="4" height="4" fill="#39d353" />
-    <rect x="872" y="4" width="4" height="4" fill="#39d353" />
-    <rect x="4" y="332" width="4" height="4" fill="#39d353" />
-    <rect x="872" y="332" width="4" height="4" fill="#39d353" />
+    <!-- Holiday-Themed Pixel Frame -->
+    <rect x="8" y="0" width="864" height="4" fill="{border_col_main}" />
+    <rect x="8" y="336" width="864" height="4" fill="{border_col_main}" />
+    <rect x="0" y="8" width="4" height="324" fill="{border_col_main}" />
+    <rect x="876" y="8" width="4" height="324" fill="{border_col_main}" />
+    <rect x="4" y="4" width="4" height="4" fill="{corner_col_main}" />
+    <rect x="872" y="4" width="4" height="4" fill="{corner_col_main}" />
+    <rect x="4" y="332" width="4" height="4" fill="{corner_col_main}" />
+    <rect x="872" y="332" width="4" height="4" fill="{corner_col_main}" />
 
     <rect x="4" y="4" width="872" height="32" fill="#131c24" />
-    <rect x="4" y="36" width="872" height="2" fill="#2ea043" />
+    <rect x="4" y="36" width="872" height="2" fill="{border_col_main}" />
     <rect x="18" y="14" width="12" height="12" fill="#f85149" />
     <rect x="38" y="14" width="12" height="12" fill="#facc15" />
     <rect x="58" y="14" width="12" height="12" fill="#39d353" />
 
 {sky_elements}
-{seasonal_decor}
+{holiday_decor}
 
-    <!-- Greenhouse Bench -->
-    <rect x="4" y="210" width="872" height="6" fill="#39d353" fill-opacity="0.35" />
+    <!-- Greenhouse Bench + Pixel Grass Tufts -->
+    <rect x="4" y="210" width="872" height="6" fill="{border_col_main}" fill-opacity="0.35" />
     <rect x="4" y="216" width="872" height="90" fill="url(#soilDots)" />
-    <rect x="4" y="216" width="872" height="4" fill="#238636" />
+    <rect x="4" y="216" width="872" height="4" fill="{border_col_main}" />
+{chr(10).join(grass_tufts)}
 
     <!-- Bottom Gardener Telemetry Strip -->
     <rect x="4" y="306" width="872" height="30" fill="#0b1017" />
@@ -754,12 +1086,12 @@ def render_garden_svg(state: dict) -> str:
 
 {chr(10).join(plant_blocks)}
 
-    <!-- Mascot 1: Ginger Pixel Cat patrolling between framesight & meridian -->
+    <!-- Detailed Mascot 1: Ginger Tabby Pixel Cat -->
     <g class="catMascot">
 {cat_svg}
     </g>
 
-    <!-- Mascot 2: Walking Pixel Saba Banana Buddy -->
+    <!-- Detailed Mascot 2: Walking Saba Banana Buddy -->
     <g class="bananaBuddy">
 {buddy_svg}
     </g>
@@ -779,17 +1111,20 @@ def render_garden_svg(state: dict) -> str:
   <!-- Bottom HUD Strip Text -->
   <text x="20" y="325" class="mono" font-size="11.5" fill="#8b949e"><tspan fill="#39d353">&gt; LAST GARDENER:</tspan> <tspan fill="#e6edf3" font-weight="700">@{last_gardener}</tspan> ({last_plant})</text>
   <text x="480" y="325" text-anchor="middle" class="mono" font-size="11.5" fill="#38bdf8">💧 TOTAL WATERS: {total_waters}</text>
-  <text x="860" y="325" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#facc15">[SEASON: {season_tag}]</text>
+  <text x="860" y="325" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="{hmeta['tag_color']}">[THEME: {hmeta['tag']}]</text>
 </svg>
 '''
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Update and render pinakro's pixel project garden SVG.")
-    parser.add_argument("--fetch-weather", action="store_true", help="Fetch live Naga City weather via Open-Meteo")
+    parser = argparse.ArgumentParser(description="Update and render pinakro's high-detail pixel project garden SVG.")
+    parser.add_argument("--fetch-weather", action="store_true", help="Fetch live Naga City weather & calendar holiday")
     parser.add_argument("--weather", choices=["clear", "cloudy", "rain", "storm", "typhoon", "rainbow", "windy"])
     parser.add_argument("--time", dest="time_of_day", choices=["dawn", "day", "sunset", "night"])
-    parser.add_argument("--season", choices=["regular", "holiday", "penafrancia"])
+    parser.add_argument(
+        "--holiday",
+        choices=["regular", "christmas", "new_year", "valentines", "independence", "penafrancia", "halloween"],
+    )
     parser.add_argument("--temp", type=int)
     parser.add_argument("--water", help="Plant ID to water")
     parser.add_argument("--gardener", default="pinakro", help="GitHub username who watered the plant")
@@ -804,8 +1139,8 @@ def main():
         state["weather"]["condition"] = args.weather
     if args.time_of_day:
         state["weather"]["time_of_day"] = args.time_of_day
-    if args.season:
-        state["weather"]["season"] = args.season
+    if args.holiday:
+        state["weather"]["holiday"] = args.holiday
     if args.temp is not None:
         state["weather"]["temp_c"] = args.temp
     if args.water and args.water in state["plants"]:
@@ -826,8 +1161,8 @@ def main():
         f.write(svg)
 
     print(
-        f"Rendered garden.svg -> {state['weather']['temp_c']}C "
-        f"{state['weather']['condition']} ({state['weather']['time_of_day']}, season={state['weather'].get('season')})"
+        f"Rendered high-detail garden.svg -> {state['weather']['temp_c']}C "
+        f"{state['weather']['condition']} ({state['weather']['time_of_day']}, holiday={state['weather'].get('holiday')})"
     )
 
 

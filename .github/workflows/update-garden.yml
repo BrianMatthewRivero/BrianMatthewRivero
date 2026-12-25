@@ -16,8 +16,8 @@ on:
         description: "Optional time-of-day override (dawn, day, sunset, night)"
         required: false
         default: ""
-      season:
-        description: "Optional season override (regular, holiday, penafrancia)"
+      holiday:
+        description: "Optional holiday theme override (regular, christmas, new_year, valentines, independence, penafrancia, halloween)"
         required: false
         default: ""
 
@@ -46,7 +46,7 @@ jobs:
           ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
           INPUT_WEATHER: ${{ github.event.inputs.weather }}
           INPUT_TIME: ${{ github.event.inputs.time_of_day }}
-          INPUT_SEASON: ${{ github.event.inputs.season }}
+          INPUT_HOLIDAY: ${{ github.event.inputs.holiday }}
         run: |
           ACTION_KIND=""
           TARGET=""
@@ -68,8 +68,8 @@ jobs:
           if [ -n "$INPUT_TIME" ]; then
             GARDEN_ARGS+=(--time "$INPUT_TIME")
           fi
-          if [ -n "$INPUT_SEASON" ]; then
-            GARDEN_ARGS+=(--season "$INPUT_SEASON")
+          if [ -n "$INPUT_HOLIDAY" ]; then
+            GARDEN_ARGS+=(--holiday "$INPUT_HOLIDAY")
           fi
 
           python3 scripts/update_garden.py "${GARDEN_ARGS[@]}"

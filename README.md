@@ -28,7 +28,7 @@
 </p>
 
 <p align="center">
-  <sub>🌦️ Synced live with <strong>Naga City, PH</strong> weather, seasonal events &amp; time-of-day every 2 hours (rain auto-waters the plants!). Plants evolve from <strong>Sprout → Growing → Bloom → ★ Harvest</strong> as visitors water them.</sub>
+  <sub>🌦️ Synced live with <strong>Naga City, PH</strong> weather, calendar holiday themes (Pasko, New Year, Valentine's, Kalayaan, Peñafrancia &amp; Halloween), and time-of-day every 2 hours. Plants evolve from <strong>Sprout → Growing → Bloom → ★ Harvest</strong> as visitors water them!</sub>
 </p>
 
 <details>
