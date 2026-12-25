@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 44" width="880" height="44" role="img" aria-label="tmux status bar footer">
+  <defs>
+    <style>
+      .mono {
+        font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+      @keyframes pulse {
+        0%, 100% { fill: #39d353; }
+        50% { fill: #facc15; }
+      }
+      .led { animation: pulse 2s steps(2, end) infinite; }
+    </style>
+  </defs>
+
+  <g shape-rendering="crispEdges">
+    <rect x="0" y="4" width="880" height="36" fill="#0d1117" />
+    <rect x="4" y="0" width="872" height="4" fill="#2ea043" />
+    <rect x="4" y="40" width="872" height="4" fill="#2ea043" />
+    <rect x="0" y="4" width="4" height="36" fill="#2ea043" />
+    <rect x="876" y="4" width="4" height="36" fill="#2ea043" />
+
+    <rect x="4" y="4" width="124" height="36" fill="#238636" />
+    <rect x="128" y="10" width="6" height="24" fill="#238636" />
+    <rect x="134" y="16" width="6" height="12" fill="#238636" />
+
+    <rect x="150" y="8" width="106" height="28" fill="#161b22" stroke="#39d353" stroke-width="2" />
+
+    <rect x="728" y="4" width="148" height="36" fill="#131c24" />
+    <rect x="726" y="4" width="2" height="36" fill="#2ea043" />
+    <rect x="738" y="18" width="8" height="8" class="led" />
+  </g>
+
+  <text x="66" y="27" text-anchor="middle" class="mono" font-size="12" font-weight="800" fill="#0b1017">[0] pinakro</text>
+  <text x="203" y="26" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#facc15">1:framesight*</text>
+  <text x="306" y="26" text-anchor="middle" class="mono" font-size="11.5" fill="#8b949e">2:meridian</text>
+  <text x="414" y="26" text-anchor="middle" class="mono" font-size="11.5" fill="#8b949e">3:vantageBase</text>
+  <text x="548" y="26" text-anchor="middle" class="mono" font-size="11.5" fill="#8b949e">4:acousticmanifold</text>
+  <text x="674" y="26" text-anchor="middle" class="mono" font-size="11.5" fill="#fb7185">5:col_lab4</text>
+  <text x="812" y="26" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#39d353">AdNU // ABB</text>
+</svg>

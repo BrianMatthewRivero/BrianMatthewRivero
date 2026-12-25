@@ -1,0 +1,38 @@
+{
+  "location": {
+    "name": "Naga City, PH",
+    "latitude": 13.6218,
+    "longitude": 123.1948,
+    "timezone": "Asia/Manila"
+  },
+  "weather": {
+    "condition": "rain",
+    "time_of_day": "day",
+    "temp_c": 31,
+    "wind_kmh": 13,
+    "humidity": 61,
+    "updated_pht": "11:59 PHT"
+  },
+  "plants": {
+    "framesight": {
+      "waters": 15,
+      "max_waters": 20
+    },
+    "meridian": {
+      "waters": 17,
+      "max_waters": 20
+    },
+    "vantageBase": {
+      "waters": 12,
+      "max_waters": 20
+    },
+    "acousticmanifold": {
+      "waters": 13,
+      "max_waters": 20
+    },
+    "col_lab4": {
+      "waters": 19,
+      "max_waters": 20
+    }
+  }
+}
