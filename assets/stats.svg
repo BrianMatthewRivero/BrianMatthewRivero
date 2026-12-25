@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" width="880" height="220" role="img" aria-label="pinakro Terminal Telemetry &amp; Language Stack">
+  <defs>
+    <pattern id="sGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#39d353" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+    <style>
+      .mono {
+        font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+      @keyframes blinkLed { 0%, 49% { fill: #39d353; } 50%, 100% { fill: #38bdf8; } }
+      .led { animation: blinkLed 2s steps(1, end) infinite; }
+    </style>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="212" fill="#0b1017" />
+  <rect x="4" y="4" width="872" height="212" fill="url(#sGrid)" />
+
+  <g shape-rendering="crispEdges">
+    <!-- Pixel Border -->
+    <rect x="8" y="0" width="864" height="4" fill="#2ea043" />
+    <rect x="8" y="216" width="864" height="4" fill="#2ea043" />
+    <rect x="0" y="8" width="4" height="204" fill="#2ea043" />
+    <rect x="876" y="8" width="4" height="204" fill="#2ea043" />
+    <rect x="4" y="4" width="4" height="4" fill="#39d353" />
+    <rect x="872" y="4" width="4" height="4" fill="#39d353" />
+    <rect x="4" y="212" width="4" height="4" fill="#39d353" />
+    <rect x="872" y="212" width="4" height="4" fill="#39d353" />
+
+    <!-- Title Bar -->
+    <rect x="4" y="4" width="872" height="32" fill="#131c24" />
+    <rect x="4" y="36" width="872" height="2" fill="#2ea043" />
+    <rect x="18" y="14" width="12" height="12" fill="#f85149" />
+    <rect x="38" y="14" width="12" height="12" fill="#facc15" />
+    <rect x="58" y="14" width="12" height="12" fill="#39d353" />
+    <rect x="708" y="16" width="8" height="8" class="led" />
+
+    <!-- Vertical Divider -->
+    <rect x="434" y="50" width="2" height="154" fill="#21262d" />
+
+    <!-- 4 Mini Metric Boxes (Left Panel) -->
+    <rect x="28" y="54" width="90" height="52" fill="#0d1117" stroke="#238636" stroke-width="2" />
+    <rect x="126" y="54" width="90" height="52" fill="#0d1117" stroke="#facc15" stroke-width="2" />
+    <rect x="224" y="54" width="90" height="52" fill="#0d1117" stroke="#38bdf8" stroke-width="2" />
+    <rect x="322" y="54" width="90" height="52" fill="#0d1117" stroke="#fb7185" stroke-width="2" />
+
+    <!-- Pixel Pulse Baseline & Bars -->
+    <rect x="28" y="196" width="384" height="2" fill="#21262d" />
+    <rect x="30" y="190" width="16" height="4" fill="#238636" />
+    <rect x="30" y="184" width="16" height="4" fill="#238636" />
+    <rect x="54" y="190" width="16" height="4" fill="#238636" />
+    <rect x="54" y="184" width="16" height="4" fill="#238636" />
+    <rect x="54" y="178" width="16" height="4" fill="#238636" />
+    <rect x="78" y="190" width="16" height="4" fill="#238636" />
+    <rect x="78" y="184" width="16" height="4" fill="#238636" />
+    <rect x="102" y="190" width="16" height="4" fill="#238636" />
+    <rect x="102" y="184" width="16" height="4" fill="#238636" />
+    <rect x="102" y="178" width="16" height="4" fill="#238636" />
+    <rect x="102" y="172" width="16" height="4" fill="#238636" />
+    <rect x="126" y="190" width="16" height="4" fill="#238636" />
+    <rect x="126" y="184" width="16" height="4" fill="#238636" />
+    <rect x="126" y="178" width="16" height="4" fill="#238636" />
+    <rect x="126" y="172" width="16" height="4" fill="#238636" />
+    <rect x="126" y="166" width="16" height="4" fill="#39d353" />
+    <rect x="126" y="160" width="16" height="4" fill="#39d353" />
+    <rect x="150" y="190" width="16" height="4" fill="#238636" />
+    <rect x="150" y="184" width="16" height="4" fill="#238636" />
+    <rect x="150" y="178" width="16" height="4" fill="#238636" />
+    <rect x="174" y="190" width="16" height="4" fill="#238636" />
+    <rect x="174" y="184" width="16" height="4" fill="#238636" />
+    <rect x="174" y="178" width="16" height="4" fill="#238636" />
+    <rect x="174" y="172" width="16" height="4" fill="#238636" />
+    <rect x="174" y="166" width="16" height="4" fill="#39d353" />
+    <rect x="198" y="190" width="16" height="4" fill="#238636" />
+    <rect x="198" y="184" width="16" height="4" fill="#238636" />
+    <rect x="198" y="178" width="16" height="4" fill="#238636" />
+    <rect x="198" y="172" width="16" height="4" fill="#238636" />
+    <rect x="198" y="166" width="16" height="4" fill="#39d353" />
+    <rect x="198" y="160" width="16" height="4" fill="#39d353" />
+    <rect x="198" y="154" width="16" height="4" fill="#39d353" />
+    <rect x="222" y="190" width="16" height="4" fill="#238636" />
+    <rect x="222" y="184" width="16" height="4" fill="#238636" />
+    <rect x="222" y="178" width="16" height="4" fill="#238636" />
+    <rect x="222" y="172" width="16" height="4" fill="#238636" />
+    <rect x="246" y="190" width="16" height="4" fill="#238636" />
+    <rect x="246" y="184" width="16" height="4" fill="#238636" />
+    <rect x="246" y="178" width="16" height="4" fill="#238636" />
+    <rect x="246" y="172" width="16" height="4" fill="#238636" />
+    <rect x="246" y="166" width="16" height="4" fill="#39d353" />
+    <rect x="246" y="160" width="16" height="4" fill="#39d353" />
+    <rect x="246" y="154" width="16" height="4" fill="#39d353" />
+    <rect x="270" y="190" width="16" height="4" fill="#238636" />
+    <rect x="270" y="184" width="16" height="4" fill="#238636" />
+    <rect x="270" y="178" width="16" height="4" fill="#238636" />
+    <rect x="270" y="172" width="16" height="4" fill="#238636" />
+    <rect x="270" y="166" width="16" height="4" fill="#39d353" />
+    <rect x="270" y="160" width="16" height="4" fill="#39d353" />
+    <rect x="294" y="190" width="16" height="4" fill="#238636" />
+    <rect x="294" y="184" width="16" height="4" fill="#238636" />
+    <rect x="294" y="178" width="16" height="4" fill="#238636" />
+    <rect x="294" y="172" width="16" height="4" fill="#238636" />
+    <rect x="294" y="166" width="16" height="4" fill="#39d353" />
+    <rect x="294" y="160" width="16" height="4" fill="#39d353" />
+    <rect x="294" y="154" width="16" height="4" fill="#39d353" />
+    <rect x="294" y="148" width="16" height="4" fill="#facc15" />
+    <rect x="318" y="190" width="16" height="4" fill="#238636" />
+    <rect x="318" y="184" width="16" height="4" fill="#238636" />
+    <rect x="318" y="178" width="16" height="4" fill="#238636" />
+    <rect x="318" y="172" width="16" height="4" fill="#238636" />
+    <rect x="318" y="166" width="16" height="4" fill="#39d353" />
+    <rect x="342" y="190" width="16" height="4" fill="#238636" />
+    <rect x="342" y="184" width="16" height="4" fill="#238636" />
+    <rect x="342" y="178" width="16" height="4" fill="#238636" />
+    <rect x="342" y="172" width="16" height="4" fill="#238636" />
+    <rect x="342" y="166" width="16" height="4" fill="#39d353" />
+    <rect x="342" y="160" width="16" height="4" fill="#39d353" />
+    <rect x="342" y="154" width="16" height="4" fill="#39d353" />
+    <rect x="366" y="190" width="16" height="4" fill="#238636" />
+    <rect x="366" y="184" width="16" height="4" fill="#238636" />
+    <rect x="366" y="178" width="16" height="4" fill="#238636" />
+    <rect x="366" y="172" width="16" height="4" fill="#238636" />
+    <rect x="366" y="166" width="16" height="4" fill="#39d353" />
+    <rect x="366" y="160" width="16" height="4" fill="#39d353" />
+    <rect x="366" y="154" width="16" height="4" fill="#39d353" />
+    <rect x="366" y="148" width="16" height="4" fill="#facc15" />
+    <rect x="366" y="142" width="16" height="4" fill="#facc15" />
+    <rect x="390" y="190" width="16" height="4" fill="#238636" />
+    <rect x="390" y="184" width="16" height="4" fill="#238636" />
+    <rect x="390" y="178" width="16" height="4" fill="#238636" />
+    <rect x="390" y="172" width="16" height="4" fill="#238636" />
+    <rect x="390" y="166" width="16" height="4" fill="#39d353" />
+    <rect x="390" y="160" width="16" height="4" fill="#39d353" />
+    <rect x="390" y="154" width="16" height="4" fill="#39d353" />
+
+    <!-- Stacked Language Bar & Mini Bars (Right Panel) -->
+    <rect x="456" y="72" width="122" height="10" fill="#3178c6" />
+    <rect x="578" y="72" width="107" height="10" fill="#a855f7" />
+    <rect x="685" y="72" width="70" height="10" fill="#fb7185" />
+    <rect x="755" y="72" width="53" height="10" fill="#facc15" />
+    <rect x="808" y="72" width="44" height="10" fill="#39d353" />
+    <rect x="456" y="95" width="8" height="8" fill="#3178c6" />
+    <rect x="576" y="96" width="180" height="6" fill="#161b22" />
+    <rect x="576" y="96" width="56" height="6" fill="#3178c6" />
+    <rect x="456" y="116" width="8" height="8" fill="#a855f7" />
+    <rect x="576" y="117" width="180" height="6" fill="#161b22" />
+    <rect x="576" y="117" width="49" height="6" fill="#a855f7" />
+    <rect x="456" y="137" width="8" height="8" fill="#fb7185" />
+    <rect x="576" y="138" width="180" height="6" fill="#161b22" />
+    <rect x="576" y="138" width="32" height="6" fill="#fb7185" />
+    <rect x="456" y="158" width="8" height="8" fill="#facc15" />
+    <rect x="576" y="159" width="180" height="6" fill="#161b22" />
+    <rect x="576" y="159" width="24" height="6" fill="#facc15" />
+    <rect x="456" y="179" width="8" height="8" fill="#39d353" />
+    <rect x="576" y="180" width="180" height="6" fill="#161b22" />
+    <rect x="576" y="180" width="20" height="6" fill="#39d353" />
+  </g>
+
+  <!-- Title Bar Text -->
+  <text x="86" y="25" class="mono" font-size="12.5" font-weight="700" fill="#8b949e">pinakro@adnu:~/stats — ./telemetry.sh --self-hosted</text>
+  <text x="858" y="25" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#39d353">Dec 25 · 12:33 PHT</text>
+
+  <!-- Metric Box Values -->
+  <text x="73" y="79" text-anchor="middle" class="mono" font-size="18" font-weight="800" fill="#39d353">10</text>
+  <text x="73" y="96" text-anchor="middle" class="mono" font-size="10" fill="#8b949e">REPOS</text>
+
+  <text x="171" y="79" text-anchor="middle" class="mono" font-size="18" font-weight="800" fill="#facc15">104</text>
+  <text x="171" y="96" text-anchor="middle" class="mono" font-size="10" fill="#8b949e">PULSE</text>
+
+  <text x="269" y="79" text-anchor="middle" class="mono" font-size="18" font-weight="800" fill="#38bdf8">75</text>
+  <text x="269" y="96" text-anchor="middle" class="mono" font-size="10" fill="#8b949e">WATERS</text>
+
+  <text x="367" y="79" text-anchor="middle" class="mono" font-size="18" font-weight="800" fill="#fb7185">5</text>
+  <text x="367" y="96" text-anchor="middle" class="mono" font-size="10" fill="#8b949e">PLANTS</text>
+
+  <!-- Activity Pulse Label -->
+  <text x="28" y="126" class="mono" font-size="11.5" font-weight="700" fill="#8b949e">&gt; ACTIVITY PULSE (16-DAY WINDOW)</text>
+
+  <!-- Right Panel Header & Rows -->
+  <text x="456" y="63" class="mono" font-size="11.5" font-weight="700" fill="#8b949e">&gt; STACK MIX (PUBLIC + GARDEN PROJECTS)</text>
+  <text x="472" y="104" class="mono" font-size="11.5" fill="#c9d1d9">TypeScript</text>
+  <text x="852" y="104" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#e6edf3">30.8%</text>
+  <text x="472" y="125" class="mono" font-size="11.5" fill="#c9d1d9">Kotlin</text>
+  <text x="852" y="125" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#e6edf3">27.1%</text>
+  <text x="472" y="146" class="mono" font-size="11.5" fill="#c9d1d9">Ruby</text>
+  <text x="852" y="146" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#e6edf3">17.8%</text>
+  <text x="472" y="167" class="mono" font-size="11.5" fill="#c9d1d9">Python</text>
+  <text x="852" y="167" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#e6edf3">13.5%</text>
+  <text x="472" y="188" class="mono" font-size="11.5" fill="#c9d1d9">HTML/CSS</text>
+  <text x="852" y="188" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#e6edf3">10.8%</text>
+</svg>

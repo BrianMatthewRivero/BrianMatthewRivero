@@ -24,11 +24,11 @@
 ### `> $ ./greenhouse.sh --garden`
 
 <p align="center">
-  <img src="./assets/garden.svg" alt="pinakro's Pixel Project Garden — framesight, meridian, vantageBase, acousticmanifold, col_lab4" width="100%" />
+  <img src="./assets/garden.svg" alt="pinakro's Live Weather Pixel Project Garden — framesight, meridian, vantageBase, acousticmanifold, col_lab4" width="100%" />
 </p>
 
 <p align="center">
-  <sub>🌦️ Synced live with <strong>Naga City, PH</strong> weather &amp; time-of-day every 2 hours (rainy days auto-water the garden!). Click any specimen below to open its field notes.</sub>
+  <sub>🌦️ Synced live with <strong>Naga City, PH</strong> weather, seasonal events &amp; time-of-day every 2 hours (rain auto-waters the plants!). Plants evolve from <strong>Sprout → Growing → Bloom → ★ Harvest</strong> as visitors water them.</sub>
 </p>
 
 <details>
@@ -37,7 +37,6 @@
 
   ```text
   SPECIES   :: Helianthus camerae ("Aperture Bloom")
-  STATUS    :: Blooming (active cultivation)
   BRIEF     :: Compose with confidence — an on-device AI Android viewfinder &
                Camera2 Pro camera that spots aesthetic vertical shots in real time.
   STACK     :: Kotlin · Android SDK · Camera2 API · On-Device ML
@@ -49,8 +48,7 @@
   <br />
 
   ```text
-  SPECIES   :: Cereus quantus ("Candlestick Succulent")
-  STATUS    :: Thriving (tallest green candles)
+  SPECIES   :: Cereus quantus ("Quant Cactus")
   BRIEF     :: Personal Macro, Quant & Energy Research Terminal built for
                local-first data exploration and market analysis.
   STACK     :: TypeScript · React 19 · FastAPI · DuckDB · Tauri v2
@@ -58,25 +56,23 @@
 </details>
 
 <details>
-  <summary><code>🪴 [03] vantageBase</code> — <strong>Kotlin Bonsai</strong> · <code>Kotlin</code> <em>[PRIVATE]</em></summary>
+  <summary><code>🪴 [03] vantageBase</code> — <strong>Kotlin Bonsai</strong> · <code>Kotlin · Android</code> <em>[PRIVATE]</em></summary>
   <br />
 
   ```text
   SPECIES   :: Ficus kotlinensis ("Kotlin Bonsai")
-  STATUS    :: Rooted & Growing
-  BRIEF     :: Core Kotlin engineering project and modular application foundation.
-  STACK     :: Kotlin
+  BRIEF     :: Modular Kotlin app foundation and reusable mobile utilities.
+  STACK     :: Kotlin · Android
   ```
 </details>
 
 <details>
-  <summary><code>🌿 [04] acousticmanifold</code> — <strong>Harmonic Fern</strong> · <code>TypeScript</code> <em>[PRIVATE]</em></summary>
+  <summary><code>🌿 [04] acousticmanifold</code> — <strong>Harmonic Fern</strong> · <code>TypeScript · Web Audio</code> <em>[PRIVATE]</em></summary>
   <br />
 
   ```text
   SPECIES   :: Nephrolepis resonans ("Harmonic Fern")
-  STATUS    :: Sprouting Fronds
-  BRIEF     :: Acoustic & audio-space exploration playground on the web.
+  BRIEF     :: Interactive sound & acoustic-space visualizer in the browser.
   STACK     :: TypeScript · Web Audio
   ```
 </details>
@@ -87,10 +83,9 @@
 
   ```text
   SPECIES   :: Rosa railsensis ("Ruby Rose")
-  STATUS    :: Full Bloom (AdNU team school project)
-  BRIEF     :: myADNU Larper — Academic Management System built with Rails 8,
-               MySQL & Docker Compose, featuring a Staff Portal, batch grades,
-               section transfers, attendance sheets & room schedules.
+  BRIEF     :: myADNU Larper — AdNU Academic Management System built with Rails 8,
+               MySQL & Docker Compose (Staff Portal, batch grades, section transfers,
+               attendance sheets & room schedules).
   STACK     :: Ruby 4.0 · Rails 8.1 · MySQL 8.0 · Docker Compose · Bootstrap
   ```
   🔗 **Repo:** [`l-bit-1/col_lab4`](https://github.com/l-bit-1/col_lab4)
@@ -98,13 +93,47 @@
 
 <p align="center">
   <sub>
-    💧 <strong>Water a plant (GitHub Action ready):</strong>
+    💧 <strong>Water a plant (puts your @handle on the greenhouse HUD):</strong><br />
     <a href="https://github.com/BrianMatthewRivero/BrianMatthewRivero/issues/new?title=water%7Cframesight&body=Just+click+Submit+new+issue+to+water+framesight!+%F0%9F%92%A7">💧 framesight</a> ·
     <a href="https://github.com/BrianMatthewRivero/BrianMatthewRivero/issues/new?title=water%7Cmeridian&body=Just+click+Submit+new+issue+to+water+meridian!+%F0%9F%92%A7">💧 meridian</a> ·
     <a href="https://github.com/BrianMatthewRivero/BrianMatthewRivero/issues/new?title=water%7CvantageBase&body=Just+click+Submit+new+issue+to+water+vantageBase!+%F0%9F%92%A7">💧 vantageBase</a> ·
     <a href="https://github.com/BrianMatthewRivero/BrianMatthewRivero/issues/new?title=water%7Cacousticmanifold&body=Just+click+Submit+new+issue+to+water+acousticmanifold!+%F0%9F%92%A7">💧 acousticmanifold</a> ·
     <a href="https://github.com/BrianMatthewRivero/BrianMatthewRivero/issues/new?title=water%7Ccol_lab4&body=Just+click+Submit+new+issue+to+water+col_lab4!+%F0%9F%92%A7">💧 col_lab4</a>
   </sub>
+</p>
+
+---
+
+### `> $ ./telemetry.sh --stats`
+
+<p align="center">
+  <img src="./assets/stats.svg" alt="pinakro Self-Hosted Terminal Telemetry & Stack Mix" width="100%" />
+</p>
+
+### `> $ ./snake.sh --contributions`
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/BrianMatthewRivero/BrianMatthewRivero/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/BrianMatthewRivero/BrianMatthewRivero/output/github-snake-light.svg" />
+    <img alt="GitHub contribution grid snake animation" src="https://raw.githubusercontent.com/BrianMatthewRivero/BrianMatthewRivero/output/github-snake-dark.svg" width="100%" />
+  </picture>
+</p>
+
+---
+
+### `> $ tail -n 8 /var/log/visitors.log`
+
+<!-- GUESTBOOK:START -->
+```text
+[2026-12-25] @BrianMatthewRivero  :: Welcome to the greenhouse! Water a plant or leave a note below.
+```
+<!-- GUESTBOOK:END -->
+
+<p align="center">
+  <a href="https://github.com/BrianMatthewRivero/BrianMatthewRivero/issues/new?title=guestbook%7CHello+from+GitHub!&body=Replace+the+message+after+%60guestbook%7C%60+in+the+title+above+and+click+Submit+new+issue+to+sign+%2Fvar%2Flog%2Fvisitors.log!">
+    <img src="https://img.shields.io/badge/%E2%9C%8D%EF%B8%8F_SIGN_%2FVAR%2FLOG%2FVISITORS.LOG-0d1117?style=for-the-badge&color=131c24&labelColor=238636" alt="Sign the terminal guestbook" />
+  </a>
 </p>
 
 ---

@@ -2,18 +2,22 @@ name: Update Pixel Project Garden
 
 on:
   schedule:
-    # Sync live Naga City, PH weather & time-of-day every 2 hours
+    # Sync live Naga City, PH weather, seasonal decor & telemetry every 2 hours
     - cron: "0 */2 * * *"
   issues:
     types: [opened]
   workflow_dispatch:
     inputs:
       weather:
-        description: "Optional weather override (clear, cloudy, rain, storm, windy)"
+        description: "Optional weather override (clear, cloudy, rain, storm, typhoon, rainbow, windy)"
         required: false
         default: ""
       time_of_day:
         description: "Optional time-of-day override (dawn, day, sunset, night)"
+        required: false
+        default: ""
+      season:
+        description: "Optional season override (regular, holiday, penafrancia)"
         required: false
         default: ""
 
@@ -33,46 +37,68 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Update garden weather and watering state
-        id: garden
+      - name: Update garden weather, watering, guestbook & stats
+        id: bot
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           EVENT_NAME: ${{ github.event_name }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
           INPUT_WEATHER: ${{ github.event.inputs.weather }}
           INPUT_TIME: ${{ github.event.inputs.time_of_day }}
+          INPUT_SEASON: ${{ github.event.inputs.season }}
         run: |
-          ARGS="--fetch-weather"
-          PLANT=""
+          ACTION_KIND=""
+          TARGET=""
+          GARDEN_ARGS=(--fetch-weather)
+
           if [ "$EVENT_NAME" = "issues" ] && [[ "$ISSUE_TITLE" == water\|* ]]; then
-            PLANT="${ISSUE_TITLE#water|}"
-            ARGS="$ARGS --water $PLANT"
+            ACTION_KIND="water"
+            TARGET="${ISSUE_TITLE#water|}"
+            GARDEN_ARGS+=(--water "$TARGET" --gardener "$ISSUE_AUTHOR")
+          elif [ "$EVENT_NAME" = "issues" ] && [[ "$ISSUE_TITLE" == guestbook\|* ]]; then
+            ACTION_KIND="guestbook"
+            MSG="${ISSUE_TITLE#guestbook|}"
+            python3 scripts/update_guestbook.py --user "$ISSUE_AUTHOR" --message "$MSG"
           fi
+
           if [ -n "$INPUT_WEATHER" ]; then
-            ARGS="--weather $INPUT_WEATHER"
+            GARDEN_ARGS=(--weather "$INPUT_WEATHER")
           fi
           if [ -n "$INPUT_TIME" ]; then
-            ARGS="$ARGS --time $INPUT_TIME"
+            GARDEN_ARGS+=(--time "$INPUT_TIME")
           fi
-          python3 scripts/update_garden.py $ARGS
-          echo "plant=$PLANT" >> "$GITHUB_OUTPUT"
+          if [ -n "$INPUT_SEASON" ]; then
+            GARDEN_ARGS+=(--season "$INPUT_SEASON")
+          fi
 
-      - name: Commit updated garden SVG & state
+          python3 scripts/update_garden.py "${GARDEN_ARGS[@]}"
+          python3 scripts/update_stats.py
+
+          echo "kind=$ACTION_KIND" >> "$GITHUB_OUTPUT"
+          echo "target=$TARGET" >> "$GITHUB_OUTPUT"
+
+      - name: Commit updated assets & state
         run: |
           git config user.name "pinakro-garden-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/garden.svg garden_state.json
+          git add assets/garden.svg assets/stats.svg garden_state.json guestbook.json README.md
           if ! git diff --cached --quiet; then
-            git commit -m "chore(garden): sync Naga City weather & plant state"
+            git commit -m "chore(profile): sync Naga City weather, garden & telemetry"
             git push
           fi
 
-      - name: Thank visitor and close watering issue
-        if: github.event_name == 'issues' && steps.garden.outputs.plant != ''
+      - name: Reply and close interactive issue
+        if: github.event_name == 'issues' && steps.bot.outputs.kind != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
-          PLANT: ${{ steps.garden.outputs.plant }}
+          KIND: ${{ steps.bot.outputs.kind }}
+          TARGET: ${{ steps.bot.outputs.target }}
         run: |
-          gh issue comment "$ISSUE_NUMBER" --body "💧 Thanks for watering **\`$PLANT\`**! The pixel greenhouse has been updated."
+          if [ "$KIND" = "water" ]; then
+            gh issue comment "$ISSUE_NUMBER" --body "💧 Thanks for watering **\`$TARGET\`**! Your name is now on the greenhouse HUD."
+          else
+            gh issue comment "$ISSUE_NUMBER" --body "✍️ Signed! Your message has been appended to \`/var/log/visitors.log\` on the profile README."
+          fi
           gh issue close "$ISSUE_NUMBER"
