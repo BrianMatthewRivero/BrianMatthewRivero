@@ -143,244 +143,151 @@ class PixelSprite:
         )
 
 
-def draw_mini_skull(s: PixelSprite, cx: int, cy: int, scale: int = 1):
-    """Draws a crisp gothic pixel bone skull (5x5 or 7x7) with dark hollow eye sockets & jaw."""
-    K = "#07070c"
-    B0 = "#8c7b68"  # bone shadow
-    B1 = "#c7b69e"  # antique bone
-    B2 = "#ede3cf"  # bright bone highlight
-    if scale == 1:
-        # 5x5 mini carved skull
-        s.rect(cx - 2, cy - 2, 5, 4, B1)
-        s.rect(cx - 1, cy - 2, 3, 2, B2)
-        s.rect(cx - 1, cy + 2, 3, 1, B0)
-        s.px(cx - 1, cy, K)   # Left eye socket
-        s.px(cx + 1, cy, K)   # Right eye socket
-        s.px(cx, cy + 1, K)   # Nasal cavity
-        # Dark contour pixels
-        s.px(cx - 2, cy - 2, K)
-        s.px(cx + 2, cy - 2, K)
-        s.px(cx - 2, cy + 1, B0)
-        s.px(cx + 2, cy + 1, B0)
-    else:
-        # 7x7 detailed prow skull
-        s.rect(cx - 3, cy - 3, 7, 5, B1)
-        s.rect(cx - 2, cy - 3, 5, 2, B2)
-        s.rect(cx - 2, cy + 2, 5, 2, B0)
-        s.rect(cx - 1, cy + 2, 3, 1, B1)
-        # Eye sockets
-        s.rect(cx - 2, cy - 1, 2, 2, K)
-        s.rect(cx + 1, cy - 1, 2, 2, K)
-        # Nose & teeth
-        s.px(cx, cy + 1, K)
-        s.px(cx - 1, cy + 3, K)
-        s.px(cx + 1, cy + 3, K)
-        # Crisp corner rounding
-        s.px(cx - 3, cy - 3, K)
-        s.px(cx + 3, cy - 3, K)
-        s.px(cx - 3, cy + 1, K)
-        s.px(cx + 3, cy + 1, K)
-
-
 def build_hd_charon_gondola() -> str:
-    """Draws a high-definition 96x74 (px=2 -> 192x148px) pixel-art sculpture of Charon the
-    Ferryman standing tall in tattered hooded robes with a skull-crowned crimson staff,
-    skeletal hands, red-sand belt hourglass, wax-sealed visitor notes, and a spiral-prow
-    weathered wooden gondola encrusted with skulls and a hanging golden brass lantern."""
+    """Draws a sleek, iconic pixel-art Charon inspired by classic Grim Reaper imagery:
+      - Tall, slender figure in pitch-black Death-like robes with a sharp pointy hood
+        and long pointed draping sleeves
+      - Two piercing glowing crimson-red eyes peering from the deep black cowl
+      - Two stark-white skeletal hands gripping a clean diagonal dark ferryman's pole
+        angled from upper-left down-right into the misty River Styx
+      - Simple, graceful dark curved wooden ferry boat with a sleek tall curled prow
+        carrying wax-sealed parchment visitor notes
+    """
     s = PixelSprite(96, 74)
 
-    # Gothic Bronze-Umber, Antique Oak & Crimson Staff Palette
-    K = "#07070c"     # deep ink outline
-    R0 = "#151419"    # darkest cloak shadow / hollow hood void
-    R1 = "#2a2524"    # deep charcoal-umber robe
-    R2 = "#473e39"    # mid weathered bronze-gray cloth
-    R3 = "#6e6155"    # lit bronze-pewter robe fold
-    R4 = "#9c8b78"    # bright tattered cloak edge highlight
-    R5 = "#cbbba4"    # specular bone/bronze rim
+    # Clean, high-contrast Gothic Black-Robe & Dark-Timber Palette
+    K = "#030407"     # pure obsidian ink
+    B0 = "#090b10"    # pitch-black death robe core
+    B1 = "#141923"    # deep midnight cloak shadow
+    B2 = "#232c3d"    # subtle icy-blue moonlit cloth fold
+    B3 = "#3b4963"    # crisp cold rim highlight along hood & sleeves
 
-    W0 = "#2d1e14"    # dark boat oak shadow
-    W1 = "#523a28"    # weathered dark oak plank
-    W2 = "#7d5e45"    # antique warm wood midtone
-    W3 = "#a88768"    # sunlit carved oak highlight
-    W4 = "#d4b996"    # polished scroll prow glint
+    W0 = "#161212"    # dark boat timber shadow
+    W1 = "#2d2420"    # weathered dark hull wood
+    W2 = "#473932"    # mid dark oak plank
+    W3 = "#6b584d"    # moonlit wood gunwale edge
 
-    ST0 = "#450a0a"   # dark mahogany staff shadow
-    ST1 = "#7f1d1d"   # crimson-mahogany ferryman staff
-    ST2 = "#b91c1c"   # lit crimson wood highlight
-    ST3 = "#dc2626"   # bright crimson accent
-
-    G0 = "#854d0e"    # antique brass shadow
-    G1 = "#ca8a04"    # warm brass lantern body
-    G2 = "#facc15"    # glowing golden lantern light
-    G3 = "#fef08a"    # bright lantern core
-    GW = "#ffffff"    # white-hot candle sparkle
+    P0 = "#1e2430"    # dark wood/iron punting pole
+    P1 = "#475569"    # pole moonlit highlight
+    P2 = "#94a3b8"    # crisp pole top glint
 
     # =========================================================================
-    # 1. TALL DRAPED HOODED CHARON STANDING IN TATTERED ROBES (x=14..54, y=6..60)
+    # 1. SLEEK DARK CURVED WOODEN FERRY BOAT (clean minimalist silhouette)
     # =========================================================================
-    # Sweeping outer tattered robe silhouette (wind-blown leftward like the sculpture!)
-    robe_pts = [
-        (34, 13), (44, 13), (47, 16), (49, 20), (50, 32), (48, 42),
-        (52, 54), (53, 59), (20, 59), (16, 53), (20, 48), (15, 46),
-        (23, 38), (27, 34), (18, 34), (22, 28), (26, 20), (22, 16), (30, 14),
+    # Tall graceful sweeping prow curving up to a simple curled spiral finial on the right
+    prow_pts = [
+        (74, 52), (79, 36), (80, 24), (82, 20), (86, 20), (88, 23),
+        (87, 27), (84, 27), (84, 24), (83, 25), (84, 36), (85, 50),
+        (80, 62), (70, 68),
     ]
-    s.poly(robe_pts, R1)
+    s.poly(prow_pts, W1)
+    s.line(80, 24, 82, 20, W3, 1)
+    s.line(82, 20, 86, 20, W3, 1)
+    s.line(79, 25, 78, 44, W2, 1)
+    s.poly_outline(prow_pts, K)
 
-    # Wind-swept ragged upper shoulder mantle & dramatic draped cloth folds
-    s.poly([(22, 16), (32, 14), (47, 17), (46, 26), (25, 29), (20, 26), (24, 21)], R2)
-    # Flowing diagonal draped highlight ridges down the robes (catching warm golden lantern light!)
-    fold_lines = [
-        ((31, 18), (22, 31), R3),
-        ((35, 19), (26, 33), R4),
-        ((38, 22), (24, 48), R3),
-        ((42, 25), (30, 56), R2),
-        ((44, 34), (36, 57), R3),
-        ((47, 38), (44, 57), R4),
-        ((48, 45), (49, 57), R3),
-        ((27, 38), (19, 55), R3),
-        ((32, 42), (25, 57), R4),
+    # Smooth curved dark wooden boat hull (back interior rim first, then foreground planked hull)
+    hull_pts = [
+        (8, 56), (22, 58), (44, 59), (64, 56), (76, 48), (83, 40),
+        (85, 50), (79, 61), (68, 67), (48, 69), (24, 68), (11, 63), (7, 58),
     ]
-    for (x0, y0), (x1, y1), col in fold_lines:
-        s.line(x0, y0, x1, y1, col, 2)
-    # Deep shadow creases between draped folds
-    for (x0, y0), (x1, y1) in [((34, 21), (22, 42)), ((40, 28), (29, 55)), ((45, 39), (40, 57))]:
-        s.line(x0, y0, x1, y1, R0, 1)
-    # Subtle pale hem highlights catching light along lower skirt folds
-    s.line(24, 57, 35, 57, R4, 1)
-    s.line(39, 57, 50, 57, R4, 1)
-    s.poly_outline(robe_pts, K)
-
-    # Smooth Draped Gothic Overhanging Hood & Pitch-Black Hollow Cowl Face
-    hood_pts = [(36, 5), (41, 5), (44, 7), (46, 11), (45, 16), (33, 16), (33, 10), (34, 7)]
-    s.poly(hood_pts, R2)
-    s.poly([(36, 6), (41, 6), (44, 8), (45, 11), (36, 10), (34, 8)], R3)
-    s.line(36, 6, 41, 6, R5, 1)
-    s.line(35, 7, 43, 8, R4, 1)
-    s.poly_outline(hood_pts, K)
-    # Pitch-black shadowed hollow hood cavity (just like the sculpture!)
-    s.poly([(38, 10), (43, 10), (44, 15), (39, 17), (36, 14)], R0)
-    # Two very subtle eerie glowing spectral glints deep inside the shadow hood
-    s.px(39, 13, "#2dd4bf")
-    s.px(42, 13, "#2dd4bf")
+    s.poly(hull_pts, W1)
+    # Subtle moonlit upper gunwale rim
+    s.poly([
+        (8, 56), (22, 58), (44, 59), (64, 56), (76, 48), (83, 40),
+        (83, 43), (76, 51), (64, 59), (44, 61), (22, 60), (8, 58),
+    ], W2)
+    s.line(8, 56, 44, 59, W3, 1)
+    s.line(44, 59, 64, 56, W3, 1)
+    s.line(64, 56, 76, 48, W3, 1)
+    # Dark shadowed hull belly & clean subtle plank lines
+    s.poly([
+        (12, 62), (32, 65), (56, 65), (74, 58), (82, 51),
+        (79, 61), (68, 67), (48, 69), (24, 68), (11, 63),
+    ], W0)
+    s.line(11, 60, 74, 58, W0, 1)
+    s.line(14, 64, 72, 62, W2, 1)
+    s.poly_outline(hull_pts, K)
 
     # =========================================================================
-    # 2. GLOWING RED-SAND HOURGLASS HANGING AT CHARON'S BELT (x=42..47, y=31..40)
+    # 2. WAX-SEALED PARCHMENT VISITOR NOTES NESTLED IN THE BOAT BOW
     # =========================================================================
-    s.rect(42, 31, 6, 10, K)
-    s.rect(42, 31, 6, 1, R4)     # Top bronze cap
-    s.rect(42, 40, 6, 1, R4)     # Bottom bronze cap
-    s.rect(43, 32, 4, 8, "#1e1b24")
-    # Glowing crimson sand in upper & lower bulbs
-    s.rect(44, 33, 2, 2, "#ef4444")
-    s.px(44, 33, "#fca5a5")
-    s.px(45, 35, "#dc2626")
-    s.px(44, 36, "#ef4444")
-    s.rect(43, 38, 4, 2, "#dc2626")
-    s.px(44, 38, "#f87171")
-
-    # =========================================================================
-    # 3. WAX-SEALED PARCHMENT VISITOR NOTES NESTLED INSIDE THE BOAT (x=51..72, y=47..58)
-    # =========================================================================
-    for nx, ny in [(53, 50), (61, 49), (58, 52), (66, 51)]:
+    for nx, ny in [(54, 51), (62, 50), (59, 53), (67, 51)]:
         s.rect(nx, ny, 7, 6, K)
         s.rect(nx + 1, ny + 1, 5, 4, "#fef3c7")
         s.rect(nx + 1, ny + 4, 5, 1, "#d6c096")
-        # Tiny crimson royal wax seal on each visitor note!
         s.rect(nx + 3, ny + 2, 2, 2, "#dc2626")
         s.px(nx + 3, ny + 2, "#f87171")
 
     # =========================================================================
-    # 4. CURVED WEATHERED-OAK GONDOLA SKIFF + SPIRAL SCROLL PROW (x=4..91, y=22..70)
+    # 3. TALL SLENDER CHARON IN POINTY BLACK DEATH-LIKE ROBES (x=18..56, y=3..59)
     # =========================================================================
-    # Tall Curved Spiral Scroll Prow Neck on Right (x=72..91, y=22..64)
-    prow_pts = [
-        (76, 48), (79, 34), (79, 25), (82, 22), (88, 22), (91, 26),
-        (90, 31), (86, 31), (85, 28), (87, 27), (85, 25), (83, 26),
-        (83, 35), (86, 46), (86, 54), (79, 64), (71, 68),
+    # Main slender black death robe body + iconic hanging pointy sleeves on left & right!
+    robe_pts = [
+        (36, 14), (44, 14), (48, 19), (51, 29),
+        # Right hanging pointy sleeve tip
+        (55, 46), (53, 47), (49, 36),
+        # Slender floor-length robe skirt flowing cleanly into the boat
+        (49, 58), (27, 58), (30, 36),
+        # Left hanging pointy sleeve tip (sweeping dramatically downward!)
+        (25, 44), (23, 43), (24, 29), (22, 24), (29, 17),
     ]
-    s.poly(prow_pts, W2)
-    # Sunlit wood ridge along spiral volute curl
-    s.line(80, 24, 86, 22, W4, 1)
-    s.line(87, 23, 90, 26, W3, 1)
-    s.line(79, 26, 79, 38, W3, 1)
-    # Spiral inner eye of the wooden volute
-    s.rect(85, 26, 2, 2, W0)
-    s.px(86, 26, W4)
-    s.poly_outline(prow_pts, K)
+    s.poly(robe_pts, B0)
 
-    # Main Sweeping Wooden Gondola Hull (x=5..84, y=51..69)
-    hull_pts = [
-        (5, 53), (18, 56), (38, 58), (60, 57), (73, 52), (83, 45),
-        (85, 53), (78, 63), (68, 68), (48, 69), (24, 68), (11, 64), (5, 57),
+    # Crisp icy-blue moonlit rim folds so his pitch-black silhouette reads clearly against dark cavern!
+    s.line(29, 18, 24, 29, B2, 2)
+    s.line(23, 25, 24, 42, B3, 1)   # Left pointy sleeve moonlit edge
+    s.line(48, 19, 51, 29, B2, 2)
+    s.line(51, 29, 54, 46, B3, 1)   # Right pointy sleeve moonlit edge
+    s.line(31, 32, 28, 57, B1, 2)
+    s.line(30, 36, 28, 57, B2, 1)
+    s.line(48, 36, 48, 57, B2, 1)
+    # Subtle vertical center drape shadow
+    s.line(39, 22, 38, 57, B1, 2)
+    s.poly_outline(robe_pts, K)
+
+    # Iconic SHARP POINTY DEATH HOOD (peaked cowl!)
+    hood_pts = [
+        (40, 3), (44, 7), (46, 13), (45, 17), (34, 17), (34, 12), (36, 7),
     ]
-    s.poly(hull_pts, W2)
-    # Bright sunlit upper gunwale rim
-    s.poly([(5, 53), (18, 56), (38, 58), (60, 57), (73, 52), (83, 45),
-            (83, 48), (73, 55), (60, 60), (38, 61), (18, 59), (5, 56)], W3)
-    # Deep shadowed lower hull belly
-    s.poly([(10, 62), (26, 65), (50, 66), (70, 64), (82, 55),
-            (78, 63), (68, 68), (48, 69), (24, 68), (11, 64)], W1)
-    # Carved oak plank seams & bronze hull rivets (matching sculpture planks!)
-    for (x0, y0), (x1, y1) in [
-        ((7, 56), (74, 59)),
-        ((9, 60), (76, 62)),
-        ((12, 63), (72, 65)),
-    ]:
-        s.line(x0, y0, x1, y1, W0, 1)
-    for rx in [16, 29, 43, 58, 70]:
-        s.line(rx, 58, rx - 1, 66, W0, 1)
-        s.px(rx + 1, 60, W4)
-        s.px(rx + 1, 64, W4)
-    s.poly_outline(hull_pts, K)
+    s.poly(hood_pts, B0)
+    # Subtle moonlit contour tracing the sharp peak of his hood
+    s.line(40, 3, 36, 7, B3, 1)
+    s.line(36, 7, 34, 12, B2, 1)
+    s.line(40, 3, 44, 7, B2, 1)
+    s.line(44, 7, 46, 13, B1, 1)
+    s.poly_outline(hood_pts, K)
+
+    # Pitch-black shadowed cowl interior + TWO PIERCING GLOWING RED EYES!
+    s.poly([(37, 8), (43, 8), (44, 15), (36, 15)], K)
+    s.rect(38, 11, 2, 2, "#ef4444")
+    s.px(38, 11, "#fca5a5")
+    s.rect(42, 11, 2, 2, "#ef4444")
+    s.px(42, 11, "#fca5a5")
 
     # =========================================================================
-    # 5. SKULL-ENCRUSTED PROW FIGUREHEAD & HANGING GOLDEN BRASS LANTERN!
+    # 4. CLEAN DIAGONAL FERRYMAN'S POLE (UPPER-LEFT -> DOWN-RIGHT INTO STYX)
     # =========================================================================
-    # Cluster of 3 weathered bone skulls cascading down the tall curved prow (matching image.png!)
-    draw_mini_skull(s, 82, 43, scale=1)
-    draw_mini_skull(s, 87, 47, scale=1)
-    draw_mini_skull(s, 81, 52, scale=2)
-    draw_mini_skull(s, 75, 57, scale=1)
-
-    # Hanging Warm Golden Brass Lantern suspended right inside the curled prow scroll!
-    s.px(85, 29, K)          # Iron hanging ring
-    s.rect(83, 30, 5, 1, G0) # Lantern dome cap
-    s.rect(82, 31, 7, 7, K)
-    s.rect(83, 31, 5, 6, G1)
-    s.rect(84, 32, 3, 4, G2)
-    s.rect(85, 33, 1, 2, G3)
-    s.px(85, 33, GW)         # Bright lantern flame heart
-    s.rect(83, 37, 5, 1, G0) # Brass base rim
+    # Angled just like image.png: top-left (26, 5) slicing diagonally down-right into water (90, 72)
+    s.line(26, 5, 90, 72, K, 3)
+    s.line(26, 5, 90, 72, P0, 2)
+    s.line(26, 4, 89, 71, P1, 1)
+    # Bright moonlit highlight along upper shaft
+    s.line(27, 5, 58, 37, P2, 1)
 
     # =========================================================================
-    # 6. DIAGONAL CRIMSON-MAHOGANY STAFF CROWNED WITH SKULLS + SKELETAL HANDS!
+    # 5. TWO STARK-WHITE SKELETAL HANDS GRIPPING THE DIAGONAL POLE
     # =========================================================================
-    # Tall diagonal wooden staff slicing from top-right (52, 9) straight down-left into Styx (18, 72)
-    s.line(53, 9, 19, 72, K, 3)
-    s.line(52, 9, 18, 72, ST1, 2)
-    s.line(52, 9, 18, 71, ST2, 1)
-    # Subtle wood grain highlights along staff
-    for t in [0.18, 0.36, 0.56, 0.78]:
-        gx = round(52 + (18 - 52) * t)
-        gy = round(9 + (72 - 9) * t)
-        s.px(gx, gy, ST3)
-
-    # Cluster of 3 Carved Bone Skulls Crowning the Top of Charon's Staff (x=49..57, y=2..12)
-    draw_mini_skull(s, 54, 4, scale=1)   # Topmost crown skull
-    draw_mini_skull(s, 51, 8, scale=1)   # Left cluster skull
-    draw_mini_skull(s, 55, 9, scale=1)   # Right cluster skull
-
-    # Charon's TWO Skeletal Bony Hands gripping the diagonal staff (just like the sculpture!)
-    # Upper right skeletal hand gripping at (41, 28)
-    s.rect(40, 26, 5, 5, K)
-    s.rect(41, 27, 3, 1, "#e7dec8")
-    s.rect(41, 29, 3, 1, "#c7b69e")
-    s.px(42, 28, "#8c7b68")
-    # Lower left skeletal hand gripping at (32, 43)
-    s.rect(31, 41, 5, 5, K)
-    s.rect(32, 42, 3, 1, "#e7dec8")
-    s.rect(32, 44, 3, 1, "#c7b69e")
-    s.px(33, 43, "#8c7b68")
+    # Upper skeletal hand at (38, 19)
+    s.rect(37, 17, 6, 6, K)
+    s.rect(38, 18, 4, 1, "#f8fafc")
+    s.rect(38, 20, 4, 1, "#e2e8f0")
+    s.rect(38, 22, 3, 1, "#cbd5e1")
+    # Lower skeletal hand at (46, 27)
+    s.rect(45, 25, 6, 6, K)
+    s.rect(46, 26, 4, 1, "#f8fafc")
+    s.rect(46, 28, 4, 1, "#e2e8f0")
+    s.rect(46, 30, 3, 1, "#cbd5e1")
 
     return s.to_rle_svg(ox=0, oy=0, px=2, indent="      ")
 
@@ -585,9 +492,9 @@ def render_guestbook_svg(entries: list) -> str:
       <stop offset="50%" stop-color="#0a1322" />
       <stop offset="100%" stop-color="#0d2633" />
     </linearGradient>
-    <radialGradient id="goldLanternAura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.72" />
-      <stop offset="42%" stop-color="#f59e0b" stop-opacity="0.30" />
+    <radialGradient id="styxMistAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.44" />
+      <stop offset="48%" stop-color="#38bdf8" stop-opacity="0.18" />
       <stop offset="100%" stop-color="#0a1322" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="pierGlow" cx="50%" cy="50%" r="50%">
@@ -622,6 +529,10 @@ def render_guestbook_svg(entries: list) -> str:
         0%, 100% {{ transform: translateY(0px); opacity: 0.9; }}
         50% {{ transform: translateY(-10px); opacity: 0.35; }}
       }}
+      @keyframes batFlutter {{
+        0%, 100% {{ transform: translate(0px, 0px); }}
+        50% {{ transform: translate(14px, -6px); }}
+      }}
       @keyframes styxLed {{
         0%, 49% {{ fill: #2dd4bf; }}
         50%, 100% {{ fill: #facc15; }}
@@ -633,6 +544,8 @@ def render_guestbook_svg(entries: list) -> str:
       .wisp1 {{ animation: wispFloat 3.0s ease-in-out infinite; }}
       .wisp2 {{ animation: wispFloat 3.8s ease-in-out -1.1s infinite; }}
       .wisp3 {{ animation: wispFloat 4.4s ease-in-out -2.2s infinite; }}
+      .batA {{ animation: batFlutter 3.2s ease-in-out infinite; }}
+      .batB {{ animation: batFlutter 4.0s ease-in-out -1.4s infinite; }}
       .ferryLed {{ animation: styxLed 1.8s steps(1, end) infinite; }}
     </style>
   </defs>
@@ -654,6 +567,15 @@ def render_guestbook_svg(entries: list) -> str:
 
     <!-- Hanging Cavern Stalactites -->
 {stalactites_svg}
+
+    <!-- Subtle Fluttering Pixel Cavern Bats -->
+    <g class="batA" fill="#030407">
+      <rect x="342" y="68" width="4" height="2" /><rect x="346" y="70" width="4" height="2" /><rect x="350" y="68" width="4" height="2" />
+      <rect x="498" y="62" width="4" height="2" /><rect x="502" y="64" width="4" height="2" /><rect x="506" y="62" width="4" height="2" />
+    </g>
+    <g class="batB" fill="#0f172a">
+      <rect x="394" y="56" width="3" height="2" /><rect x="397" y="58" width="3" height="2" /><rect x="400" y="56" width="3" height="2" />
+    </g>
 
     <!-- Ghostly Spectral Will-o'-the-Wisp Soul Embers -->
     <g class="wisp1">
@@ -683,11 +605,11 @@ def render_guestbook_svg(entries: list) -> str:
 {col_l_svg}
 {pier_svg}
 
-    <!-- HD PIXEL-ART CHARON THE FERRYMAN Rowing His Skull-Prow Gondola Across the Styx! -->
+    <!-- SLEEK POINTY BLACK-ROBED CHARON Rowing Notes Across the Misty River Styx -->
     <g class="charonFerry">
-      <!-- Warm Golden Brass Lantern Glow Halo Traveling with the Spiral Prow -->
-      <circle cx="170" cy="68" r="42" fill="url(#goldLanternAura)" />
-      <!-- Spectral Rippling Wake Behind Charon's Gondola -->
+      <!-- Cold Misty Blue Cavern Backlight Behind Charon so His Black Death Robes Pop -->
+      <ellipse cx="86" cy="68" rx="76" ry="56" fill="url(#styxMistAura)" />
+      <!-- Spectral Rippling Wake Behind Charon's Boat -->
       <rect x="-38" y="136" width="42" height="3" fill="#2dd4bf" fill-opacity="0.45" />
       <rect x="-64" y="140" width="32" height="2" fill="#5eead4" fill-opacity="0.30" />
 {charon_svg}
