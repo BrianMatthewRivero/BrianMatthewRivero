@@ -110,10 +110,10 @@
 
 ---
 
-### `> $ ./telemetry.sh --stats`
+### `> $ ./telemetry.sh --lost-city`
 
 <p align="center">
-  <img src="./assets/stats.svg" alt="pinakro Self-Hosted Terminal Telemetry & Stack Mix" width="100%" />
+  <img src="./assets/stats.svg" alt="pinakro Lost City of Gold Terminal Telemetry &amp; Relic Archive" width="100%" />
 </p>
 
 ### `> $ ./snake.sh --contributions`
