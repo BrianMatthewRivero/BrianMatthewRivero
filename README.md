@@ -118,14 +118,14 @@
 ### `> $ tail -n 8 /var/log/visitors.log`
 
 <!-- GUESTBOOK:START -->
-```text
-[2026-12-25] @BrianMatthewRivero  :: Welcome to the greenhouse! Water a plant or leave a note below.
-```
+<p align="center">
+  <img src="./assets/guestbook.svg" alt="Charon the Ferryman Delivering Visitor Notes Across the River Styx" width="100%" />
+</p>
 <!-- GUESTBOOK:END -->
 
 <p align="center">
-  <a href="https://github.com/BrianMatthewRivero/BrianMatthewRivero/issues/new?title=guestbook%7CHello+from+GitHub!&body=Replace+the+message+after+%60guestbook%7C%60+in+the+title+above+and+click+Submit+new+issue+to+sign+%2Fvar%2Flog%2Fvisitors.log!">
-    <img src="https://img.shields.io/badge/%E2%9C%8D%EF%B8%8F_SIGN_%2FVAR%2FLOG%2FVISITORS.LOG-131c24?style=for-the-badge&labelColor=238636" alt="Sign the terminal guestbook" />
+  <a href="https://github.com/BrianMatthewRivero/BrianMatthewRivero/issues/new?title=guestbook%7CHello+from+GitHub!&body=Replace+the+message+after+%60guestbook%7C%60+in+the+title+above+and+click+Submit+new+issue+to+hand+Charon+1+obol+and+ferry+your+note+to+%2Fvar%2Flog%2Fvisitors.log!">
+    <img src="https://img.shields.io/badge/%F0%9F%AA%99_PAY_1_OBOL_%C2%B7_FERRY_A_NOTE_VIA_CHARON-0a0f1a?style=for-the-badge&labelColor=0f766e" alt="Pay 1 Obol — Ferry a Note via Charon" />
   </a>
 </p>
 
