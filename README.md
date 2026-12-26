@@ -2,6 +2,12 @@
   <img src="./assets/banner.svg" alt="Brian Matthew Rivero (pinakro) — Animated Terminal Pixel Banner" width="100%" />
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/NOW_BUILDING-framesight_%2B_meridian-238636?style=flat-square&labelColor=0d1117" alt="Now Building" />
+  <img src="https://img.shields.io/badge/CAMPUS-Ateneo_de_Naga_%C2%B7_CpE-1f6feb?style=flat-square&labelColor=0d1117" alt="Ateneo de Naga CpE" />
+  <img src="https://img.shields.io/badge/HORIZON-Mt._Isarog_%C2%B7_Naga_City-a371f7?style=flat-square&labelColor=0d1117" alt="Mt. Isarog Naga City" />
+</p>
+
 <br />
 
 ### `> $ neofetch --profile`
@@ -16,7 +22,7 @@
      █░░░▒▒▓█             FOCUS     :: On-device AI, Quant Terminals & Web Apps
    ██░░░▒▒▓█              COPILOTS  :: Antigravity · Claude · & the AI crew
   █▓░░░▒▒▓█               SHELL     :: bash / tmux / caffeine-powered
-   ███████                STATUS    :: [ONLINE] shipping ideas from Naga City
+   ███████                STATUS    :: [ONLINE] shipping ideas under Mt. Isarog
 ```
 
 ---
@@ -24,19 +30,19 @@
 ### `> $ ./greenhouse.sh --garden`
 
 <p align="center">
-  <img src="./assets/garden.svg" alt="pinakro's Live Weather Pixel Project Garden — framesight, meridian, vantageBase, acousticmanifold, col_lab4" width="100%" />
+  <img src="./assets/garden.svg" alt="pinakro's Live Naga City Weather & Holiday Pixel Project Garden" width="100%" />
 </p>
 
 <p align="center">
-  <sub>🌦️ Synced live with <strong>Naga City, PH</strong> weather, calendar holiday themes (Pasko, New Year, Valentine's, Kalayaan, Peñafrancia &amp; Halloween), and time-of-day every 2 hours. Plants evolve from <strong>Sprout → Growing → Bloom → ★ Harvest</strong> as visitors water them!</sub>
+  <sub>🌦️ Live <strong>Naga City, PH</strong> weather &amp; Mt. Isarog horizon · full-profile holiday themes · cat sleeps at night &amp; Banana Buddy opens an umbrella in the rain. Plants evolve from <strong>Sprout → Growing → Bloom → ★ Harvest</strong>!</sub>
 </p>
 
 <details>
-  <summary><code>🌻 [01] framesight</code> — <strong>Aperture Bloom</strong> · <code>Kotlin · Android · Camera2 · On-Device AI</code> <em>[PRIVATE]</em></summary>
+  <summary>🌻 <strong><code>framesight</code></strong> — Aperture Bloom · <em>Kotlin / On-Device AI</em></summary>
   <br />
 
   ```text
-  SPECIES   :: Helianthus camerae ("Aperture Bloom")
+  SPECIES   :: Helianthus camerae ("Aperture Bloom") · [PRIVATE]
   BRIEF     :: Compose with confidence — an on-device AI Android viewfinder &
                Camera2 Pro camera that spots aesthetic vertical shots in real time.
   STACK     :: Kotlin · Android SDK · Camera2 API · On-Device ML
@@ -44,11 +50,11 @@
 </details>
 
 <details>
-  <summary><code>🌵 [02] meridian</code> — <strong>Quant Cactus</strong> · <code>TypeScript · React 19 · FastAPI · DuckDB · Tauri v2</code> <em>[PRIVATE]</em></summary>
+  <summary>🌵 <strong><code>meridian</code></strong> — Quant Cactus · <em>TypeScript / Tauri v2</em></summary>
   <br />
 
   ```text
-  SPECIES   :: Cereus quantus ("Quant Cactus")
+  SPECIES   :: Cereus quantus ("Quant Cactus") · [PRIVATE]
   BRIEF     :: Personal Macro, Quant & Energy Research Terminal built for
                local-first data exploration and market analysis.
   STACK     :: TypeScript · React 19 · FastAPI · DuckDB · Tauri v2
@@ -56,33 +62,33 @@
 </details>
 
 <details>
-  <summary><code>🪴 [03] vantageBase</code> — <strong>Kotlin Bonsai</strong> · <code>Kotlin · Android</code> <em>[PRIVATE]</em></summary>
+  <summary>🪴 <strong><code>vantageBase</code></strong> — Kotlin Bonsai · <em>Kotlin / Android</em></summary>
   <br />
 
   ```text
-  SPECIES   :: Ficus kotlinensis ("Kotlin Bonsai")
+  SPECIES   :: Ficus kotlinensis ("Kotlin Bonsai") · [PRIVATE]
   BRIEF     :: Modular Kotlin app foundation and reusable mobile utilities.
   STACK     :: Kotlin · Android
   ```
 </details>
 
 <details>
-  <summary><code>🌿 [04] acousticmanifold</code> — <strong>Harmonic Fern</strong> · <code>TypeScript · Web Audio</code> <em>[PRIVATE]</em></summary>
+  <summary>🌿 <strong><code>acousticmanifold</code></strong> — Harmonic Fern · <em>TypeScript / Web Audio</em></summary>
   <br />
 
   ```text
-  SPECIES   :: Nephrolepis resonans ("Harmonic Fern")
+  SPECIES   :: Nephrolepis resonans ("Harmonic Fern") · [PRIVATE]
   BRIEF     :: Interactive sound & acoustic-space visualizer in the browser.
   STACK     :: TypeScript · Web Audio
   ```
 </details>
 
 <details>
-  <summary><code>🌹 [05] col_lab4 (myADNU Larper)</code> — <strong>Ruby Rose</strong> · <code>Ruby on Rails 8 · MySQL · Docker</code> <em>[PUBLIC · COLLAB]</em></summary>
+  <summary>🌹 <strong><code>col_lab4</code></strong> — Ruby Rose · <em>Rails 8 / Docker [PUBLIC]</em></summary>
   <br />
 
   ```text
-  SPECIES   :: Rosa railsensis ("Ruby Rose")
+  SPECIES   :: Rosa railsensis ("Ruby Rose") · [PUBLIC · COLLAB]
   BRIEF     :: myADNU Larper — AdNU Academic Management System built with Rails 8,
                MySQL & Docker Compose (Staff Portal, batch grades, section transfers,
                attendance sheets & room schedules).
@@ -132,7 +138,7 @@
 
 <p align="center">
   <a href="https://github.com/BrianMatthewRivero/BrianMatthewRivero/issues/new?title=guestbook%7CHello+from+GitHub!&body=Replace+the+message+after+%60guestbook%7C%60+in+the+title+above+and+click+Submit+new+issue+to+sign+%2Fvar%2Flog%2Fvisitors.log!">
-    <img src="https://img.shields.io/badge/%E2%9C%8D%EF%B8%8F_SIGN_%2FVAR%2FLOG%2FVISITORS.LOG-0d1117?style=for-the-badge&color=131c24&labelColor=238636" alt="Sign the terminal guestbook" />
+    <img src="https://img.shields.io/badge/%E2%9C%8D%EF%B8%8F_SIGN_%2FVAR%2FLOG%2FVISITORS.LOG-131c24?style=for-the-badge&labelColor=238636" alt="Sign the terminal guestbook" />
   </a>
 </p>
 
@@ -142,28 +148,28 @@
 
 **Languages & Systems**
 
-![Kotlin](https://img.shields.io/badge/KOTLIN-0d1117?style=flat-square&logo=kotlin&logoColor=7F52FF&labelColor=0d1117)
-![TypeScript](https://img.shields.io/badge/TYPESCRIPT-0d1117?style=flat-square&logo=typescript&logoColor=3178C6&labelColor=0d1117)
-![Python](https://img.shields.io/badge/PYTHON-0d1117?style=flat-square&logo=python&logoColor=FACC15&labelColor=0d1117)
-![Ruby](https://img.shields.io/badge/RUBY-0d1117?style=flat-square&logo=ruby&logoColor=CC342D&labelColor=0d1117)
-![HTML5](https://img.shields.io/badge/HTML5-0d1117?style=flat-square&logo=html5&logoColor=E34F26&labelColor=0d1117)
+![Kotlin](https://img.shields.io/badge/KOTLIN-0d1117?style=flat-square&logo=kotlin&logoColor=7F52FF&labelColor=161b22)
+![TypeScript](https://img.shields.io/badge/TYPESCRIPT-0d1117?style=flat-square&logo=typescript&logoColor=3178C6&labelColor=161b22)
+![Python](https://img.shields.io/badge/PYTHON-0d1117?style=flat-square&logo=python&logoColor=FACC15&labelColor=161b22)
+![Ruby](https://img.shields.io/badge/RUBY-0d1117?style=flat-square&logo=ruby&logoColor=CC342D&labelColor=161b22)
+![HTML5](https://img.shields.io/badge/HTML5-0d1117?style=flat-square&logo=html5&logoColor=E34F26&labelColor=161b22)
 
 **Frameworks, Desktop & Data**
 
-![React](https://img.shields.io/badge/REACT_19-0d1117?style=flat-square&logo=react&logoColor=61DAFB&labelColor=0d1117)
-![Tauri](https://img.shields.io/badge/TAURI_V2-0d1117?style=flat-square&logo=tauri&logoColor=FFC131&labelColor=0d1117)
-![FastAPI](https://img.shields.io/badge/FASTAPI-0d1117?style=flat-square&logo=fastapi&logoColor=009688&labelColor=0d1117)
-![Ruby on Rails](https://img.shields.io/badge/RAILS_8-0d1117?style=flat-square&logo=rubyonrails&logoColor=D30001&labelColor=0d1117)
-![DuckDB](https://img.shields.io/badge/DUCKDB-0d1117?style=flat-square&logo=duckdb&logoColor=FFF000&labelColor=0d1117)
-![MySQL](https://img.shields.io/badge/MYSQL-0d1117?style=flat-square&logo=mysql&logoColor=4479A1&labelColor=0d1117)
-![Docker](https://img.shields.io/badge/DOCKER-0d1117?style=flat-square&logo=docker&logoColor=2496ED&labelColor=0d1117)
-![Android](https://img.shields.io/badge/ANDROID_/_CAMERA2-0d1117?style=flat-square&logo=android&logoColor=3DDC84&labelColor=0d1117)
+![React](https://img.shields.io/badge/REACT_19-0d1117?style=flat-square&logo=react&logoColor=61DAFB&labelColor=161b22)
+![Tauri](https://img.shields.io/badge/TAURI_V2-0d1117?style=flat-square&logo=tauri&logoColor=FFC131&labelColor=161b22)
+![FastAPI](https://img.shields.io/badge/FASTAPI-0d1117?style=flat-square&logo=fastapi&logoColor=009688&labelColor=161b22)
+![Ruby on Rails](https://img.shields.io/badge/RAILS_8-0d1117?style=flat-square&logo=rubyonrails&logoColor=D30001&labelColor=161b22)
+![DuckDB](https://img.shields.io/badge/DUCKDB-0d1117?style=flat-square&logo=duckdb&logoColor=FFF000&labelColor=161b22)
+![MySQL](https://img.shields.io/badge/MYSQL-0d1117?style=flat-square&logo=mysql&logoColor=4479A1&labelColor=161b22)
+![Docker](https://img.shields.io/badge/DOCKER-0d1117?style=flat-square&logo=docker&logoColor=2496ED&labelColor=161b22)
+![Android](https://img.shields.io/badge/ANDROID_/_CAMERA2-0d1117?style=flat-square&logo=android&logoColor=3DDC84&labelColor=161b22)
 
 **AI Agents & Co-pilots**
 
-![Antigravity](https://img.shields.io/badge/ANTIGRAVITY-0d1117?style=flat-square&color=0d1117&labelColor=131c24&label=%E2%96%B8)
-![Claude](https://img.shields.io/badge/CLAUDE-0d1117?style=flat-square&logo=claude&logoColor=D97757&labelColor=0d1117)
-![AI Agents](https://img.shields.io/badge/%26_OTHER_AI_COPILOTS-0d1117?style=flat-square&color=0d1117&labelColor=131c24&label=%E2%96%B8)
+![Antigravity](https://img.shields.io/badge/ANTIGRAVITY-0d1117?style=flat-square&color=0d1117&labelColor=161b22&label=%E2%96%B8)
+![Claude](https://img.shields.io/badge/CLAUDE-0d1117?style=flat-square&logo=claude&logoColor=D97757&labelColor=161b22)
+![AI Agents](https://img.shields.io/badge/%26_OTHER_AI_COPILOTS-0d1117?style=flat-square&color=0d1117&labelColor=161b22&label=%E2%96%B8)
 
 ---
 
