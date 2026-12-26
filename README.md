@@ -160,6 +160,12 @@
   <img src="./assets/yamato.svg" alt="High-Definition Pixel Art of Battleship Yamato Sailing Gloriously with Turrets Raised" width="100%" />
 </p>
 
+### `> $ ./leopard2.sh --l55-ready`
+
+<p align="center">
+  <img src="./assets/leopard.svg" alt="High-Definition Pixel Art of Leopard 2A7 Main Battle Tank" width="100%" />
+</p>
+
 <br />
 
 <p align="center">

@@ -82,6 +82,7 @@ jobs:
           python3 scripts/update_toolchain.py
           python3 scripts/update_datacenter.py
           python3 scripts/update_yamato.py
+          python3 scripts/update_leopard.py
           python3 scripts/update_footer.py
 
           echo "kind=$ACTION_KIND" >> "$GITHUB_OUTPUT"
@@ -91,7 +92,7 @@ jobs:
         run: |
           git config user.name "pinakro-garden-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/banner.svg assets/neofetch.svg assets/garden.svg assets/stats.svg assets/dragon.svg assets/guestbook.svg assets/toolchain.svg assets/datacenter.svg assets/yamato.svg assets/footer.svg garden_state.json guestbook.json README.md
+          git add assets/banner.svg assets/neofetch.svg assets/garden.svg assets/stats.svg assets/dragon.svg assets/guestbook.svg assets/toolchain.svg assets/datacenter.svg assets/yamato.svg assets/leopard.svg assets/footer.svg garden_state.json guestbook.json README.md
           if ! git diff --cached --quiet; then
             git commit -m "chore(profile): sync Naga City weather, holiday theme & telemetry"
             git push
