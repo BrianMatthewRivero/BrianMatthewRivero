@@ -151,11 +151,17 @@
 ### `> $ cat /etc/motd`
 
 ```text
-┌─────────────────────────────────────────────────────────────────────────┐
-│  "Musa acuminata × balbisiana, ABB Group."                              │
-│   — Botanically a Saba banana. Technically compiling Kotlin & TS.       │
-└─────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────────────┐
+│  "Musa acuminata x balbisiana, ABB Group."                            │
+│   — Botanically a Saba banana. Technically compiling Kotlin & TS.     │
+└───────────────────────────────────────────────────────────────────────┘
 ```
+
+### `> $ ./overlords_dc.sh --hydrate`
+
+<p align="center">
+  <img src="./assets/datacenter.svg" alt="AI Overlords Water-Cooling Datacenter Siphoning River Water" width="100%" />
+</p>
 
 <br />
 
