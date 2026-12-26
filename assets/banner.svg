@@ -214,323 +214,39 @@
     <!-- Armored Sir Saba Banana Knight Standing Guard at the Sunlit Castle Steps -->
     <g shape-rendering="crispEdges" class="sirSaba">
       <!-- Crisp Ground Contact Shadow on the Sunlit Steps -->
-      <rect x="424" y="421" width="32" height="4" fill="#0b101d" fill-opacity="0.58" />
-      <rect x="434" y="376" width="2" height="2" fill="#05070b" />
-      <rect x="436" y="376" width="2" height="2" fill="#05070b" />
-      <rect x="438" y="376" width="2" height="2" fill="#05070b" />
-      <rect x="440" y="376" width="2" height="2" fill="#05070b" />
-      <rect x="432" y="378" width="2" height="2" fill="#05070b" />
-      <rect x="434" y="378" width="2" height="2" fill="#dc2626" />
-      <rect x="436" y="378" width="2" height="2" fill="#dc2626" />
-      <rect x="438" y="378" width="2" height="2" fill="#991b1b" />
-      <rect x="440" y="378" width="2" height="2" fill="#05070b" />
-      <rect x="434" y="380" width="2" height="2" fill="#05070b" />
-      <rect x="436" y="380" width="2" height="2" fill="#dc2626" />
-      <rect x="438" y="380" width="2" height="2" fill="#dc2626" />
-      <rect x="440" y="380" width="2" height="2" fill="#dc2626" />
-      <rect x="442" y="380" width="2" height="2" fill="#05070b" />
-      <rect x="460" y="380" width="2" height="2" fill="#38bdf8" />
-      <rect x="462" y="380" width="2" height="2" fill="#05070b" />
-      <rect x="432" y="382" width="2" height="2" fill="#05070b" />
-      <rect x="434" y="382" width="2" height="2" fill="#05070b" />
-      <rect x="436" y="382" width="2" height="2" fill="#e2e8f0" />
-      <rect x="438" y="382" width="2" height="2" fill="#e2e8f0" />
-      <rect x="440" y="382" width="2" height="2" fill="#e2e8f0" />
-      <rect x="442" y="382" width="2" height="2" fill="#05070b" />
-      <rect x="444" y="382" width="2" height="2" fill="#05070b" />
-      <rect x="458" y="382" width="2" height="2" fill="#05070b" />
-      <rect x="460" y="382" width="2" height="2" fill="#ffffff" />
-      <rect x="462" y="382" width="2" height="2" fill="#38bdf8" />
-      <rect x="464" y="382" width="2" height="2" fill="#05070b" />
-      <rect x="430" y="384" width="2" height="2" fill="#05070b" />
-      <rect x="432" y="384" width="2" height="2" fill="#e2e8f0" />
-      <rect x="434" y="384" width="2" height="2" fill="#e2e8f0" />
-      <rect x="436" y="384" width="2" height="2" fill="#ffffff" />
-      <rect x="438" y="384" width="2" height="2" fill="#ffffff" />
-      <rect x="440" y="384" width="2" height="2" fill="#e2e8f0" />
-      <rect x="442" y="384" width="2" height="2" fill="#e2e8f0" />
-      <rect x="444" y="384" width="2" height="2" fill="#94a3b8" />
-      <rect x="446" y="384" width="2" height="2" fill="#05070b" />
-      <rect x="456" y="384" width="2" height="2" fill="#05070b" />
-      <rect x="458" y="384" width="2" height="2" fill="#ffffff" />
-      <rect x="460" y="384" width="2" height="2" fill="#fef08a" />
-      <rect x="462" y="384" width="2" height="2" fill="#ffffff" />
-      <rect x="464" y="384" width="2" height="2" fill="#05070b" />
-      <rect x="430" y="386" width="2" height="2" fill="#05070b" />
-      <rect x="432" y="386" width="2" height="2" fill="#e2e8f0" />
-      <rect x="434" y="386" width="2" height="2" fill="#475569" />
-      <rect x="436" y="386" width="2" height="2" fill="#05070b" />
-      <rect x="438" y="386" width="2" height="2" fill="#05070b" />
-      <rect x="440" y="386" width="2" height="2" fill="#05070b" />
-      <rect x="442" y="386" width="2" height="2" fill="#475569" />
-      <rect x="444" y="386" width="2" height="2" fill="#e2e8f0" />
-      <rect x="446" y="386" width="2" height="2" fill="#05070b" />
-      <rect x="454" y="386" width="2" height="2" fill="#05070b" />
-      <rect x="456" y="386" width="2" height="2" fill="#ffffff" />
-      <rect x="458" y="386" width="2" height="2" fill="#fef08a" />
-      <rect x="460" y="386" width="2" height="2" fill="#facc15" />
-      <rect x="462" y="386" width="2" height="2" fill="#05070b" />
-      <rect x="430" y="388" width="2" height="2" fill="#05070b" />
-      <rect x="432" y="388" width="2" height="2" fill="#e2e8f0" />
-      <rect x="434" y="388" width="2" height="2" fill="#e2e8f0" />
-      <rect x="436" y="388" width="2" height="2" fill="#94a3b8" />
-      <rect x="438" y="388" width="2" height="2" fill="#94a3b8" />
-      <rect x="440" y="388" width="2" height="2" fill="#94a3b8" />
-      <rect x="442" y="388" width="2" height="2" fill="#e2e8f0" />
-      <rect x="444" y="388" width="2" height="2" fill="#e2e8f0" />
-      <rect x="446" y="388" width="2" height="2" fill="#05070b" />
-      <rect x="452" y="388" width="2" height="2" fill="#05070b" />
-      <rect x="454" y="388" width="2" height="2" fill="#ffffff" />
-      <rect x="456" y="388" width="2" height="2" fill="#fef08a" />
-      <rect x="458" y="388" width="2" height="2" fill="#facc15" />
-      <rect x="460" y="388" width="2" height="2" fill="#05070b" />
-      <rect x="432" y="390" width="2" height="2" fill="#05070b" />
-      <rect x="434" y="390" width="2" height="2" fill="#facc15" />
-      <rect x="436" y="390" width="2" height="2" fill="#facc15" />
-      <rect x="438" y="390" width="2" height="2" fill="#facc15" />
-      <rect x="440" y="390" width="2" height="2" fill="#facc15" />
-      <rect x="442" y="390" width="2" height="2" fill="#facc15" />
-      <rect x="444" y="390" width="2" height="2" fill="#05070b" />
-      <rect x="450" y="390" width="2" height="2" fill="#05070b" />
-      <rect x="452" y="390" width="2" height="2" fill="#ffffff" />
-      <rect x="454" y="390" width="2" height="2" fill="#fef08a" />
-      <rect x="456" y="390" width="2" height="2" fill="#facc15" />
-      <rect x="458" y="390" width="2" height="2" fill="#05070b" />
-      <rect x="428" y="392" width="2" height="2" fill="#05070b" />
-      <rect x="430" y="392" width="2" height="2" fill="#05070b" />
-      <rect x="432" y="392" width="2" height="2" fill="#2563eb" />
-      <rect x="434" y="392" width="2" height="2" fill="#2563eb" />
-      <rect x="436" y="392" width="2" height="2" fill="#84cc16" />
-      <rect x="438" y="392" width="2" height="2" fill="#84cc16" />
-      <rect x="440" y="392" width="2" height="2" fill="#2563eb" />
-      <rect x="442" y="392" width="2" height="2" fill="#2563eb" />
-      <rect x="444" y="392" width="2" height="2" fill="#05070b" />
-      <rect x="448" y="392" width="2" height="2" fill="#05070b" />
-      <rect x="450" y="392" width="2" height="2" fill="#ffffff" />
-      <rect x="452" y="392" width="2" height="2" fill="#fef08a" />
-      <rect x="454" y="392" width="2" height="2" fill="#facc15" />
-      <rect x="456" y="392" width="2" height="2" fill="#05070b" />
-      <rect x="426" y="394" width="2" height="2" fill="#05070b" />
-      <rect x="428" y="394" width="2" height="2" fill="#93c5fd" />
-      <rect x="430" y="394" width="2" height="2" fill="#2563eb" />
-      <rect x="432" y="394" width="2" height="2" fill="#1e3a8a" />
-      <rect x="434" y="394" width="2" height="2" fill="#05070b" />
-      <rect x="436" y="394" width="2" height="2" fill="#fef08a" />
-      <rect x="438" y="394" width="2" height="2" fill="#facc15" />
-      <rect x="440" y="394" width="2" height="2" fill="#05070b" />
-      <rect x="442" y="394" width="2" height="2" fill="#05070b" />
-      <rect x="444" y="394" width="2" height="2" fill="#2563eb" />
-      <rect x="446" y="394" width="2" height="2" fill="#05070b" />
-      <rect x="448" y="394" width="2" height="2" fill="#05070b" />
-      <rect x="450" y="394" width="2" height="2" fill="#facc15" />
-      <rect x="452" y="394" width="2" height="2" fill="#ca8a04" />
-      <rect x="454" y="394" width="2" height="2" fill="#05070b" />
-      <rect x="424" y="396" width="2" height="2" fill="#05070b" />
-      <rect x="426" y="396" width="2" height="2" fill="#93c5fd" />
-      <rect x="428" y="396" width="2" height="2" fill="#2563eb" />
-      <rect x="430" y="396" width="2" height="2" fill="#1e3a8a" />
-      <rect x="432" y="396" width="2" height="2" fill="#1e3a8a" />
-      <rect x="434" y="396" width="2" height="2" fill="#05070b" />
-      <rect x="436" y="396" width="2" height="2" fill="#ffffff" />
-      <rect x="438" y="396" width="2" height="2" fill="#fef08a" />
-      <rect x="440" y="396" width="2" height="2" fill="#facc15" />
-      <rect x="442" y="396" width="2" height="2" fill="#facc15" />
-      <rect x="444" y="396" width="2" height="2" fill="#2563eb" />
-      <rect x="446" y="396" width="2" height="2" fill="#05070b" />
-      <rect x="448" y="396" width="2" height="2" fill="#facc15" />
-      <rect x="450" y="396" width="2" height="2" fill="#ca8a04" />
-      <rect x="452" y="396" width="2" height="2" fill="#05070b" />
-      <rect x="422" y="398" width="2" height="2" fill="#05070b" />
-      <rect x="424" y="398" width="2" height="2" fill="#93c5fd" />
-      <rect x="426" y="398" width="2" height="2" fill="#2563eb" />
-      <rect x="428" y="398" width="2" height="2" fill="#1e3a8a" />
-      <rect x="430" y="398" width="2" height="2" fill="#1e3a8a" />
-      <rect x="432" y="398" width="2" height="2" fill="#05070b" />
-      <rect x="434" y="398" width="2" height="2" fill="#ffffff" />
-      <rect x="436" y="398" width="2" height="2" fill="#fef08a" />
-      <rect x="438" y="398" width="2" height="2" fill="#facc15" />
-      <rect x="440" y="398" width="2" height="2" fill="#facc15" />
-      <rect x="442" y="398" width="2" height="2" fill="#facc15" />
-      <rect x="444" y="398" width="2" height="2" fill="#eab308" />
-      <rect x="446" y="398" width="2" height="2" fill="#05070b" />
-      <rect x="448" y="398" width="2" height="2" fill="#ca8a04" />
-      <rect x="450" y="398" width="2" height="2" fill="#05070b" />
-      <rect x="416" y="400" width="2" height="2" fill="#05070b" />
-      <rect x="418" y="400" width="2" height="2" fill="#05070b" />
-      <rect x="420" y="400" width="2" height="2" fill="#05070b" />
-      <rect x="422" y="400" width="2" height="2" fill="#05070b" />
-      <rect x="424" y="400" width="2" height="2" fill="#93c5fd" />
-      <rect x="426" y="400" width="2" height="2" fill="#2563eb" />
-      <rect x="428" y="400" width="2" height="2" fill="#1e3a8a" />
-      <rect x="430" y="400" width="2" height="2" fill="#05070b" />
-      <rect x="432" y="400" width="2" height="2" fill="#ffffff" />
-      <rect x="434" y="400" width="2" height="2" fill="#fef08a" />
-      <rect x="436" y="400" width="2" height="2" fill="#facc15" />
-      <rect x="438" y="400" width="2" height="2" fill="#facc15" />
-      <rect x="440" y="400" width="2" height="2" fill="#facc15" />
-      <rect x="442" y="400" width="2" height="2" fill="#eab308" />
-      <rect x="444" y="400" width="2" height="2" fill="#eab308" />
-      <rect x="446" y="400" width="2" height="2" fill="#05070b" />
-      <rect x="448" y="400" width="2" height="2" fill="#05070b" />
-      <rect x="414" y="402" width="2" height="2" fill="#05070b" />
-      <rect x="416" y="402" width="2" height="2" fill="#facc15" />
-      <rect x="418" y="402" width="2" height="2" fill="#dc2626" />
-      <rect x="420" y="402" width="2" height="2" fill="#dc2626" />
-      <rect x="422" y="402" width="2" height="2" fill="#facc15" />
-      <rect x="424" y="402" width="2" height="2" fill="#05070b" />
-      <rect x="426" y="402" width="2" height="2" fill="#2563eb" />
-      <rect x="428" y="402" width="2" height="2" fill="#1e3a8a" />
-      <rect x="430" y="402" width="2" height="2" fill="#05070b" />
-      <rect x="432" y="402" width="2" height="2" fill="#ffffff" />
-      <rect x="434" y="402" width="2" height="2" fill="#fef08a" />
-      <rect x="436" y="402" width="2" height="2" fill="#facc15" />
-      <rect x="438" y="402" width="2" height="2" fill="#facc15" />
-      <rect x="440" y="402" width="2" height="2" fill="#facc15" />
-      <rect x="442" y="402" width="2" height="2" fill="#facc15" />
-      <rect x="444" y="402" width="2" height="2" fill="#eab308" />
-      <rect x="446" y="402" width="2" height="2" fill="#ca8a04" />
-      <rect x="448" y="402" width="2" height="2" fill="#2563eb" />
-      <rect x="450" y="402" width="2" height="2" fill="#05070b" />
-      <rect x="414" y="404" width="2" height="2" fill="#05070b" />
-      <rect x="416" y="404" width="2" height="2" fill="#facc15" />
-      <rect x="418" y="404" width="2" height="2" fill="#ffffff" />
-      <rect x="420" y="404" width="2" height="2" fill="#ffffff" />
-      <rect x="422" y="404" width="2" height="2" fill="#facc15" />
-      <rect x="424" y="404" width="2" height="2" fill="#05070b" />
-      <rect x="426" y="404" width="2" height="2" fill="#2563eb" />
-      <rect x="428" y="404" width="2" height="2" fill="#1e3a8a" />
-      <rect x="430" y="404" width="2" height="2" fill="#05070b" />
-      <rect x="432" y="404" width="2" height="2" fill="#ffffff" />
-      <rect x="434" y="404" width="2" height="2" fill="#fef08a" />
-      <rect x="436" y="404" width="2" height="2" fill="#facc15" />
-      <rect x="438" y="404" width="2" height="2" fill="#facc15" />
-      <rect x="440" y="404" width="2" height="2" fill="#facc15" />
-      <rect x="442" y="404" width="2" height="2" fill="#facc15" />
-      <rect x="444" y="404" width="2" height="2" fill="#eab308" />
-      <rect x="446" y="404" width="2" height="2" fill="#ca8a04" />
-      <rect x="448" y="404" width="2" height="2" fill="#1e3a8a" />
-      <rect x="450" y="404" width="2" height="2" fill="#05070b" />
-      <rect x="414" y="406" width="2" height="2" fill="#05070b" />
-      <rect x="416" y="406" width="2" height="2" fill="#facc15" />
-      <rect x="418" y="406" width="2" height="2" fill="#dc2626" />
-      <rect x="420" y="406" width="2" height="2" fill="#dc2626" />
-      <rect x="422" y="406" width="2" height="2" fill="#facc15" />
-      <rect x="424" y="406" width="2" height="2" fill="#05070b" />
-      <rect x="426" y="406" width="2" height="2" fill="#2563eb" />
-      <rect x="428" y="406" width="2" height="2" fill="#1e3a8a" />
-      <rect x="430" y="406" width="2" height="2" fill="#05070b" />
-      <rect x="432" y="406" width="2" height="2" fill="#ffffff" />
-      <rect x="434" y="406" width="2" height="2" fill="#fef08a" />
-      <rect x="436" y="406" width="2" height="2" fill="#facc15" />
-      <rect x="438" y="406" width="2" height="2" fill="#facc15" />
-      <rect x="440" y="406" width="2" height="2" fill="#facc15" />
-      <rect x="442" y="406" width="2" height="2" fill="#eab308" />
-      <rect x="444" y="406" width="2" height="2" fill="#eab308" />
-      <rect x="446" y="406" width="2" height="2" fill="#ca8a04" />
-      <rect x="448" y="406" width="2" height="2" fill="#1e3a8a" />
-      <rect x="450" y="406" width="2" height="2" fill="#05070b" />
-      <rect x="414" y="408" width="2" height="2" fill="#05070b" />
-      <rect x="416" y="408" width="2" height="2" fill="#facc15" />
-      <rect x="418" y="408" width="2" height="2" fill="#dc2626" />
-      <rect x="420" y="408" width="2" height="2" fill="#dc2626" />
-      <rect x="422" y="408" width="2" height="2" fill="#facc15" />
-      <rect x="424" y="408" width="2" height="2" fill="#05070b" />
-      <rect x="426" y="408" width="2" height="2" fill="#2563eb" />
-      <rect x="428" y="408" width="2" height="2" fill="#1e3a8a" />
-      <rect x="430" y="408" width="2" height="2" fill="#05070b" />
-      <rect x="432" y="408" width="2" height="2" fill="#fef08a" />
-      <rect x="434" y="408" width="2" height="2" fill="#facc15" />
-      <rect x="436" y="408" width="2" height="2" fill="#facc15" />
-      <rect x="438" y="408" width="2" height="2" fill="#facc15" />
-      <rect x="440" y="408" width="2" height="2" fill="#facc15" />
-      <rect x="442" y="408" width="2" height="2" fill="#eab308" />
-      <rect x="444" y="408" width="2" height="2" fill="#eab308" />
-      <rect x="446" y="408" width="2" height="2" fill="#ca8a04" />
-      <rect x="448" y="408" width="2" height="2" fill="#1e3a8a" />
-      <rect x="450" y="408" width="2" height="2" fill="#05070b" />
-      <rect x="416" y="410" width="2" height="2" fill="#05070b" />
-      <rect x="418" y="410" width="2" height="2" fill="#facc15" />
-      <rect x="420" y="410" width="2" height="2" fill="#facc15" />
-      <rect x="422" y="410" width="2" height="2" fill="#05070b" />
-      <rect x="424" y="410" width="2" height="2" fill="#05070b" />
-      <rect x="426" y="410" width="2" height="2" fill="#2563eb" />
-      <rect x="428" y="410" width="2" height="2" fill="#1e3a8a" />
-      <rect x="430" y="410" width="2" height="2" fill="#1e3a8a" />
-      <rect x="432" y="410" width="2" height="2" fill="#05070b" />
-      <rect x="434" y="410" width="2" height="2" fill="#facc15" />
-      <rect x="436" y="410" width="2" height="2" fill="#facc15" />
-      <rect x="438" y="410" width="2" height="2" fill="#facc15" />
-      <rect x="440" y="410" width="2" height="2" fill="#facc15" />
-      <rect x="442" y="410" width="2" height="2" fill="#eab308" />
-      <rect x="444" y="410" width="2" height="2" fill="#eab308" />
-      <rect x="446" y="410" width="2" height="2" fill="#ca8a04" />
-      <rect x="448" y="410" width="2" height="2" fill="#ca8a04" />
-      <rect x="450" y="410" width="2" height="2" fill="#05070b" />
-      <rect x="418" y="412" width="2" height="2" fill="#05070b" />
-      <rect x="420" y="412" width="2" height="2" fill="#05070b" />
-      <rect x="424" y="412" width="2" height="2" fill="#05070b" />
-      <rect x="426" y="412" width="2" height="2" fill="#2563eb" />
-      <rect x="428" y="412" width="2" height="2" fill="#2563eb" />
-      <rect x="430" y="412" width="2" height="2" fill="#1e3a8a" />
-      <rect x="432" y="412" width="2" height="2" fill="#1e3a8a" />
-      <rect x="434" y="412" width="2" height="2" fill="#05070b" />
-      <rect x="436" y="412" width="2" height="2" fill="#facc15" />
-      <rect x="438" y="412" width="2" height="2" fill="#facc15" />
-      <rect x="440" y="412" width="2" height="2" fill="#eab308" />
-      <rect x="442" y="412" width="2" height="2" fill="#eab308" />
-      <rect x="444" y="412" width="2" height="2" fill="#ca8a04" />
-      <rect x="446" y="412" width="2" height="2" fill="#ca8a04" />
-      <rect x="448" y="412" width="2" height="2" fill="#1e3a8a" />
-      <rect x="450" y="412" width="2" height="2" fill="#05070b" />
-      <rect x="424" y="414" width="2" height="2" fill="#05070b" />
-      <rect x="426" y="414" width="2" height="2" fill="#2563eb" />
-      <rect x="428" y="414" width="2" height="2" fill="#2563eb" />
-      <rect x="430" y="414" width="2" height="2" fill="#1e3a8a" />
-      <rect x="432" y="414" width="2" height="2" fill="#1e3a8a" />
-      <rect x="434" y="414" width="2" height="2" fill="#1e3a8a" />
-      <rect x="436" y="414" width="2" height="2" fill="#05070b" />
-      <rect x="438" y="414" width="2" height="2" fill="#05070b" />
-      <rect x="440" y="414" width="2" height="2" fill="#ca8a04" />
-      <rect x="442" y="414" width="2" height="2" fill="#ca8a04" />
-      <rect x="444" y="414" width="2" height="2" fill="#05070b" />
-      <rect x="446" y="414" width="2" height="2" fill="#05070b" />
-      <rect x="448" y="414" width="2" height="2" fill="#1e3a8a" />
-      <rect x="450" y="414" width="2" height="2" fill="#05070b" />
-      <rect x="426" y="416" width="2" height="2" fill="#05070b" />
-      <rect x="428" y="416" width="2" height="2" fill="#05070b" />
-      <rect x="430" y="416" width="2" height="2" fill="#2563eb" />
-      <rect x="432" y="416" width="2" height="2" fill="#1e3a8a" />
-      <rect x="434" y="416" width="2" height="2" fill="#1e3a8a" />
-      <rect x="436" y="416" width="2" height="2" fill="#05070b" />
-      <rect x="440" y="416" width="2" height="2" fill="#05070b" />
-      <rect x="442" y="416" width="2" height="2" fill="#05070b" />
-      <rect x="446" y="416" width="2" height="2" fill="#05070b" />
-      <rect x="448" y="416" width="2" height="2" fill="#1e3a8a" />
-      <rect x="450" y="416" width="2" height="2" fill="#05070b" />
-      <rect x="430" y="418" width="2" height="2" fill="#05070b" />
-      <rect x="432" y="418" width="2" height="2" fill="#05070b" />
-      <rect x="434" y="418" width="2" height="2" fill="#05070b" />
-      <rect x="436" y="418" width="2" height="2" fill="#5c3a1e" />
-      <rect x="438" y="418" width="2" height="2" fill="#05070b" />
-      <rect x="440" y="418" width="2" height="2" fill="#05070b" />
-      <rect x="442" y="418" width="2" height="2" fill="#5c3a1e" />
-      <rect x="444" y="418" width="2" height="2" fill="#05070b" />
-      <rect x="446" y="418" width="2" height="2" fill="#05070b" />
-      <rect x="448" y="418" width="2" height="2" fill="#05070b" />
-      <rect x="434" y="420" width="2" height="2" fill="#05070b" />
-      <rect x="436" y="420" width="2" height="2" fill="#05070b" />
-      <rect x="438" y="420" width="2" height="2" fill="#05070b" />
-      <rect x="440" y="420" width="2" height="2" fill="#05070b" />
-      <rect x="442" y="420" width="2" height="2" fill="#05070b" />
-      <rect x="444" y="420" width="2" height="2" fill="#05070b" />
+      <rect x="420" y="422" width="40" height="4" fill="#0b101d" fill-opacity="0.58" />
+      <path fill="#060810" d="M448 346h4v2h-4zM428 348h10v2h-10zM446 348h2v2h-2zM452 348h2v2h-2zM422 350h6v2h-6zM438 350h2v2h-2zM444 350h2v2h-2zM452 350h2v2h-2zM418 352h4v2h-4zM438 352h2v2h-2zM442 352h2v2h-2zM450 352h2v2h-2zM474 352h2v2h-2zM416 354h2v2h-2zM436 354h6v2h-6zM448 354h6v2h-6zM472 354h2v2h-2zM476 354h2v2h-2zM414 356h2v2h-2zM432 356h4v2h-4zM454 356h2v2h-2zM470 356h2v2h-2zM476 356h2v2h-2zM414 358h2v2h-2zM428 358h4v2h-4zM454 358h2v2h-2zM468 358h2v2h-2zM476 358h2v2h-2zM416 360h2v2h-2zM426 360h4v2h-4zM456 360h2v2h-2zM464 360h4v2h-4zM474 360h2v2h-2zM418 362h2v2h-2zM424 362h4v2h-4zM454 362h2v2h-2zM462 362h2v2h-2zM472 362h2v2h-2zM420 364h4v2h-4zM426 364h2v2h-2zM454 364h2v2h-2zM462 364h2v2h-2zM470 364h2v2h-2zM426 366h2v2h-2zM454 366h2v2h-2zM462 366h2v2h-2zM470 366h2v2h-2zM424 368h2v2h-2zM442 368h2v2h-2zM452 368h2v2h-2zM460 368h2v2h-2zM468 368h2v2h-2zM426 370h2v2h-2zM436 370h2v2h-2zM442 370h2v2h-2zM452 370h2v2h-2zM458 370h2v2h-2zM466 370h2v2h-2zM424 372h4v2h-4zM450 372h2v2h-2zM458 372h2v2h-2zM466 372h2v2h-2zM422 374h2v2h-2zM450 374h2v2h-2zM456 374h2v2h-2zM464 374h2v2h-2zM420 376h2v2h-2zM452 376h4v2h-4zM462 376h2v2h-2zM420 378h2v2h-2zM460 378h2v2h-2zM418 380h2v2h-2zM460 380h2v2h-2zM410 382h10v2h-10zM458 382h2v2h-2zM408 384h2v2h-2zM454 384h4v2h-4zM408 386h2v2h-2zM456 386h2v2h-2zM408 388h2v2h-2zM458 388h2v2h-2zM408 390h2v2h-2zM460 390h2v2h-2zM408 392h2v2h-2zM450 392h8v2h-8zM460 392h2v2h-2zM408 394h2v2h-2zM450 394h2v2h-2zM458 394h2v2h-2zM410 396h2v2h-2zM450 396h2v2h-2zM410 398h2v2h-2zM450 398h2v2h-2zM410 400h2v2h-2zM450 400h2v2h-2zM410 402h2v2h-2zM450 402h2v2h-2zM410 404h2v2h-2zM448 404h2v2h-2zM408 406h2v2h-2zM448 406h2v2h-2zM408 408h2v2h-2zM448 408h2v2h-2zM408 410h2v2h-2zM436 410h2v2h-2zM448 410h2v2h-2zM406 412h2v2h-2zM436 412h6v2h-6zM448 412h2v2h-2zM406 414h2v2h-2zM436 414h2v2h-2zM440 414h2v2h-2zM448 414h2v2h-2zM406 416h2v2h-2zM436 416h2v2h-2zM440 416h2v2h-2zM448 416h4v2h-4zM408 418h18v2h-18zM436 418h2v2h-2zM440 418h2v2h-2zM452 418h2v2h-2zM424 420h2v2h-2zM436 420h2v2h-2zM440 420h2v2h-2zM452 420h2v2h-2zM426 422h10v2h-10zM442 422h10v2h-10z" />
+      <path fill="#5c3a1e" d="M448 348h4v2h-4zM448 392h2v2h-2zM428 396h8v2h-8zM442 396h8v2h-8zM428 398h8v2h-8zM442 398h8v2h-8z" />
+      <path fill="#f87171" d="M428 350h10v2h-10zM422 352h16v2h-16zM420 354h2v2h-2zM418 356h2v2h-2zM418 358h2v2h-2zM420 360h2v2h-2zM422 362h2v2h-2zM446 394h2v2h-2z" />
+      <path fill="#3f6212" d="M446 350h2v2h-2zM450 350h2v2h-2z" />
+      <path fill="#65a30d" d="M448 350h2v2h-2zM444 352h2v2h-2zM448 352h2v2h-2zM442 354h2v2h-2zM446 354h2v2h-2z" />
+      <path fill="#a3e635" d="M446 352h2v2h-2zM444 354h2v2h-2z" />
+      <path fill="#dc2626" d="M418 354h2v2h-2zM422 354h14v2h-14zM416 356h2v2h-2zM420 356h12v2h-12zM412 386h4v2h-4zM412 388h4v2h-4zM412 390h4v2h-4zM412 392h4v2h-4z" />
+      <path fill="#f8fafc" d="M474 354h2v2h-2zM436 356h6v2h-6zM472 356h2v2h-2zM432 358h8v2h-8zM470 358h2v2h-2zM430 360h10v2h-10zM468 360h2v2h-2zM466 362h2v2h-2zM464 364h2v2h-2zM428 366h2v2h-2zM464 366h2v2h-2zM426 368h2v2h-2zM462 368h2v2h-2zM460 370h2v2h-2zM460 372h2v2h-2zM458 374h2v2h-2zM456 376h2v2h-2zM424 378h4v2h-4zM446 378h4v2h-4zM454 378h2v2h-2zM432 380h2v2h-2zM454 380h2v2h-2zM452 382h2v2h-2zM428 386h6v2h-6zM448 386h4v2h-4zM428 388h6v2h-6zM448 388h4v2h-4zM428 390h6v2h-6zM428 392h6v2h-6zM430 410h2v2h-2zM442 410h2v2h-2z" />
+      <path fill="#cbd5e1" d="M442 356h8v2h-8zM474 356h2v2h-2zM440 358h8v2h-8zM472 358h2v2h-2zM440 360h8v2h-8zM470 360h2v2h-2zM466 364h2v2h-2zM430 366h2v2h-2zM466 366h2v2h-2zM428 368h2v2h-2zM428 370h2v2h-2zM462 370h2v2h-2zM428 372h2v2h-2zM462 372h2v2h-2zM460 374h2v2h-2zM424 376h6v2h-6zM446 376h4v2h-4zM422 378h2v2h-2zM428 378h2v2h-2zM444 378h2v2h-2zM456 378h2v2h-2zM422 380h8v2h-8zM434 380h6v2h-6zM444 380h4v2h-4zM456 380h2v2h-2zM434 382h6v2h-6zM454 382h2v2h-2zM434 384h6v2h-6zM436 386h2v2h-2zM436 388h2v2h-2zM452 388h2v2h-2zM434 390h2v2h-2zM438 390h2v2h-2zM434 392h6v2h-6zM432 410h2v2h-2zM444 410h2v2h-2zM430 412h4v2h-4zM442 412h4v2h-4zM430 414h4v2h-4zM442 414h4v2h-4zM428 418h8v2h-8zM442 418h8v2h-8z" />
+      <path fill="#64748b" d="M450 356h4v2h-4zM448 358h6v2h-6zM474 358h2v2h-2zM448 360h8v2h-8zM472 360h2v2h-2zM470 362h2v2h-2zM468 364h2v2h-2zM432 366h2v2h-2zM450 366h4v2h-4zM468 366h2v2h-2zM430 368h2v2h-2zM448 368h4v2h-4zM466 368h2v2h-2zM430 370h2v2h-2zM448 370h2v2h-2zM464 370h2v2h-2zM430 372h2v2h-2zM448 372h2v2h-2zM464 372h2v2h-2zM462 374h2v2h-2zM460 376h2v2h-2zM458 378h2v2h-2zM440 380h4v2h-4zM458 380h2v2h-2zM422 382h8v2h-8zM442 382h6v2h-6zM456 382h2v2h-2zM442 384h2v2h-2zM440 386h4v2h-4zM440 388h4v2h-4zM440 390h4v2h-4zM440 392h4v2h-4zM434 410h2v2h-2zM446 410h2v2h-2zM434 412h2v2h-2zM446 412h2v2h-2zM434 414h2v2h-2zM446 414h2v2h-2zM430 416h6v2h-6zM442 416h4v2h-4z" />
+      <path fill="#7f1d1d" d="M416 358h2v2h-2zM420 358h8v2h-8zM418 360h2v2h-2zM422 360h4v2h-4zM420 362h2v2h-2zM416 386h2v2h-2zM416 388h2v2h-2zM416 390h2v2h-2zM416 392h2v2h-2zM420 396h4v2h-4zM420 398h4v2h-4zM420 400h2v2h-2zM420 402h2v2h-2z" />
+      <path fill="#fef9c3" d="M428 362h12v2h-12zM464 362h2v2h-2zM448 380h2v2h-2zM432 382h2v2h-2zM440 382h2v2h-2zM450 382h2v2h-2zM410 384h8v2h-8zM432 384h2v2h-2zM440 384h2v2h-2zM452 384h2v2h-2zM410 386h2v2h-2zM410 388h2v2h-2zM410 390h2v2h-2zM418 394h2v2h-2zM438 396h2v2h-2z" />
+      <path fill="#facc15" d="M440 362h14v2h-14zM436 366h8v2h-8zM438 368h4v2h-4zM438 370h4v2h-4zM436 372h2v2h-2zM434 374h8v2h-8zM434 376h6v2h-6zM432 378h8v2h-8zM418 384h4v2h-4zM428 384h4v2h-4zM444 384h6v2h-6zM418 386h2v2h-2zM434 386h2v2h-2zM438 386h2v2h-2zM454 386h2v2h-2zM418 388h2v2h-2zM434 388h2v2h-2zM438 388h2v2h-2zM456 388h2v2h-2zM418 390h2v2h-2zM436 390h2v2h-2zM458 390h2v2h-2zM410 392h2v2h-2zM418 392h2v2h-2zM410 394h8v2h-8zM420 394h6v2h-6zM430 394h12v2h-12zM412 396h2v2h-2zM418 396h2v2h-2zM436 396h2v2h-2zM440 396h2v2h-2zM412 398h2v2h-2zM418 398h2v2h-2zM436 398h6v2h-6zM414 400h2v2h-2zM418 400h2v2h-2zM436 400h6v2h-6zM414 402h2v2h-2zM418 402h2v2h-2zM436 402h6v2h-6zM416 404h6v2h-6zM438 404h4v2h-4zM418 406h2v2h-2zM438 406h4v2h-4zM440 408h4v2h-4zM440 410h2v2h-2zM412 414h18v2h-18zM412 416h18v2h-18zM446 416h2v2h-2z" />
+      <path fill="#38bdf8" d="M468 362h2v2h-2zM464 368h2v2h-2zM458 376h2v2h-2z" />
+      <path fill="#334155" d="M428 364h16v2h-16zM450 376h2v2h-2zM430 378h2v2h-2zM450 378h4v2h-4zM430 380h2v2h-2zM450 380h4v2h-4zM430 382h2v2h-2zM444 386h4v2h-4zM444 388h4v2h-4zM444 390h2v2h-2zM448 390h8v2h-8zM444 392h2v2h-2zM426 418h2v2h-2zM450 418h2v2h-2zM426 420h10v2h-10zM442 420h10v2h-10z" />
+      <path fill="#a16207" d="M444 364h10v2h-10zM440 378h4v2h-4zM448 382h2v2h-2zM422 384h6v2h-6zM450 384h2v2h-2zM426 386h2v2h-2zM452 386h2v2h-2zM426 388h2v2h-2zM454 388h2v2h-2zM426 390h2v2h-2zM456 390h2v2h-2zM426 392h2v2h-2zM458 392h2v2h-2zM426 394h2v2h-2zM442 394h4v2h-4zM424 396h2v2h-2zM424 398h2v2h-2zM422 400h2v2h-2zM422 402h2v2h-2zM408 414h4v2h-4zM408 416h4v2h-4z" />
+      <path fill="#fef08a" d="M434 366h2v2h-2zM432 368h4v2h-4zM432 370h4v2h-4zM432 372h4v2h-4zM426 374h8v2h-8zM430 376h4v2h-4zM428 394h2v2h-2zM426 396h2v2h-2zM426 398h2v2h-2zM428 400h8v2h-8zM430 402h6v2h-6zM432 404h6v2h-6zM434 406h4v2h-4zM436 408h4v2h-4zM438 410h2v2h-2z" />
+      <path fill="#eab308" d="M444 366h4v2h-4zM444 368h4v2h-4zM444 370h2v2h-2zM442 372h4v2h-4zM442 374h4v2h-4zM440 376h6v2h-6zM442 400h4v2h-4zM442 402h4v2h-4zM442 404h4v2h-4zM442 406h4v2h-4zM444 408h2v2h-2z" />
+      <path fill="#b45309" d="M448 366h2v2h-2zM446 370h2v2h-2zM450 370h2v2h-2zM438 372h4v2h-4zM446 372h2v2h-2zM446 374h4v2h-4zM446 390h2v2h-2zM446 392h2v2h-2zM448 394h2v2h-2zM446 400h4v2h-4zM446 402h4v2h-4zM446 404h2v2h-2zM446 406h2v2h-2zM446 408h2v2h-2z" />
+      <path fill="#1e293b" d="M436 368h2v2h-2z" />
+      <path fill="#93c5fd" d="M424 374h2v2h-2zM422 376h2v2h-2zM420 380h2v2h-2zM420 382h2v2h-2zM412 400h2v2h-2zM412 402h2v2h-2zM412 404h4v2h-4zM410 406h4v2h-4zM410 408h4v2h-4zM410 410h4v2h-4zM408 412h4v2h-4z" />
+      <path fill="#1d4ed8" d="M420 386h6v2h-6zM420 388h6v2h-6zM420 390h6v2h-6zM420 392h6v2h-6zM416 396h2v2h-2zM416 398h2v2h-2zM416 400h2v2h-2zM424 400h4v2h-4zM416 402h2v2h-2zM424 402h4v2h-4zM422 404h6v2h-6zM430 404h2v2h-2zM420 406h6v2h-6zM428 406h6v2h-6zM420 408h6v2h-6zM428 408h6v2h-6zM420 410h6v2h-6zM428 410h2v2h-2zM418 412h6v2h-6zM426 412h4v2h-4z" />
+      <path fill="#3b82f6" d="M414 396h2v2h-2zM414 398h2v2h-2zM414 406h4v2h-4zM414 408h4v2h-4zM414 410h4v2h-4zM412 412h4v2h-4z" />
+      <path fill="#172554" d="M428 402h2v2h-2zM428 404h2v2h-2zM426 406h2v2h-2zM418 408h2v2h-2zM426 408h2v2h-2zM434 408h2v2h-2zM418 410h2v2h-2zM426 410h2v2h-2zM416 412h2v2h-2zM424 412h2v2h-2z" />
     </g>
 
     <!-- Compact Medieval Greeting Scroll Beside Sir Saba -->
     <g shape-rendering="crispEdges" class="greetingBubble">
-      <rect x="466" y="340" width="118" height="22" fill="#0d1324" fill-opacity="0.92" stroke="#facc15" stroke-width="1.5" />
-      <rect x="469" y="343" width="112" height="16" fill="none" stroke="#3b82f6" stroke-width="1" />
-      <rect x="472" y="362" width="6" height="4" fill="#facc15" />
-      <rect x="474" y="360" width="4" height="4" fill="#0d1324" />
+      <rect x="480" y="326" width="118" height="22" fill="#0d1324" fill-opacity="0.92" stroke="#facc15" stroke-width="1.5" />
+      <rect x="483" y="329" width="112" height="16" fill="none" stroke="#3b82f6" stroke-width="1" />
+      <rect x="474" y="336" width="6" height="4" fill="#facc15" />
+      <rect x="478" y="336" width="4" height="4" fill="#0d1324" />
     </g>
 
     <!-- AAA 32-Bit RPG Illuminated Crest Plaque Anchored Cleanly on the Foreground Plaza -->
@@ -653,7 +369,7 @@
   <text x="858" y="28" text-anchor="end" class="mono" font-size="11.5" font-weight="800" fill="#facc15">[PASKO 🎄]</text>
 
   <!-- Sir Saba Greeting Speech Text -->
-  <text x="525" y="354" text-anchor="middle" class="mono greetingBubble" font-size="8.4" font-weight="800" fill="#fef08a">WELCOME, TRAVELER!</text>
+  <text x="539" y="340" text-anchor="middle" class="mono greetingBubble" font-size="8.4" font-weight="800" fill="#fef08a">WELCOME, TRAVELER!</text>
 
   <!-- Grand RPG Crest Plaque Typography (Zero Repeated Bio!) -->
   <text x="440" y="454" text-anchor="middle" class="mono" font-size="8.8" font-weight="800" fill="#93c5fd">✦  ENTER THE SANCTUM OF  ✦</text>
