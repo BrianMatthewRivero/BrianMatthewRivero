@@ -7,13 +7,13 @@
   },
   "weather": {
     "condition": "cloudy",
-    "prev_condition": "clear",
+    "prev_condition": "cloudy",
     "time_of_day": "day",
     "temp_c": 30,
     "wind_kmh": 19,
     "humidity": 58,
     "holiday": "christmas",
-    "updated_pht": "11:33 PHT"
+    "updated_pht": "11:42 PHT"
   },
   "garden": {
     "last_gardener": "pinakro",

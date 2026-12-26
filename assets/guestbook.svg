@@ -799,7 +799,9 @@
     <rect x="26" y="234" width="7" height="7" fill="#ca8a04" />
     <rect x="27" y="235" width="5" height="5" fill="#facc15" />
     <rect x="28" y="236" width="2" height="2" fill="#fefce8" />
-    <rect x="27" y="256" width="5" height="5" fill="#1e293b" stroke="#334155" stroke-width="1" />
+    <rect x="26" y="255" width="7" height="7" fill="#ca8a04" />
+    <rect x="27" y="256" width="5" height="5" fill="#facc15" />
+    <rect x="28" y="257" width="2" height="2" fill="#fefce8" />
     <rect x="27" y="277" width="5" height="5" fill="#1e293b" stroke="#334155" stroke-width="1" />
     <rect x="27" y="298" width="5" height="5" fill="#1e293b" stroke="#334155" stroke-width="1" />
 
@@ -871,18 +873,21 @@
 
   <!-- Title Bar Text -->
   <text x="86" y="27" class="mono" font-size="12.5" font-weight="700" fill="#99f6e4">pinakro@styx:~/ferry — tail -n 4 /var/log/visitors.log</text>
-  <text x="858" y="27" text-anchor="end" class="mono" font-size="11.5" font-weight="800" fill="#facc15">[CHARON'S FERRY · 1 NOTE]</text>
+  <text x="858" y="27" text-anchor="end" class="mono" font-size="11.5" font-weight="800" fill="#facc15">[CHARON'S FERRY · 2 NOTES]</text>
 
   <!-- Subtle River Pier Inscription -->
   <text x="774" y="122" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#5eead4" opacity="0.85">NOTE PIER →</text>
 
   <!-- Delivered Visitor Notes from guestbook.json -->
-  <text x="42" y="242" class="mono" font-size="11.2" fill="#5eead4">[2026-12-25]</text>
+  <text x="42" y="242" class="mono" font-size="11.2" fill="#5eead4">[2026-12-26]</text>
   <text x="128" y="242" class="mono" font-size="11.2" font-weight="700" fill="#fde047">@BrianMatthewRivero</text>
   <text x="284" y="242" class="mono" font-size="11.2" fill="#2dd4bf">::</text>
-  <text x="304" y="242" class="mono" font-size="11.2" fill="#e2e8f0">Welcome to the greenhouse! Water a plant or leave a note below.</text>
-  <text x="42" y="263" class="mono" font-size="11" fill="#475569" font-style="italic">Awaiting next soul&#x27;s message... click below to pay 1 obol.</text>
-  <text x="42" y="284" class="mono" font-size="11" fill="#475569" font-style="italic">··· river styx manifest slot open ···</text>
+  <text x="304" y="242" class="mono" font-size="11.2" fill="#e2e8f0">Hello from GitHub!</text>
+  <text x="42" y="263" class="mono" font-size="11.2" fill="#5eead4">[2026-12-25]</text>
+  <text x="128" y="263" class="mono" font-size="11.2" font-weight="700" fill="#fde047">@BrianMatthewRivero</text>
+  <text x="284" y="263" class="mono" font-size="11.2" fill="#2dd4bf">::</text>
+  <text x="304" y="263" class="mono" font-size="11.2" fill="#e2e8f0">Welcome to the greenhouse! Water a plant or leave a note below.</text>
+  <text x="42" y="284" class="mono" font-size="11" fill="#475569" font-style="italic">Awaiting next soul&#x27;s message... click below to pay 1 obol.</text>
   <text x="42" y="305" class="mono" font-size="11" fill="#475569" font-style="italic">··· river styx manifest slot open ···</text>
 
   <!-- Bottom Manifest Status Whisper -->

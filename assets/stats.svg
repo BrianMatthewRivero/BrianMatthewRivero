@@ -237,6 +237,7 @@
     <rect x="390" y="229" width="16" height="5" fill="#78350f" />
     <rect x="390" y="222" width="16" height="5" fill="#d97706" />
     <rect x="390" y="215" width="16" height="5" fill="#d97706" />
+    <rect x="390" y="208" width="16" height="5" fill="#d97706" />
 
     <!-- Jewel-Inlaid Relic Composition Bar & Rows (Middle Chamber) -->
     <rect x="454" y="82" width="268" height="14" fill="#14120e" stroke="#ca8a04" stroke-width="1.5" />
@@ -2543,13 +2544,13 @@
 
   <!-- Title Bar Text -->
   <text x="86" y="26" class="mono" font-size="12.5" font-weight="700" fill="#d6d3d1">pinakro@adnu:~/ruins — ./telemetry.sh --lost-city</text>
-  <text x="858" y="26" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#facc15">Dec 26 · 11:33 PHT</text>
+  <text x="858" y="26" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#facc15">Dec 26 · 11:42 PHT</text>
 
   <!-- Relic Pedestal Values -->
   <text x="74" y="94" text-anchor="middle" class="mono" font-size="19" font-weight="800" fill="#fef08a">10</text>
   <text x="74" y="111" text-anchor="middle" class="mono" font-size="10" fill="#a8a29e">REPOS</text>
 
-  <text x="174" y="94" text-anchor="middle" class="mono" font-size="19" font-weight="800" fill="#facc15">47</text>
+  <text x="174" y="94" text-anchor="middle" class="mono" font-size="19" font-weight="800" fill="#facc15">48</text>
   <text x="174" y="111" text-anchor="middle" class="mono" font-size="10" fill="#a8a29e">PULSE</text>
 
   <text x="274" y="94" text-anchor="middle" class="mono" font-size="19" font-weight="800" fill="#34d399">79</text>

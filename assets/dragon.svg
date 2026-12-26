@@ -1471,8 +1471,8 @@
     <rect x="824" y="107" width="11" height="11" fill="#1a0c21" fill-opacity="0.46" stroke="#facc15" stroke-opacity="0.16" stroke-width="1" />
     <rect x="824" y="122" width="11" height="11" fill="#1a0c21" fill-opacity="0.46" stroke="#facc15" stroke-opacity="0.16" stroke-width="1" />
     <g class="orb1">
-      <rect x="554" y="122" width="11" height="11" fill="#059669" stroke="#1a050a" stroke-width="1" />
-      <rect x="556" y="124" width="3" height="3" fill="#6ee7b7" />
+      <rect x="554" y="122" width="11" height="11" fill="#10b981" stroke="#1a050a" stroke-width="1" />
+      <rect x="556" y="124" width="3" height="3" fill="#a7f3d0" />
     </g>
     <g class="orb2">
       <rect x="569" y="122" width="11" height="11" fill="#059669" stroke="#1a050a" stroke-width="1" />
@@ -1515,16 +1515,16 @@
       <rect x="751" y="139" width="3" height="3" fill="#a7f3d0" />
     </g>
     <g class="orb12">
-      <rect x="764" y="122" width="11" height="11" fill="#059669" stroke="#1a050a" stroke-width="1" />
-      <rect x="766" y="124" width="3" height="3" fill="#6ee7b7" />
+      <rect x="764" y="122" width="11" height="11" fill="#10b981" stroke="#1a050a" stroke-width="1" />
+      <rect x="766" y="124" width="3" height="3" fill="#a7f3d0" />
     </g>
     <g class="orb13">
-      <rect x="779" y="62" width="11" height="11" fill="#059669" stroke="#1a050a" stroke-width="1" />
-      <rect x="781" y="64" width="3" height="3" fill="#6ee7b7" />
+      <rect x="779" y="62" width="11" height="11" fill="#10b981" stroke="#1a050a" stroke-width="1" />
+      <rect x="781" y="64" width="3" height="3" fill="#a7f3d0" />
     </g>
     <g class="orb14">
-      <rect x="794" y="107" width="11" height="11" fill="#10b981" stroke="#1a050a" stroke-width="1" />
-      <rect x="796" y="109" width="3" height="3" fill="#a7f3d0" />
+      <rect x="794" y="107" width="11" height="11" fill="#f59e0b" stroke="#1a050a" stroke-width="1" />
+      <rect x="796" y="109" width="3" height="3" fill="#fef08a" />
     </g>
     <g class="orb15">
       <rect x="794" y="122" width="11" height="11" fill="#facc15" stroke="#1a050a" stroke-width="1" />
@@ -1535,8 +1535,8 @@
       <rect x="826" y="139" width="3" height="3" fill="#6ee7b7" />
     </g>
     <g class="orb17">
-      <rect x="824" y="152" width="11" height="11" fill="#f59e0b" stroke="#1a050a" stroke-width="1" />
-      <rect x="826" y="154" width="3" height="3" fill="#fef08a" />
+      <rect x="824" y="152" width="11" height="11" fill="#facc15" stroke="#1a050a" stroke-width="1" />
+      <rect x="826" y="154" width="3" height="3" fill="#fefce8" />
     </g>
 
     <!-- Twin Swaying Red Chinese Festival Lanterns -->
@@ -2742,9 +2742,9 @@
 
   <!-- Title Bar Text -->
   <text x="86" y="27" class="mono" font-size="12.5" font-weight="700" fill="#fde68a">pinakro@adnu:~/celestial — ./dragon.sh --imperial-long</text>
-  <text x="858" y="27" text-anchor="end" class="mono" font-size="11.5" font-weight="800" fill="#facc15">[129 PEARLS · CELESTIAL LÓNG]</text>
+  <text x="858" y="27" text-anchor="end" class="mono" font-size="11.5" font-weight="800" fill="#facc15">[131 PEARLS · CELESTIAL LÓNG]</text>
 
   <!-- Subtle Festival Footer Legend -->
-  <text x="44" y="224" class="mono" font-size="10" font-weight="700" fill="#fca5a5">🐉 CELESTIAL LÓNG FESTIVAL // 129 YEARLY CONTRIBUTIONS</text>
+  <text x="44" y="224" class="mono" font-size="10" font-weight="700" fill="#fca5a5">🐉 CELESTIAL LÓNG FESTIVAL // 131 YEARLY CONTRIBUTIONS</text>
   <text x="838" y="224" text-anchor="end" class="mono" font-size="10" font-weight="800" fill="#facc15">PEARL HOARD</text>
 </svg>
