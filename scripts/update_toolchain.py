@@ -159,11 +159,93 @@ def build_chip_row(items, icons, start_x, y, target_w, gap=9):
     return "\n".join(rects), "\n".join(icon_svgs), "\n".join(texts)
 
 
+def build_space_border() -> str:
+    """Renders a sleek 16-bit sci-fi starship bulkhead & glowing cyan-violet cosmic plasma border
+    with armored corner clamps, telemetry rail notches, and twinkling starlight nodes."""
+    lines = ['    <!-- Deep-Space Starship Armor & Cosmic Plasma Conduit Frame -->']
+
+    # Outer dark cosmic titanium bulkhead shell
+    lines.extend([
+        '    <rect x="1" y="1" width="878" height="6" fill="#1e1b4b" />',
+        '    <rect x="1" y="303" width="878" height="6" fill="#1e1b4b" />',
+        '    <rect x="1" y="1" width="6" height="308" fill="#1e1b4b" />',
+        '    <rect x="873" y="1" width="6" height="308" fill="#1e1b4b" />',
+
+        # Glowing cyan-indigo-violet plasma energy rails (using gradient)
+        '    <rect x="12" y="2" width="856" height="3" fill="url(#cosmicRailH)" />',
+        '    <rect x="12" y="305" width="856" height="3" fill="url(#cosmicRailH)" />',
+        '    <rect x="2" y="12" width="3" height="286" fill="url(#cosmicRailV)" />',
+        '    <rect x="875" y="12" width="3" height="286" fill="url(#cosmicRailV)" />',
+
+        # Inner hairline star-steel trim
+        '    <rect x="7" y="7" width="866" height="1" fill="#312e81" />',
+        '    <rect x="7" y="302" width="866" height="1" fill="#312e81" />',
+        '    <rect x="7" y="7" width="1" height="296" fill="#312e81" />',
+        '    <rect x="872" y="7" width="1" height="296" fill="#312e81" />',
+    ])
+
+    # Sci-fi bulkhead clamp notches & glowing sensor pips along top & bottom rails
+    for x in [124, 292, 440, 588, 756]:
+        # Top bulkhead clamp
+        lines.append(f'    <rect x="{x - 16}" y="1" width="32" height="6" fill="#0f172a" />')
+        lines.append(f'    <rect x="{x - 14}" y="2" width="28" height="4" fill="#312e81" />')
+        lines.append(f'    <rect x="{x - 8}" y="3" width="16" height="2" fill="#38bdf8" />')
+        lines.append(f'    <rect x="{x - 2}" y="3" width="4" height="2" fill="#e0f2fe" class="tw1" />')
+        # Bottom bulkhead clamp
+        lines.append(f'    <rect x="{x - 16}" y="303" width="32" height="6" fill="#0f172a" />')
+        lines.append(f'    <rect x="{x - 14}" y="304" width="28" height="4" fill="#312e81" />')
+        lines.append(f'    <rect x="{x - 8}" y="305" width="16" height="2" fill="#a855f7" />')
+        lines.append(f'    <rect x="{x - 2}" y="305" width="4" height="2" fill="#f3e8ff" class="tw2" />')
+
+    # Side rail energy vents (left & right vertical struts)
+    for y in [90, 155, 220]:
+        lines.append(f'    <rect x="1" y="{y - 10}" width="6" height="20" fill="#0f172a" />')
+        lines.append(f'    <rect x="2" y="{y - 8}" width="4" height="16" fill="#312e81" />')
+        lines.append(f'    <rect x="3" y="{y - 4}" width="2" height="8" fill="#38bdf8" class="tw2" />')
+
+        lines.append(f'    <rect x="873" y="{y - 10}" width="6" height="20" fill="#0f172a" />')
+        lines.append(f'    <rect x="874" y="{y - 8}" width="4" height="16" fill="#312e81" />')
+        lines.append(f'    <rect x="875" y="{y - 4}" width="2" height="8" fill="#c084fc" class="tw1" />')
+
+    # Armored Sci-Fi Corner Clamps + Glowing Warp Core Nodes (all 4 corners)
+    def space_corner(cx: int, cy: int, sx: int, sy: int, core_col: str, hi_col: str):
+        # Armored stepped outer bracket + glowing warp node
+        parts = [
+            (0, 0, 18, 6, "#0f172a"), (0, 0, 6, 18, "#0f172a"),
+            (1, 1, 16, 4, "#4338ca"), (1, 1, 4, 16, "#4338ca"),
+            (2, 2, 12, 2, core_col), (2, 2, 2, 12, core_col),
+            # Corner warp core jewel
+            (2, 2, 5, 5, "#050714"),
+            (3, 3, 3, 3, core_col),
+            (3, 3, 1, 1, hi_col),
+            # Inner HUD corner tick
+            (9, 9, 6, 2, core_col), (9, 9, 2, 6, core_col),
+        ]
+        out = []
+        for dx, dy, w, h, col in parts:
+            rx = cx + dx if sx > 0 else cx - dx - w
+            ry = cy + dy if sy > 0 else cy - dy - h
+            out.append(f'    <rect x="{rx}" y="{ry}" width="{w}" height="{h}" fill="{col}" />')
+        return out
+
+    lines.extend(space_corner(1, 1, +1, +1, "#38bdf8", "#ffffff"))
+    lines.extend(space_corner(879, 1, -1, +1, "#c084fc", "#ffffff"))
+    lines.extend(space_corner(1, 309, +1, -1, "#c084fc", "#ffffff"))
+    lines.extend(space_corner(879, 309, -1, -1, "#38bdf8", "#ffffff"))
+
+    # Tiny twinkling star sparks riding along the cosmic border
+    for sx, sy, col, cls in [
+        (72, 2, "#ffffff", "tw1"), (208, 3, "#fef08a", "tw3"), (366, 2, "#bae6fd", "tw2"),
+        (514, 3, "#e9d5ff", "tw1"), (672, 2, "#ffffff", "tw3"), (812, 3, "#fef08a", "tw2"),
+        (82, 306, "#bae6fd", "tw2"), (366, 305, "#ffffff", "tw1"), (672, 306, "#e9d5ff", "tw3"),
+    ]:
+        lines.append(f'    <rect x="{sx}" y="{sy}" width="2" height="2" fill="{col}" class="{cls}" />')
+
+    return "\n".join(lines)
+
+
 def render_toolchain_svg(holiday: str | None = None) -> str:
-    _, theme = get_theme(holiday)
-    border = theme["border"]
-    corner = theme["corner"]
-    tag_col = theme["tag_color"]
+    _, _theme = get_theme(holiday)
 
     with open(ICONS_PATH, "r", encoding="utf-8") as f:
         icons = json.load(f)
@@ -176,6 +258,8 @@ def render_toolchain_svg(holiday: str | None = None) -> str:
     fw1_r, fw1_i, fw1_t = build_chip_row(FRAMEWORKS_ROW1, icons, start_x=38, y=150, target_w=586, gap=9)
     fw2_r, fw2_i, fw2_t = build_chip_row(FRAMEWORKS_ROW2, icons, start_x=38, y=185, target_w=586, gap=9)
     ai_r, ai_i, ai_t = build_chip_row(AI_CREW, icons, start_x=38, y=252, target_w=586, gap=10)
+
+    space_border_svg = build_space_border()
 
     stars = '''    <!-- Twinkling Cosmic Starfield -->
     <rect x="668" y="64" width="2" height="2" fill="#e2e8f0" class="tw1" />
@@ -226,6 +310,18 @@ def render_toolchain_svg(holiday: str | None = None) -> str:
       <stop offset="55%" stop-color="#0b0f29" />
       <stop offset="100%" stop-color="#150c2e" />
     </linearGradient>
+    <linearGradient id="cosmicRailH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="28%" stop-color="#818cf8" />
+      <stop offset="50%" stop-color="#c084fc" />
+      <stop offset="75%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <linearGradient id="cosmicRailV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
     <radialGradient id="nebulaGlow1" cx="82%" cy="28%" r="36%">
       <stop offset="0%" stop-color="#a855f7" stop-opacity="0.28" />
       <stop offset="55%" stop-color="#4f46e5" stop-opacity="0.12" />
@@ -253,7 +349,13 @@ def render_toolchain_svg(holiday: str | None = None) -> str:
         90% {{ transform: translate(-150px, 56px); opacity: 0.95; }}
         100% {{ transform: translate(-180px, 68px); opacity: 0; }}
       }}
-      @keyframes pulseOrb {{ 0%, 100% {{ fill: #a855f7; }} 50% {{ fill: #38bdf8; }} }}
+      @keyframes pulseOrb {{ 0%, 100% {{ fill: #c084fc; }} 50% {{ fill: #38bdf8; }} }}
+      @keyframes pulseScan {{
+        0% {{ transform: translateX(0px); opacity: 0; }}
+        15% {{ opacity: 1; }}
+        85% {{ opacity: 1; }}
+        100% {{ transform: translateX(760px); opacity: 0; }}
+      }}
 
       .tw1 {{ animation: twinkle 2.0s steps(2, end) infinite; }}
       .tw2 {{ animation: twinkle 2.8s steps(2, end) infinite 0.6s; }}
@@ -263,34 +365,32 @@ def render_toolchain_svg(holiday: str | None = None) -> str:
       .rocket {{ animation: rocketHover 2.0s steps(2, end) infinite; }}
       .comet {{ animation: shoot 5.2s linear infinite; }}
       .orbLed {{ animation: pulseOrb 2.4s steps(2, end) infinite; }}
+      .railPulseT {{ animation: pulseScan 4.5s linear infinite; }}
+      .railPulseB {{ animation: pulseScan 5.2s linear reverse infinite; }}
     </style>
   </defs>
 
   <!-- Light-mode friendly crisp outer contrast rim -->
   <rect x="0" y="0" width="880" height="310" fill="#0d1117" />
-  <rect x="5" y="5" width="870" height="300" fill="url(#spaceBg)" />
-  <rect x="5" y="39" width="870" height="266" fill="url(#nebulaGlow1)" />
-  <rect x="5" y="39" width="870" height="266" fill="url(#nebulaGlow2)" />
-  <rect x="5" y="5" width="870" height="300" fill="url(#starGrid)" />
+  <rect x="7" y="7" width="866" height="296" fill="url(#spaceBg)" />
+  <rect x="7" y="39" width="866" height="264" fill="url(#nebulaGlow1)" />
+  <rect x="7" y="39" width="866" height="264" fill="url(#nebulaGlow2)" />
+  <rect x="7" y="7" width="866" height="296" fill="url(#starGrid)" />
 
   <g shape-rendering="crispEdges">
-    <!-- Holiday-synced outer pixel frame -->
-    <rect x="9" y="1" width="862" height="4" fill="{border}" />
-    <rect x="9" y="305" width="862" height="4" fill="{border}" />
-    <rect x="1" y="9" width="4" height="292" fill="{border}" />
-    <rect x="875" y="9" width="4" height="292" fill="{border}" />
-    <rect x="5" y="5" width="4" height="4" fill="{corner}" />
-    <rect x="871" y="5" width="4" height="4" fill="{corner}" />
-    <rect x="5" y="301" width="4" height="4" fill="{corner}" />
-    <rect x="871" y="301" width="4" height="4" fill="{corner}" />
-
     <!-- Title Bar -->
-    <rect x="5" y="5" width="870" height="32" fill="#101528" />
-    <rect x="5" y="37" width="870" height="2" fill="{border}" />
-    <rect x="18" y="15" width="12" height="12" fill="#f85149" />
-    <rect x="38" y="15" width="12" height="12" fill="#facc15" />
-    <rect x="58" y="15" width="12" height="12" fill="#39d353" />
-    <rect x="708" y="17" width="8" height="8" class="orbLed" />
+    <rect x="7" y="7" width="866" height="30" fill="#0d1226" />
+    <rect x="7" y="37" width="866" height="2" fill="url(#cosmicRailH)" />
+    <rect x="24" y="16" width="12" height="12" fill="#f472b6" />
+    <rect x="44" y="16" width="12" height="12" fill="#facc15" />
+    <rect x="64" y="16" width="12" height="12" fill="#38bdf8" />
+    <rect x="734" y="18" width="8" height="8" class="orbLed" />
+
+    <!-- Deep-Space Starship Armor & Cosmic Plasma Border -->
+{space_border_svg}
+    <!-- Traveling Plasma Pulses Along Top & Bottom Rails -->
+    <rect x="40" y="2" width="28" height="3" fill="#ffffff" fill-opacity="0.75" class="railPulseT" />
+    <rect x="40" y="305" width="28" height="3" fill="#e0f2fe" fill-opacity="0.75" class="railPulseB" />
 
 {stars}
 
@@ -351,8 +451,8 @@ def render_toolchain_svg(holiday: str | None = None) -> str:
 {ai_i}
 
   <!-- Title Bar Text -->
-  <text x="86" y="26" class="mono" font-size="12.5" font-weight="700" fill="#94a3b8">pinakro@adnu:~/cosmos — ./toolchain.sh --orbital</text>
-  <text x="858" y="26" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="{tag_col}">[ORBITAL STACK]</text>
+  <text x="90" y="27" class="mono" font-size="12.5" font-weight="700" fill="#c7d2fe">pinakro@adnu:~/cosmos — ./toolchain.sh --orbital</text>
+  <text x="858" y="27" text-anchor="end" class="mono" font-size="11.5" font-weight="800" fill="#38bdf8">[ORBITAL STACK]</text>
 
   <!-- Deck Headers -->
   <text x="38" y="73" class="mono" font-size="11" font-weight="800" fill="#c084fc">✦ SECTOR 01 // LANGUAGES &amp; CORE SYSTEMS</text>

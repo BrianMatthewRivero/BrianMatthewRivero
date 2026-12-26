@@ -5,6 +5,18 @@
       <stop offset="55%" stop-color="#0b0f29" />
       <stop offset="100%" stop-color="#150c2e" />
     </linearGradient>
+    <linearGradient id="cosmicRailH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="28%" stop-color="#818cf8" />
+      <stop offset="50%" stop-color="#c084fc" />
+      <stop offset="75%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <linearGradient id="cosmicRailV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
     <radialGradient id="nebulaGlow1" cx="82%" cy="28%" r="36%">
       <stop offset="0%" stop-color="#a855f7" stop-opacity="0.28" />
       <stop offset="55%" stop-color="#4f46e5" stop-opacity="0.12" />
@@ -32,7 +44,13 @@
         90% { transform: translate(-150px, 56px); opacity: 0.95; }
         100% { transform: translate(-180px, 68px); opacity: 0; }
       }
-      @keyframes pulseOrb { 0%, 100% { fill: #a855f7; } 50% { fill: #38bdf8; } }
+      @keyframes pulseOrb { 0%, 100% { fill: #c084fc; } 50% { fill: #38bdf8; } }
+      @keyframes pulseScan {
+        0% { transform: translateX(0px); opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { transform: translateX(760px); opacity: 0; }
+      }
 
       .tw1 { animation: twinkle 2.0s steps(2, end) infinite; }
       .tw2 { animation: twinkle 2.8s steps(2, end) infinite 0.6s; }
@@ -42,34 +60,155 @@
       .rocket { animation: rocketHover 2.0s steps(2, end) infinite; }
       .comet { animation: shoot 5.2s linear infinite; }
       .orbLed { animation: pulseOrb 2.4s steps(2, end) infinite; }
+      .railPulseT { animation: pulseScan 4.5s linear infinite; }
+      .railPulseB { animation: pulseScan 5.2s linear reverse infinite; }
     </style>
   </defs>
 
   <!-- Light-mode friendly crisp outer contrast rim -->
   <rect x="0" y="0" width="880" height="310" fill="#0d1117" />
-  <rect x="5" y="5" width="870" height="300" fill="url(#spaceBg)" />
-  <rect x="5" y="39" width="870" height="266" fill="url(#nebulaGlow1)" />
-  <rect x="5" y="39" width="870" height="266" fill="url(#nebulaGlow2)" />
-  <rect x="5" y="5" width="870" height="300" fill="url(#starGrid)" />
+  <rect x="7" y="7" width="866" height="296" fill="url(#spaceBg)" />
+  <rect x="7" y="39" width="866" height="264" fill="url(#nebulaGlow1)" />
+  <rect x="7" y="39" width="866" height="264" fill="url(#nebulaGlow2)" />
+  <rect x="7" y="7" width="866" height="296" fill="url(#starGrid)" />
 
   <g shape-rendering="crispEdges">
-    <!-- Holiday-synced outer pixel frame -->
-    <rect x="9" y="1" width="862" height="4" fill="#2ea043" />
-    <rect x="9" y="305" width="862" height="4" fill="#2ea043" />
-    <rect x="1" y="9" width="4" height="292" fill="#2ea043" />
-    <rect x="875" y="9" width="4" height="292" fill="#2ea043" />
-    <rect x="5" y="5" width="4" height="4" fill="#f85149" />
-    <rect x="871" y="5" width="4" height="4" fill="#f85149" />
-    <rect x="5" y="301" width="4" height="4" fill="#f85149" />
-    <rect x="871" y="301" width="4" height="4" fill="#f85149" />
-
     <!-- Title Bar -->
-    <rect x="5" y="5" width="870" height="32" fill="#101528" />
-    <rect x="5" y="37" width="870" height="2" fill="#2ea043" />
-    <rect x="18" y="15" width="12" height="12" fill="#f85149" />
-    <rect x="38" y="15" width="12" height="12" fill="#facc15" />
-    <rect x="58" y="15" width="12" height="12" fill="#39d353" />
-    <rect x="708" y="17" width="8" height="8" class="orbLed" />
+    <rect x="7" y="7" width="866" height="30" fill="#0d1226" />
+    <rect x="7" y="37" width="866" height="2" fill="url(#cosmicRailH)" />
+    <rect x="24" y="16" width="12" height="12" fill="#f472b6" />
+    <rect x="44" y="16" width="12" height="12" fill="#facc15" />
+    <rect x="64" y="16" width="12" height="12" fill="#38bdf8" />
+    <rect x="734" y="18" width="8" height="8" class="orbLed" />
+
+    <!-- Deep-Space Starship Armor & Cosmic Plasma Border -->
+    <!-- Deep-Space Starship Armor & Cosmic Plasma Conduit Frame -->
+    <rect x="1" y="1" width="878" height="6" fill="#1e1b4b" />
+    <rect x="1" y="303" width="878" height="6" fill="#1e1b4b" />
+    <rect x="1" y="1" width="6" height="308" fill="#1e1b4b" />
+    <rect x="873" y="1" width="6" height="308" fill="#1e1b4b" />
+    <rect x="12" y="2" width="856" height="3" fill="url(#cosmicRailH)" />
+    <rect x="12" y="305" width="856" height="3" fill="url(#cosmicRailH)" />
+    <rect x="2" y="12" width="3" height="286" fill="url(#cosmicRailV)" />
+    <rect x="875" y="12" width="3" height="286" fill="url(#cosmicRailV)" />
+    <rect x="7" y="7" width="866" height="1" fill="#312e81" />
+    <rect x="7" y="302" width="866" height="1" fill="#312e81" />
+    <rect x="7" y="7" width="1" height="296" fill="#312e81" />
+    <rect x="872" y="7" width="1" height="296" fill="#312e81" />
+    <rect x="108" y="1" width="32" height="6" fill="#0f172a" />
+    <rect x="110" y="2" width="28" height="4" fill="#312e81" />
+    <rect x="116" y="3" width="16" height="2" fill="#38bdf8" />
+    <rect x="122" y="3" width="4" height="2" fill="#e0f2fe" class="tw1" />
+    <rect x="108" y="303" width="32" height="6" fill="#0f172a" />
+    <rect x="110" y="304" width="28" height="4" fill="#312e81" />
+    <rect x="116" y="305" width="16" height="2" fill="#a855f7" />
+    <rect x="122" y="305" width="4" height="2" fill="#f3e8ff" class="tw2" />
+    <rect x="276" y="1" width="32" height="6" fill="#0f172a" />
+    <rect x="278" y="2" width="28" height="4" fill="#312e81" />
+    <rect x="284" y="3" width="16" height="2" fill="#38bdf8" />
+    <rect x="290" y="3" width="4" height="2" fill="#e0f2fe" class="tw1" />
+    <rect x="276" y="303" width="32" height="6" fill="#0f172a" />
+    <rect x="278" y="304" width="28" height="4" fill="#312e81" />
+    <rect x="284" y="305" width="16" height="2" fill="#a855f7" />
+    <rect x="290" y="305" width="4" height="2" fill="#f3e8ff" class="tw2" />
+    <rect x="424" y="1" width="32" height="6" fill="#0f172a" />
+    <rect x="426" y="2" width="28" height="4" fill="#312e81" />
+    <rect x="432" y="3" width="16" height="2" fill="#38bdf8" />
+    <rect x="438" y="3" width="4" height="2" fill="#e0f2fe" class="tw1" />
+    <rect x="424" y="303" width="32" height="6" fill="#0f172a" />
+    <rect x="426" y="304" width="28" height="4" fill="#312e81" />
+    <rect x="432" y="305" width="16" height="2" fill="#a855f7" />
+    <rect x="438" y="305" width="4" height="2" fill="#f3e8ff" class="tw2" />
+    <rect x="572" y="1" width="32" height="6" fill="#0f172a" />
+    <rect x="574" y="2" width="28" height="4" fill="#312e81" />
+    <rect x="580" y="3" width="16" height="2" fill="#38bdf8" />
+    <rect x="586" y="3" width="4" height="2" fill="#e0f2fe" class="tw1" />
+    <rect x="572" y="303" width="32" height="6" fill="#0f172a" />
+    <rect x="574" y="304" width="28" height="4" fill="#312e81" />
+    <rect x="580" y="305" width="16" height="2" fill="#a855f7" />
+    <rect x="586" y="305" width="4" height="2" fill="#f3e8ff" class="tw2" />
+    <rect x="740" y="1" width="32" height="6" fill="#0f172a" />
+    <rect x="742" y="2" width="28" height="4" fill="#312e81" />
+    <rect x="748" y="3" width="16" height="2" fill="#38bdf8" />
+    <rect x="754" y="3" width="4" height="2" fill="#e0f2fe" class="tw1" />
+    <rect x="740" y="303" width="32" height="6" fill="#0f172a" />
+    <rect x="742" y="304" width="28" height="4" fill="#312e81" />
+    <rect x="748" y="305" width="16" height="2" fill="#a855f7" />
+    <rect x="754" y="305" width="4" height="2" fill="#f3e8ff" class="tw2" />
+    <rect x="1" y="80" width="6" height="20" fill="#0f172a" />
+    <rect x="2" y="82" width="4" height="16" fill="#312e81" />
+    <rect x="3" y="86" width="2" height="8" fill="#38bdf8" class="tw2" />
+    <rect x="873" y="80" width="6" height="20" fill="#0f172a" />
+    <rect x="874" y="82" width="4" height="16" fill="#312e81" />
+    <rect x="875" y="86" width="2" height="8" fill="#c084fc" class="tw1" />
+    <rect x="1" y="145" width="6" height="20" fill="#0f172a" />
+    <rect x="2" y="147" width="4" height="16" fill="#312e81" />
+    <rect x="3" y="151" width="2" height="8" fill="#38bdf8" class="tw2" />
+    <rect x="873" y="145" width="6" height="20" fill="#0f172a" />
+    <rect x="874" y="147" width="4" height="16" fill="#312e81" />
+    <rect x="875" y="151" width="2" height="8" fill="#c084fc" class="tw1" />
+    <rect x="1" y="210" width="6" height="20" fill="#0f172a" />
+    <rect x="2" y="212" width="4" height="16" fill="#312e81" />
+    <rect x="3" y="216" width="2" height="8" fill="#38bdf8" class="tw2" />
+    <rect x="873" y="210" width="6" height="20" fill="#0f172a" />
+    <rect x="874" y="212" width="4" height="16" fill="#312e81" />
+    <rect x="875" y="216" width="2" height="8" fill="#c084fc" class="tw1" />
+    <rect x="1" y="1" width="18" height="6" fill="#0f172a" />
+    <rect x="1" y="1" width="6" height="18" fill="#0f172a" />
+    <rect x="2" y="2" width="16" height="4" fill="#4338ca" />
+    <rect x="2" y="2" width="4" height="16" fill="#4338ca" />
+    <rect x="3" y="3" width="12" height="2" fill="#38bdf8" />
+    <rect x="3" y="3" width="2" height="12" fill="#38bdf8" />
+    <rect x="3" y="3" width="5" height="5" fill="#050714" />
+    <rect x="4" y="4" width="3" height="3" fill="#38bdf8" />
+    <rect x="4" y="4" width="1" height="1" fill="#ffffff" />
+    <rect x="10" y="10" width="6" height="2" fill="#38bdf8" />
+    <rect x="10" y="10" width="2" height="6" fill="#38bdf8" />
+    <rect x="861" y="1" width="18" height="6" fill="#0f172a" />
+    <rect x="873" y="1" width="6" height="18" fill="#0f172a" />
+    <rect x="862" y="2" width="16" height="4" fill="#4338ca" />
+    <rect x="874" y="2" width="4" height="16" fill="#4338ca" />
+    <rect x="865" y="3" width="12" height="2" fill="#c084fc" />
+    <rect x="875" y="3" width="2" height="12" fill="#c084fc" />
+    <rect x="872" y="3" width="5" height="5" fill="#050714" />
+    <rect x="873" y="4" width="3" height="3" fill="#c084fc" />
+    <rect x="875" y="4" width="1" height="1" fill="#ffffff" />
+    <rect x="864" y="10" width="6" height="2" fill="#c084fc" />
+    <rect x="868" y="10" width="2" height="6" fill="#c084fc" />
+    <rect x="1" y="303" width="18" height="6" fill="#0f172a" />
+    <rect x="1" y="291" width="6" height="18" fill="#0f172a" />
+    <rect x="2" y="304" width="16" height="4" fill="#4338ca" />
+    <rect x="2" y="292" width="4" height="16" fill="#4338ca" />
+    <rect x="3" y="305" width="12" height="2" fill="#c084fc" />
+    <rect x="3" y="295" width="2" height="12" fill="#c084fc" />
+    <rect x="3" y="302" width="5" height="5" fill="#050714" />
+    <rect x="4" y="303" width="3" height="3" fill="#c084fc" />
+    <rect x="4" y="305" width="1" height="1" fill="#ffffff" />
+    <rect x="10" y="298" width="6" height="2" fill="#c084fc" />
+    <rect x="10" y="294" width="2" height="6" fill="#c084fc" />
+    <rect x="861" y="303" width="18" height="6" fill="#0f172a" />
+    <rect x="873" y="291" width="6" height="18" fill="#0f172a" />
+    <rect x="862" y="304" width="16" height="4" fill="#4338ca" />
+    <rect x="874" y="292" width="4" height="16" fill="#4338ca" />
+    <rect x="865" y="305" width="12" height="2" fill="#38bdf8" />
+    <rect x="875" y="295" width="2" height="12" fill="#38bdf8" />
+    <rect x="872" y="302" width="5" height="5" fill="#050714" />
+    <rect x="873" y="303" width="3" height="3" fill="#38bdf8" />
+    <rect x="875" y="305" width="1" height="1" fill="#ffffff" />
+    <rect x="864" y="298" width="6" height="2" fill="#38bdf8" />
+    <rect x="868" y="294" width="2" height="6" fill="#38bdf8" />
+    <rect x="72" y="2" width="2" height="2" fill="#ffffff" class="tw1" />
+    <rect x="208" y="3" width="2" height="2" fill="#fef08a" class="tw3" />
+    <rect x="366" y="2" width="2" height="2" fill="#bae6fd" class="tw2" />
+    <rect x="514" y="3" width="2" height="2" fill="#e9d5ff" class="tw1" />
+    <rect x="672" y="2" width="2" height="2" fill="#ffffff" class="tw3" />
+    <rect x="812" y="3" width="2" height="2" fill="#fef08a" class="tw2" />
+    <rect x="82" y="306" width="2" height="2" fill="#bae6fd" class="tw2" />
+    <rect x="366" y="305" width="2" height="2" fill="#ffffff" class="tw1" />
+    <rect x="672" y="306" width="2" height="2" fill="#e9d5ff" class="tw3" />
+    <!-- Traveling Plasma Pulses Along Top & Bottom Rails -->
+    <rect x="40" y="2" width="28" height="3" fill="#ffffff" fill-opacity="0.75" class="railPulseT" />
+    <rect x="40" y="305" width="28" height="3" fill="#e0f2fe" fill-opacity="0.75" class="railPulseB" />
 
     <!-- Twinkling Cosmic Starfield -->
     <rect x="668" y="64" width="2" height="2" fill="#e2e8f0" class="tw1" />
@@ -561,8 +700,8 @@
   <svg x="322" y="259" width="14" height="14" viewBox="0 0 24 24"><path d="M10 2l2.1 5.9L18 10l-5.9 2.1L10 18l-2.1-5.9L2 10l5.9-2.1L10 2zm8.5 11.5L19.6 16.4l2.9 1.1-2.9 1.1-1.1 2.9-1.1-2.9-2.9-1.1 2.9-1.1 1.1-2.9z" fill="#7dd3fc" /></svg>
 
   <!-- Title Bar Text -->
-  <text x="86" y="26" class="mono" font-size="12.5" font-weight="700" fill="#94a3b8">pinakro@adnu:~/cosmos — ./toolchain.sh --orbital</text>
-  <text x="858" y="26" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#facc15">[ORBITAL STACK]</text>
+  <text x="90" y="27" class="mono" font-size="12.5" font-weight="700" fill="#c7d2fe">pinakro@adnu:~/cosmos — ./toolchain.sh --orbital</text>
+  <text x="858" y="27" text-anchor="end" class="mono" font-size="11.5" font-weight="800" fill="#38bdf8">[ORBITAL STACK]</text>
 
   <!-- Deck Headers -->
   <text x="38" y="73" class="mono" font-size="11" font-weight="800" fill="#c084fc">✦ SECTOR 01 // LANGUAGES &amp; CORE SYSTEMS</text>
