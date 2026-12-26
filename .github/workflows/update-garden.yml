@@ -72,10 +72,11 @@ jobs:
             GARDEN_ARGS+=(--holiday "$INPUT_HOLIDAY")
           fi
 
-          # Render garden first (updates garden_state.json), then sync banner, stats, toolchain & footer to the active holiday
+          # Render garden first (updates garden_state.json), then sync banner, stats, dragon, toolchain & footer to the active holiday
           python3 scripts/update_garden.py "${GARDEN_ARGS[@]}"
           python3 scripts/update_banner.py
           python3 scripts/update_stats.py
+          python3 scripts/update_dragon.py
           python3 scripts/update_toolchain.py
           python3 scripts/update_footer.py
 
@@ -86,7 +87,7 @@ jobs:
         run: |
           git config user.name "pinakro-garden-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/banner.svg assets/garden.svg assets/stats.svg assets/toolchain.svg assets/footer.svg garden_state.json guestbook.json README.md
+          git add assets/banner.svg assets/garden.svg assets/stats.svg assets/dragon.svg assets/toolchain.svg assets/footer.svg garden_state.json guestbook.json README.md
           if ! git diff --cached --quiet; then
             git commit -m "chore(profile): sync Naga City weather, holiday theme & telemetry"
             git push

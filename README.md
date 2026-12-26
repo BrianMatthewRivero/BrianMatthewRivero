@@ -116,14 +116,10 @@
   <img src="./assets/stats.svg" alt="pinakro Lost City of Gold Terminal Telemetry &amp; Relic Archive" width="100%" />
 </p>
 
-### `> $ ./snake.sh --contributions`
+### `> $ ./dragon.sh --contributions`
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/BrianMatthewRivero/BrianMatthewRivero/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/BrianMatthewRivero/BrianMatthewRivero/output/github-snake-light.svg" />
-    <img alt="GitHub contribution grid snake animation" src="https://raw.githubusercontent.com/BrianMatthewRivero/BrianMatthewRivero/output/github-snake-dark.svg" width="100%" />
-  </picture>
+  <img src="./assets/dragon.svg" alt="pinakro Sky Dragon devouring GitHub contribution squares over snow-capped mountains" width="100%" />
 </p>
 
 ---
