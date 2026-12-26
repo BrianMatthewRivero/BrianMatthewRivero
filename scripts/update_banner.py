@@ -266,6 +266,12 @@ def render_banner_svg(holiday: str | None = None) -> str:
         80% {{ opacity: 0.65; }}
         100% {{ transform: translate(12px, -24px); opacity: 0; }}
       }}
+      @keyframes leafFloat {{
+        0% {{ transform: translate(0px, -14px) rotate(0deg); opacity: 0; }}
+        20% {{ opacity: 0.90; }}
+        85% {{ opacity: 0.75; }}
+        100% {{ transform: translate(26px, 52px) rotate(110deg); opacity: 0; }}
+      }}
       @keyframes snowDrift {{
         0% {{ transform: translate(0px, -16px); opacity: 0; }}
         20% {{ opacity: 0.85; }}
@@ -287,6 +293,8 @@ def render_banner_svg(holiday: str | None = None) -> str:
       .greetingBubble {{ animation: bubbleFloat 2.4s ease-in-out infinite; }}
       .mote1 {{ animation: moteDrift 4.6s linear infinite; }}
       .mote2 {{ animation: moteDrift 5.4s linear -2.1s infinite; }}
+      .leafA {{ animation: leafFloat 6.6s linear infinite; }}
+      .leafB {{ animation: leafFloat 7.8s linear -3.1s infinite; }}
       .snowFall {{ animation: snowDrift 5.8s linear infinite; }}
       .parolGlow {{ animation: twinkle 2.2s ease-in-out infinite; }}
       .tw1 {{ animation: twinkle 2.0s steps(2, end) infinite; }}
@@ -314,7 +322,7 @@ def render_banner_svg(holiday: str | None = None) -> str:
     <!-- Flickering Lantern Flame Core Highlights -->
     <g shape-rendering="crispEdges">
 {lantern_cores}
-      <!-- Floating Sunlit Golden Dust Motes in the Courtyard Air -->
+      <!-- Floating Sunlit Golden Dust Motes and Drifting Ivy Leaves -->
       <g class="mote1" fill="#fef08a">
         <rect x="334" y="346" width="3" height="3" /><rect x="488" y="328" width="3" height="3" />
         <rect x="556" y="366" width="2" height="2" />
@@ -322,6 +330,12 @@ def render_banner_svg(holiday: str | None = None) -> str:
       <g class="mote2" fill="#e0f2fe">
         <rect x="366" y="294" width="2" height="2" /><rect x="518" y="274" width="3" height="3" />
         <rect x="444" y="316" width="2" height="2" />
+      </g>
+      <g class="leafA" fill="#4ade80">
+        <rect x="244" y="138" width="4" height="3" /><rect x="614" y="164" width="4" height="3" />
+      </g>
+      <g class="leafB" fill="#86efac">
+        <rect x="318" y="198" width="3" height="3" /><rect x="548" y="218" width="4" height="3" />
       </g>
     </g>
 
@@ -337,10 +351,10 @@ def render_banner_svg(holiday: str | None = None) -> str:
 
     <!-- Compact Medieval Greeting Scroll Beside Sir Saba -->
     <g shape-rendering="crispEdges" class="greetingBubble">
-      <rect x="472" y="366" width="118" height="22" fill="#0d1324" fill-opacity="0.92" stroke="#facc15" stroke-width="1.5" />
-      <rect x="475" y="369" width="112" height="16" fill="none" stroke="#3b82f6" stroke-width="1" />
-      <rect x="466" y="376" width="6" height="4" fill="#facc15" />
-      <rect x="470" y="376" width="4" height="4" fill="#0d1324" />
+      <rect x="466" y="340" width="118" height="22" fill="#0d1324" fill-opacity="0.92" stroke="#facc15" stroke-width="1.5" />
+      <rect x="469" y="343" width="112" height="16" fill="none" stroke="#3b82f6" stroke-width="1" />
+      <rect x="472" y="362" width="6" height="4" fill="#facc15" />
+      <rect x="474" y="360" width="4" height="4" fill="#0d1324" />
     </g>
 
     <!-- AAA 32-Bit RPG Illuminated Crest Plaque Anchored Cleanly on the Foreground Plaza -->
@@ -379,7 +393,7 @@ def render_banner_svg(holiday: str | None = None) -> str:
   <text x="858" y="28" text-anchor="end" class="mono" font-size="11.5" font-weight="800" fill="{tag_col}">[{tag}]</text>
 
   <!-- Sir Saba Greeting Speech Text -->
-  <text x="531" y="380" text-anchor="middle" class="mono greetingBubble" font-size="8.4" font-weight="800" fill="#fef08a">WELCOME, TRAVELER!</text>
+  <text x="525" y="354" text-anchor="middle" class="mono greetingBubble" font-size="8.4" font-weight="800" fill="#fef08a">WELCOME, TRAVELER!</text>
 
   <!-- Grand RPG Crest Plaque Typography (Zero Repeated Bio!) -->
   <text x="440" y="454" text-anchor="middle" class="mono" font-size="8.8" font-weight="800" fill="#93c5fd">✦  ENTER THE SANCTUM OF  ✦</text>
