@@ -141,12 +141,9 @@
 
 ### `> $ cat /etc/motd`
 
-```text
-┌───────────────────────────────────────────────────────────────────────┐
-│  "Musa acuminata x balbisiana, ABB Group."                            │
-│   — Botanically a Saba banana. Technically compiling Kotlin & TS.     │
-└───────────────────────────────────────────────────────────────────────┘
-```
+<p align="center">
+  <img src="./assets/motd.svg" alt="Japanese Twilight Shrine Ema Plaque — /etc/motd: Musa acuminata x balbisiana, ABB Group" width="100%" />
+</p>
 
 ### `> $ ./overlords_dc.sh --hydrate`
 
