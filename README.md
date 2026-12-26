@@ -154,6 +154,12 @@
   <img src="./assets/datacenter.svg" alt="AI Overlords Water-Cooling Datacenter Siphoning River Water" width="100%" />
 </p>
 
+### `> $ ./yamato.sh --full-ahead`
+
+<p align="center">
+  <img src="./assets/yamato.svg" alt="High-Definition Pixel Art of Battleship Yamato Sailing Gloriously with Turrets Raised" width="100%" />
+</p>
+
 <br />
 
 <p align="center">
