@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="Brian Matthew Rivero (pinakro) — Animated Terminal Pixel Banner" width="100%" />
+  <img src="./assets/banner.svg" alt="Welcome to Pinakro's Realm — Grand Pixel RPG Entrance Gate" width="100%" />
 </p>
 
 <p align="center">

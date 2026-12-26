@@ -1,415 +1,855 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 266" width="880" height="266" role="img" aria-label="Brian Matthew Rivero (pinakro) - High-Detail Pixel Terminal Banner">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 310" width="880" height="310" role="img" aria-label="Welcome to Pinakro's Realm — Grand Pixel RPG Entrance Gate">
   <defs>
-    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="2" fill="#000000" fill-opacity="0.14" />
-    </pattern>
-    <pattern id="pixelgrid" width="16" height="16" patternUnits="userSpaceOnUse">
-      <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#2ea043" stroke-opacity="0.06" stroke-width="1" />
-    </pattern>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b1017" />
-      <stop offset="100%" stop-color="#0d1512" />
+    <linearGradient id="realmSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#070514" />
+      <stop offset="48%" stop-color="#151033" />
+      <stop offset="82%" stop-color="#2b1b4e" />
+      <stop offset="100%" stop-color="#482552" />
     </linearGradient>
-    <clipPath id="typeClip">
-      <rect x="242" y="56" width="520" height="28">
-        <animate attributeName="width" values="125;125;360;360;125" keyTimes="0;0.1;0.45;0.92;1" dur="7s" repeatCount="indefinite" />
-      </rect>
+    <radialGradient id="portalGlow" cx="50%" cy="62%" r="58%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.48" />
+      <stop offset="38%" stop-color="#a855f7" stop-opacity="0.34" />
+      <stop offset="78%" stop-color="#311b5e" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0d0b1a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="torchLight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.52" />
+      <stop offset="55%" stop-color="#f97316" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#151033" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="realmClip">
+      <rect x="5" y="39" width="870" height="266" />
     </clipPath>
     <style>
       .mono {
         font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       }
-      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-      @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
-      @keyframes twinkle { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.2; } }
-      @keyframes statusPulse { 0%, 100% { fill: #f85149; } 50% { fill: #facc15; } }
-      .cursor { animation: blink 1s steps(1, end) infinite; }
-      .sprite { animation: float 2.4s steps(2, end) infinite; }
-      .spark1 { animation: twinkle 1.8s steps(2, end) infinite; }
-      .spark2 { animation: twinkle 2.4s steps(2, end) infinite 0.6s; }
-      .sysled { animation: statusPulse 2.2s steps(2, end) infinite; }
+      @keyframes knightIdle {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-3px); }
+      }
+      @keyframes torchFlicker {
+        0%, 100% { transform: translateY(0px) scaleY(1); opacity: 1; }
+        50% { transform: translateY(-2px) scaleY(1.12); opacity: 0.85; }
+      }
+      @keyframes flagFlutter {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(2px); }
+      }
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.95; }
+        50% { opacity: 0.25; }
+      }
+      @keyframes promptBlink {
+        0%, 55% { opacity: 1; }
+        56%, 100% { opacity: 0.35; }
+      }
+      @keyframes bubbleFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-3px); }
+      }
+      @keyframes statusDot {
+        0%, 49% { fill: #facc15; }
+        50%, 100% { fill: #a855f7; }
+      }
+
+      .bananaKnight { animation: knightIdle 1.6s steps(2, end) infinite; }
+      .flameA { animation: torchFlicker 0.65s steps(2, end) infinite; transform-box: fill-box; transform-origin: bottom; }
+      .flameB { animation: torchFlicker 0.80s steps(2, end) -0.3s infinite; transform-box: fill-box; transform-origin: bottom; }
+      .flagWave { animation: flagFlutter 1.4s steps(2, end) infinite; }
+      .tw1 { animation: twinkle 2.0s steps(2, end) infinite; }
+      .tw2 { animation: twinkle 2.7s steps(2, end) -0.8s infinite; }
+      .winGlow { animation: twinkle 3.6s ease-in-out infinite; }
+      .parolGlow { animation: twinkle 2.2s ease-in-out infinite; }
+      .scrollHint { animation: promptBlink 1.8s steps(1, end) infinite; }
+      .greetingBubble { animation: bubbleFloat 2.4s ease-in-out infinite; }
+      .gateLed { animation: statusDot 2.0s steps(1, end) infinite; }
     </style>
   </defs>
 
   <!-- Crisp dark outer contrast halo for GitHub Light Mode -->
-  <rect x="0" y="0" width="880" height="266" fill="#0d1117" />
-  <rect x="5" y="5" width="870" height="256" fill="url(#bgGrad)" />
-  <rect x="5" y="5" width="870" height="256" fill="url(#pixelgrid)" />
+  <rect x="0" y="0" width="880" height="310" fill="#0d1117" />
+  <rect x="5" y="39" width="870" height="266" fill="url(#realmSky)" />
+
+  <!-- Clipped Grand Pixel RPG Entrance Panorama -->
+  <g clip-path="url(#realmClip)">
+    <!-- Soft Warm Amber Torchlight Halos -->
+    <circle cx="254" cy="190" r="46" fill="url(#torchLight)" class="tw1" />
+    <circle cx="625" cy="190" r="46" fill="url(#torchLight)" class="tw2" />
+  </g>
+
+  <g clip-path="url(#realmClip)" shape-rendering="crispEdges">
+    <!-- Starry Twilight Sky & Pixel Crescent Moon -->
+    <rect x="38" y="54" width="3" height="3" fill="#fef08a" class="tw1" />
+    <rect x="98" y="68" width="2" height="2" fill="#e0f2fe" class="tw2" />
+    <rect x="274" y="52" width="3" height="3" fill="#c084fc" class="tw1" />
+    <rect x="614" y="50" width="3" height="3" fill="#fef08a" class="tw2" />
+    <rect x="774" y="56" width="3" height="3" fill="#ffffff" class="tw1" />
+    <rect x="836" y="72" width="2" height="2" fill="#bae6fd" class="tw2" />
+    <rect x="56" y="108" width="2" height="2" fill="#fef08a" class="tw2" />
+    <rect x="814" y="114" width="3" height="3" fill="#c084fc" class="tw1" />
+
+    <!-- Curved Pixel Crescent Moon (Upper Left Sky) -->
+    <g fill="#fef08a">
+      <rect x="66" y="54" width="9" height="3" />
+      <rect x="60" y="57" width="9" height="3" />
+      <rect x="57" y="60" width="6" height="9" />
+      <rect x="60" y="69" width="9" height="3" />
+      <rect x="66" y="72" width="9" height="3" />
+      <rect x="63" y="60" width="3" height="9" fill="#fde047" />
+    </g>
+
+    <!-- Mt. Isarog Silhouette & Pines -->
+    <!-- Distant Mt. Isarog Volcanic Ridge Silhouette -->
+    <rect x="336" y="72" width="208" height="14" fill="#1e173d" />
+    <rect x="336" y="72" width="36" height="8" fill="#322663" />
+    <rect x="304" y="80" width="272" height="14" fill="#1e173d" />
+    <rect x="304" y="80" width="36" height="8" fill="#322663" />
+    <rect x="262" y="88" width="356" height="14" fill="#1e173d" />
+    <rect x="262" y="88" width="36" height="8" fill="#322663" />
+    <rect x="218" y="96" width="444" height="14" fill="#1e173d" />
+    <rect x="218" y="96" width="36" height="8" fill="#322663" />
+    <rect x="170" y="104" width="540" height="14" fill="#1e173d" />
+    <rect x="170" y="104" width="36" height="8" fill="#322663" />
+    <rect x="120" y="114" width="640" height="14" fill="#1e173d" />
+    <rect x="120" y="114" width="36" height="8" fill="#322663" />
+    <rect x="72" y="124" width="736" height="14" fill="#1e173d" />
+    <rect x="72" y="124" width="36" height="8" fill="#322663" />
+    <rect x="32" y="136" width="816" height="14" fill="#1e173d" />
+    <rect x="32" y="136" width="36" height="8" fill="#322663" />
+    <rect x="10" y="148" width="860" height="14" fill="#1e173d" />
+    <rect x="10" y="148" width="36" height="8" fill="#322663" />
+    <rect x="5" y="162" width="870" height="14" fill="#1e173d" />
+    <rect x="5" y="162" width="36" height="8" fill="#322663" />
+    <rect x="5" y="178" width="870" height="14" fill="#1e173d" />
+    <rect x="5" y="178" width="36" height="8" fill="#322663" />
+    <rect x="404" y="72" width="72" height="8" fill="#151033" />
+    <rect x="5" y="166" width="160" height="32" fill="#15102d" />
+    <rect x="5" y="154" width="130" height="32" fill="#15102d" />
+    <rect x="715" y="166" width="160" height="32" fill="#15102d" />
+    <rect x="745" y="154" width="130" height="32" fill="#15102d" />
+    <rect x="16" y="232" width="18" height="16" fill="#0c191f" />
+    <rect x="19" y="226" width="12" height="8" fill="#11242b" />
+    <rect x="22" y="222" width="6" height="6" fill="#163038" />
+    <rect x="40" y="224" width="18" height="24" fill="#0c191f" />
+    <rect x="43" y="218" width="12" height="8" fill="#11242b" />
+    <rect x="46" y="214" width="6" height="6" fill="#163038" />
+    <rect x="68" y="220" width="18" height="28" fill="#0c191f" />
+    <rect x="71" y="214" width="12" height="8" fill="#11242b" />
+    <rect x="74" y="210" width="6" height="6" fill="#163038" />
+    <rect x="96" y="232" width="18" height="16" fill="#0c191f" />
+    <rect x="99" y="226" width="12" height="8" fill="#11242b" />
+    <rect x="102" y="222" width="6" height="6" fill="#163038" />
+    <rect x="118" y="222" width="18" height="26" fill="#0c191f" />
+    <rect x="121" y="216" width="12" height="8" fill="#11242b" />
+    <rect x="124" y="212" width="6" height="6" fill="#163038" />
+    <rect x="750" y="230" width="18" height="18" fill="#0c191f" />
+    <rect x="753" y="224" width="12" height="8" fill="#11242b" />
+    <rect x="756" y="220" width="6" height="6" fill="#163038" />
+    <rect x="774" y="222" width="18" height="26" fill="#0c191f" />
+    <rect x="777" y="216" width="12" height="8" fill="#11242b" />
+    <rect x="780" y="212" width="6" height="6" fill="#163038" />
+    <rect x="804" y="220" width="18" height="28" fill="#0c191f" />
+    <rect x="807" y="214" width="12" height="8" fill="#11242b" />
+    <rect x="810" y="210" width="6" height="6" fill="#163038" />
+    <rect x="834" y="218" width="18" height="30" fill="#0c191f" />
+    <rect x="837" y="212" width="12" height="8" fill="#11242b" />
+    <rect x="840" y="208" width="6" height="6" fill="#163038" />
+    <rect x="856" y="224" width="18" height="24" fill="#0c191f" />
+    <rect x="859" y="218" width="12" height="8" fill="#11242b" />
+    <rect x="862" y="214" width="6" height="6" fill="#163038" />
+
+    <!-- Twin-Tower Medieval Fortress Entrance Gate, Portal & Cobblestone Path -->
+    <!-- Grand Twin-Tower Medieval Stone Fortress Entrance Gate -->
+    <rect x="5" y="196" width="144" height="54" fill="#1f2436" />
+    <rect x="731" y="196" width="144" height="54" fill="#1f2436" />
+    <rect x="5" y="196" width="144" height="4" fill="#475569" />
+    <rect x="731" y="196" width="144" height="4" fill="#475569" />
+    <rect x="12" y="186" width="12" height="10" fill="#2d344d" />
+    <rect x="12" y="186" width="12" height="3" fill="#64748b" />
+    <rect x="34" y="186" width="12" height="10" fill="#2d344d" />
+    <rect x="34" y="186" width="12" height="3" fill="#64748b" />
+    <rect x="56" y="186" width="12" height="10" fill="#2d344d" />
+    <rect x="56" y="186" width="12" height="3" fill="#64748b" />
+    <rect x="78" y="186" width="12" height="10" fill="#2d344d" />
+    <rect x="78" y="186" width="12" height="3" fill="#64748b" />
+    <rect x="100" y="186" width="12" height="10" fill="#2d344d" />
+    <rect x="100" y="186" width="12" height="3" fill="#64748b" />
+    <rect x="122" y="186" width="12" height="10" fill="#2d344d" />
+    <rect x="122" y="186" width="12" height="3" fill="#64748b" />
+    <rect x="742" y="186" width="12" height="10" fill="#2d344d" />
+    <rect x="742" y="186" width="12" height="3" fill="#64748b" />
+    <rect x="764" y="186" width="12" height="10" fill="#2d344d" />
+    <rect x="764" y="186" width="12" height="3" fill="#64748b" />
+    <rect x="786" y="186" width="12" height="10" fill="#2d344d" />
+    <rect x="786" y="186" width="12" height="3" fill="#64748b" />
+    <rect x="808" y="186" width="12" height="10" fill="#2d344d" />
+    <rect x="808" y="186" width="12" height="3" fill="#64748b" />
+    <rect x="830" y="186" width="12" height="10" fill="#2d344d" />
+    <rect x="830" y="186" width="12" height="3" fill="#64748b" />
+    <rect x="852" y="186" width="12" height="10" fill="#2d344d" />
+    <rect x="852" y="186" width="12" height="3" fill="#64748b" />
+    <rect x="222" y="114" width="436" height="136" fill="#24293d" />
+    <rect x="222" y="114" width="436" height="4" fill="#64748b" />
+    <rect x="222" y="124" width="436" height="2" fill="#161926" />
+    <rect x="222" y="138" width="436" height="2" fill="#161926" />
+    <rect x="222" y="152" width="436" height="2" fill="#161926" />
+    <rect x="222" y="166" width="436" height="2" fill="#161926" />
+    <rect x="222" y="180" width="436" height="2" fill="#161926" />
+    <rect x="222" y="194" width="436" height="2" fill="#161926" />
+    <rect x="222" y="208" width="436" height="2" fill="#161926" />
+    <rect x="222" y="222" width="436" height="2" fill="#161926" />
+    <rect x="222" y="236" width="436" height="2" fill="#161926" />
+    <rect x="230" y="102" width="16" height="12" fill="#2f3650" />
+    <rect x="230" y="102" width="16" height="3" fill="#94a3b8" />
+    <rect x="256" y="102" width="16" height="12" fill="#2f3650" />
+    <rect x="256" y="102" width="16" height="3" fill="#94a3b8" />
+    <rect x="282" y="102" width="16" height="12" fill="#2f3650" />
+    <rect x="282" y="102" width="16" height="3" fill="#94a3b8" />
+    <rect x="308" y="102" width="16" height="12" fill="#2f3650" />
+    <rect x="308" y="102" width="16" height="3" fill="#94a3b8" />
+    <rect x="334" y="102" width="16" height="12" fill="#2f3650" />
+    <rect x="334" y="102" width="16" height="3" fill="#94a3b8" />
+    <rect x="360" y="102" width="16" height="12" fill="#2f3650" />
+    <rect x="360" y="102" width="16" height="3" fill="#94a3b8" />
+    <rect x="386" y="102" width="16" height="12" fill="#2f3650" />
+    <rect x="386" y="102" width="16" height="3" fill="#94a3b8" />
+    <rect x="412" y="102" width="16" height="12" fill="#2f3650" />
+    <rect x="412" y="102" width="16" height="3" fill="#94a3b8" />
+    <rect x="438" y="102" width="16" height="12" fill="#2f3650" />
+    <rect x="438" y="102" width="16" height="3" fill="#94a3b8" />
+    <rect x="464" y="102" width="16" height="12" fill="#2f3650" />
+    <rect x="464" y="102" width="16" height="3" fill="#94a3b8" />
+    <rect x="490" y="102" width="16" height="12" fill="#2f3650" />
+    <rect x="490" y="102" width="16" height="3" fill="#94a3b8" />
+    <rect x="516" y="102" width="16" height="12" fill="#2f3650" />
+    <rect x="516" y="102" width="16" height="3" fill="#94a3b8" />
+    <rect x="542" y="102" width="16" height="12" fill="#2f3650" />
+    <rect x="542" y="102" width="16" height="3" fill="#94a3b8" />
+    <rect x="568" y="102" width="16" height="12" fill="#2f3650" />
+    <rect x="568" y="102" width="16" height="3" fill="#94a3b8" />
+    <rect x="594" y="102" width="16" height="12" fill="#2f3650" />
+    <rect x="594" y="102" width="16" height="3" fill="#94a3b8" />
+    <rect x="620" y="102" width="16" height="12" fill="#2f3650" />
+    <rect x="620" y="102" width="16" height="3" fill="#94a3b8" />
+    <rect x="646" y="102" width="16" height="12" fill="#2f3650" />
+    <rect x="646" y="102" width="16" height="3" fill="#94a3b8" />
+    <!-- Dark Stone Arch Surround -->
+    <rect x="282" y="148" width="316" height="102" fill="#0d0b1a" />
+    <rect x="296" y="140" width="288" height="10" fill="#0d0b1a" />
+    <rect x="318" y="134" width="244" height="8" fill="#0d0b1a" />
+    <!-- Glowing Mystical Realm Portal Backdrop Inside Archway -->
+    <rect x="292" y="152" width="296" height="98" fill="url(#portalGlow)" />
+    <rect x="306" y="144" width="268" height="10" fill="url(#portalGlow)" />
+    <!-- Raised Open Iron Portcullis Teeth at Top of Gateway -->
+    <rect x="292" y="152" width="296" height="4" fill="#1e293b" />
+    <rect x="292" y="162" width="296" height="3" fill="#1e293b" />
+    <rect x="304" y="150" width="4" height="20" fill="#334155" />
+    <rect x="305" y="170" width="2" height="4" fill="#94a3b8" />
+    <rect x="326" y="150" width="4" height="20" fill="#334155" />
+    <rect x="327" y="170" width="2" height="4" fill="#94a3b8" />
+    <rect x="348" y="150" width="4" height="20" fill="#334155" />
+    <rect x="349" y="170" width="2" height="4" fill="#94a3b8" />
+    <rect x="370" y="150" width="4" height="20" fill="#334155" />
+    <rect x="371" y="170" width="2" height="4" fill="#94a3b8" />
+    <rect x="392" y="150" width="4" height="20" fill="#334155" />
+    <rect x="393" y="170" width="2" height="4" fill="#94a3b8" />
+    <rect x="414" y="150" width="4" height="20" fill="#334155" />
+    <rect x="415" y="170" width="2" height="4" fill="#94a3b8" />
+    <rect x="436" y="150" width="4" height="20" fill="#334155" />
+    <rect x="437" y="170" width="2" height="4" fill="#94a3b8" />
+    <rect x="458" y="150" width="4" height="20" fill="#334155" />
+    <rect x="459" y="170" width="2" height="4" fill="#94a3b8" />
+    <rect x="480" y="150" width="4" height="20" fill="#334155" />
+    <rect x="481" y="170" width="2" height="4" fill="#94a3b8" />
+    <rect x="502" y="150" width="4" height="20" fill="#334155" />
+    <rect x="503" y="170" width="2" height="4" fill="#94a3b8" />
+    <rect x="524" y="150" width="4" height="20" fill="#334155" />
+    <rect x="525" y="170" width="2" height="4" fill="#94a3b8" />
+    <rect x="546" y="150" width="4" height="20" fill="#334155" />
+    <rect x="547" y="170" width="2" height="4" fill="#94a3b8" />
+    <rect x="568" y="150" width="4" height="20" fill="#334155" />
+    <rect x="569" y="170" width="2" height="4" fill="#94a3b8" />
+    <rect x="278" y="148" width="10" height="102" fill="#475569" />
+    <rect x="278" y="148" width="3" height="102" fill="#94a3b8" />
+    <rect x="592" y="148" width="10" height="102" fill="#475569" />
+    <rect x="599" y="148" width="3" height="102" fill="#1e293b" />
+    <!-- Stepped Arch Rim + Golden Keystone -->
+    <rect x="284" y="144" width="24" height="6" fill="#64748b" />
+    <rect x="572" y="144" width="24" height="6" fill="#64748b" />
+    <rect x="302" y="138" width="36" height="6" fill="#64748b" />
+    <rect x="542" y="138" width="36" height="6" fill="#64748b" />
+    <rect x="328" y="132" width="224" height="6" fill="#ca8a04" />
+    <rect x="424" y="128" width="32" height="12" fill="#facc15" />
+    <rect x="434" y="131" width="12" height="6" fill="#a855f7" />
+    <rect x="142" y="82" width="84" height="168" fill="#2c334a" />
+    <rect x="142" y="82" width="14" height="168" fill="#414b6b" />
+    <rect x="214" y="82" width="12" height="168" fill="#1b2030" />
+    <rect x="136" y="76" width="96" height="8" fill="#475569" />
+    <rect x="136" y="76" width="96" height="3" fill="#94a3b8" />
+    <rect x="136" y="64" width="18" height="12" fill="#333c57" />
+    <rect x="162" y="64" width="18" height="12" fill="#333c57" />
+    <rect x="188" y="64" width="18" height="12" fill="#333c57" />
+    <rect x="214" y="64" width="18" height="12" fill="#333c57" />
+    <rect x="136" y="64" width="18" height="3" fill="#94a3b8" />
+    <rect x="162" y="64" width="18" height="3" fill="#94a3b8" />
+    <rect x="188" y="64" width="18" height="3" fill="#94a3b8" />
+    <rect x="214" y="64" width="18" height="3" fill="#94a3b8" />
+    <rect x="176" y="106" width="16" height="24" fill="#0d0b14" />
+    <rect x="180" y="110" width="8" height="16" fill="#facc15" class="winGlow" />
+    <rect x="182" y="112" width="4" height="8" fill="#fefce8" />
+    <rect x="178" y="164" width="12" height="20" fill="#0d0b14" />
+    <rect x="181" y="168" width="6" height="12" fill="#f59e0b" class="winGlow" />
+    <rect x="182" y="42" width="4" height="34" fill="#cbd5e1" />
+    <rect x="181" y="40" width="6" height="4" fill="#facc15" />
+    <g class="flagWave">
+      <rect x="186" y="44" width="26" height="12" fill="#dc2626" />
+      <rect x="186" y="48" width="26" height="4" fill="#facc15" />
+      <rect x="212" y="46" width="10" height="8" fill="#991b1b" />
+    </g>
+    <rect x="142" y="144" width="84" height="2" fill="#171b29" />
+    <rect x="142" y="198" width="84" height="2" fill="#171b29" />
+    <rect x="142" y="232" width="84" height="2" fill="#171b29" />
+    <rect x="654" y="82" width="84" height="168" fill="#2c334a" />
+    <rect x="654" y="82" width="14" height="168" fill="#414b6b" />
+    <rect x="726" y="82" width="12" height="168" fill="#1b2030" />
+    <rect x="648" y="76" width="96" height="8" fill="#475569" />
+    <rect x="648" y="76" width="96" height="3" fill="#94a3b8" />
+    <rect x="648" y="64" width="18" height="12" fill="#333c57" />
+    <rect x="674" y="64" width="18" height="12" fill="#333c57" />
+    <rect x="700" y="64" width="18" height="12" fill="#333c57" />
+    <rect x="726" y="64" width="18" height="12" fill="#333c57" />
+    <rect x="648" y="64" width="18" height="3" fill="#94a3b8" />
+    <rect x="674" y="64" width="18" height="3" fill="#94a3b8" />
+    <rect x="700" y="64" width="18" height="3" fill="#94a3b8" />
+    <rect x="726" y="64" width="18" height="3" fill="#94a3b8" />
+    <rect x="688" y="106" width="16" height="24" fill="#0d0b14" />
+    <rect x="692" y="110" width="8" height="16" fill="#facc15" class="winGlow" />
+    <rect x="694" y="112" width="4" height="8" fill="#fefce8" />
+    <rect x="690" y="164" width="12" height="20" fill="#0d0b14" />
+    <rect x="693" y="168" width="6" height="12" fill="#f59e0b" class="winGlow" />
+    <rect x="694" y="42" width="4" height="34" fill="#cbd5e1" />
+    <rect x="693" y="40" width="6" height="4" fill="#facc15" />
+    <g class="flagWave">
+      <rect x="698" y="44" width="26" height="12" fill="#dc2626" />
+      <rect x="698" y="48" width="26" height="4" fill="#facc15" />
+      <rect x="724" y="46" width="10" height="8" fill="#991b1b" />
+    </g>
+    <rect x="654" y="144" width="84" height="2" fill="#171b29" />
+    <rect x="654" y="198" width="84" height="2" fill="#171b29" />
+    <rect x="654" y="232" width="84" height="2" fill="#171b29" />
+    <rect x="5" y="248" width="870" height="56" fill="#14291d" />
+    <rect x="5" y="248" width="870" height="4" fill="#22c55e" fill-opacity="0.45" />
+    <rect x="282" y="248" width="316" height="12" fill="#334155" />
+    <rect x="260" y="260" width="360" height="14" fill="#2d3748" />
+    <rect x="234" y="274" width="412" height="30" fill="#1e293b" />
+    <rect x="278" y="248" width="6" height="12" fill="#64748b" />
+    <rect x="596" y="248" width="6" height="12" fill="#64748b" />
+    <rect x="254" y="260" width="8" height="14" fill="#64748b" />
+    <rect x="618" y="260" width="8" height="14" fill="#64748b" />
+    <rect x="226" y="274" width="10" height="30" fill="#475569" />
+    <rect x="644" y="274" width="10" height="30" fill="#475569" />
+    <rect x="304" y="252" width="22" height="5" fill="#475569" />
+    <rect x="306" y="252" width="16" height="2" fill="#64748b" />
+    <rect x="344" y="254" width="26" height="5" fill="#475569" />
+    <rect x="346" y="254" width="20" height="2" fill="#64748b" />
+    <rect x="392" y="252" width="24" height="5" fill="#475569" />
+    <rect x="394" y="252" width="18" height="2" fill="#64748b" />
+    <rect x="442" y="254" width="28" height="5" fill="#475569" />
+    <rect x="444" y="254" width="22" height="2" fill="#64748b" />
+    <rect x="496" y="252" width="24" height="5" fill="#475569" />
+    <rect x="498" y="252" width="18" height="2" fill="#64748b" />
+    <rect x="546" y="254" width="22" height="5" fill="#475569" />
+    <rect x="548" y="254" width="16" height="2" fill="#64748b" />
+    <rect x="280" y="264" width="26" height="5" fill="#475569" />
+    <rect x="282" y="264" width="20" height="2" fill="#64748b" />
+    <rect x="332" y="266" width="28" height="5" fill="#475569" />
+    <rect x="334" y="266" width="22" height="2" fill="#64748b" />
+    <rect x="386" y="264" width="30" height="5" fill="#475569" />
+    <rect x="388" y="264" width="24" height="2" fill="#64748b" />
+    <rect x="448" y="266" width="28" height="5" fill="#475569" />
+    <rect x="450" y="266" width="22" height="2" fill="#64748b" />
+    <rect x="508" y="264" width="26" height="5" fill="#475569" />
+    <rect x="510" y="264" width="20" height="2" fill="#64748b" />
+    <rect x="566" y="266" width="24" height="5" fill="#475569" />
+    <rect x="568" y="266" width="18" height="2" fill="#64748b" />
+    <rect x="256" y="278" width="28" height="5" fill="#475569" />
+    <rect x="258" y="278" width="22" height="2" fill="#64748b" />
+    <rect x="314" y="280" width="32" height="5" fill="#475569" />
+    <rect x="316" y="280" width="26" height="2" fill="#64748b" />
+    <rect x="534" y="280" width="30" height="5" fill="#475569" />
+    <rect x="536" y="280" width="24" height="2" fill="#64748b" />
+    <rect x="594" y="278" width="28" height="5" fill="#475569" />
+    <rect x="596" y="278" width="22" height="2" fill="#64748b" />
+    <rect x="56" y="262" width="4" height="4" fill="#facc15" />
+    <rect x="57" y="266" width="2" height="4" fill="#22c55e" />
+    <rect x="108" y="272" width="4" height="4" fill="#fb7185" />
+    <rect x="109" y="276" width="2" height="4" fill="#22c55e" />
+    <rect x="188" y="264" width="4" height="4" fill="#38bdf8" />
+    <rect x="189" y="268" width="2" height="4" fill="#22c55e" />
+    <rect x="696" y="264" width="4" height="4" fill="#facc15" />
+    <rect x="697" y="268" width="2" height="4" fill="#22c55e" />
+    <rect x="764" y="274" width="4" height="4" fill="#c084fc" />
+    <rect x="765" y="278" width="2" height="4" fill="#22c55e" />
+    <rect x="822" y="260" width="4" height="4" fill="#4ade80" />
+    <rect x="823" y="264" width="2" height="4" fill="#22c55e" />
+    <!-- Pasko Parol Star Lantern & Festive Fairy Lights -->
+    <rect x="439" y="138" width="2" height="10" fill="#facc15" />
+    <g class="parolGlow">
+      <rect x="439" y="146" width="3" height="3" fill="#1a0b05" />
+      <rect x="436" y="149" width="3" height="3" fill="#1a0b05" />
+      <rect x="439" y="149" width="3" height="3" fill="#facc15" />
+      <rect x="442" y="149" width="3" height="3" fill="#1a0b05" />
+      <rect x="433" y="152" width="3" height="3" fill="#1a0b05" />
+      <rect x="436" y="152" width="3" height="3" fill="#facc15" />
+      <rect x="439" y="152" width="3" height="3" fill="#fefce8" />
+      <rect x="442" y="152" width="3" height="3" fill="#facc15" />
+      <rect x="445" y="152" width="3" height="3" fill="#1a0b05" />
+      <rect x="424" y="155" width="3" height="3" fill="#1a0b05" />
+      <rect x="427" y="155" width="3" height="3" fill="#1a0b05" />
+      <rect x="430" y="155" width="3" height="3" fill="#1a0b05" />
+      <rect x="433" y="155" width="3" height="3" fill="#fefce8" />
+      <rect x="436" y="155" width="3" height="3" fill="#f43f5e" />
+      <rect x="439" y="155" width="3" height="3" fill="#facc15" />
+      <rect x="442" y="155" width="3" height="3" fill="#f43f5e" />
+      <rect x="445" y="155" width="3" height="3" fill="#fefce8" />
+      <rect x="448" y="155" width="3" height="3" fill="#1a0b05" />
+      <rect x="451" y="155" width="3" height="3" fill="#1a0b05" />
+      <rect x="454" y="155" width="3" height="3" fill="#1a0b05" />
+      <rect x="427" y="158" width="3" height="3" fill="#1a0b05" />
+      <rect x="430" y="158" width="3" height="3" fill="#4ade80" />
+      <rect x="433" y="158" width="3" height="3" fill="#facc15" />
+      <rect x="436" y="158" width="3" height="3" fill="#fefce8" />
+      <rect x="439" y="158" width="3" height="3" fill="#fefce8" />
+      <rect x="442" y="158" width="3" height="3" fill="#fefce8" />
+      <rect x="445" y="158" width="3" height="3" fill="#facc15" />
+      <rect x="448" y="158" width="3" height="3" fill="#4ade80" />
+      <rect x="451" y="158" width="3" height="3" fill="#1a0b05" />
+      <rect x="430" y="161" width="3" height="3" fill="#1a0b05" />
+      <rect x="433" y="161" width="3" height="3" fill="#38bdf8" />
+      <rect x="436" y="161" width="3" height="3" fill="#fefce8" />
+      <rect x="439" y="161" width="3" height="3" fill="#fefce8" />
+      <rect x="442" y="161" width="3" height="3" fill="#fefce8" />
+      <rect x="445" y="161" width="3" height="3" fill="#38bdf8" />
+      <rect x="430" y="164" width="3" height="3" fill="#1a0b05" />
+      <rect x="433" y="164" width="3" height="3" fill="#4ade80" />
+      <rect x="436" y="164" width="3" height="3" fill="#facc15" />
+      <rect x="439" y="164" width="3" height="3" fill="#fefce8" />
+      <rect x="442" y="164" width="3" height="3" fill="#facc15" />
+      <rect x="445" y="164" width="3" height="3" fill="#4ade80" />
+      <rect x="427" y="167" width="3" height="3" fill="#1a0b05" />
+      <rect x="430" y="167" width="3" height="3" fill="#f43f5e" />
+      <rect x="433" y="167" width="3" height="3" fill="#facc15" />
+      <rect x="436" y="167" width="3" height="3" fill="#1a0b05" />
+      <rect x="442" y="167" width="3" height="3" fill="#1a0b05" />
+      <rect x="445" y="167" width="3" height="3" fill="#facc15" />
+      <rect x="448" y="167" width="3" height="3" fill="#f43f5e" />
+      <rect x="451" y="167" width="3" height="3" fill="#1a0b05" />
+      <rect x="427" y="170" width="3" height="3" fill="#1a0b05" />
+      <rect x="430" y="170" width="3" height="3" fill="#1a0b05" />
+      <rect x="433" y="170" width="3" height="3" fill="#1a0b05" />
+      <rect x="445" y="170" width="3" height="3" fill="#1a0b05" />
+      <rect x="448" y="170" width="3" height="3" fill="#1a0b05" />
+      <rect x="451" y="170" width="3" height="3" fill="#1a0b05" />
+      <rect x="430" y="173" width="3" height="3" fill="#f43f5e" />
+      <rect x="448" y="173" width="3" height="3" fill="#f43f5e" />
+      <rect x="430" y="176" width="3" height="3" fill="#facc15" />
+      <rect x="448" y="176" width="3" height="3" fill="#facc15" />
+    </g>
+    <rect x="148" y="82" width="4" height="4" fill="#f43f5e" class="tw1" />
+    <rect x="170" y="82" width="4" height="4" fill="#facc15" class="tw2" />
+    <rect x="192" y="82" width="4" height="4" fill="#4ade80" class="tw1" />
+    <rect x="214" y="82" width="4" height="4" fill="#38bdf8" class="tw2" />
+    <rect x="236" y="114" width="4" height="4" fill="#f43f5e" class="tw1" />
+    <rect x="258" y="114" width="4" height="4" fill="#facc15" class="tw2" />
+    <rect x="280" y="114" width="4" height="4" fill="#4ade80" class="tw1" />
+    <rect x="302" y="114" width="4" height="4" fill="#38bdf8" class="tw2" />
+    <rect x="324" y="114" width="4" height="4" fill="#f43f5e" class="tw1" />
+    <rect x="346" y="114" width="4" height="4" fill="#facc15" class="tw2" />
+    <rect x="368" y="114" width="4" height="4" fill="#4ade80" class="tw1" />
+    <rect x="390" y="114" width="4" height="4" fill="#38bdf8" class="tw2" />
+    <rect x="412" y="114" width="4" height="4" fill="#f43f5e" class="tw1" />
+    <rect x="434" y="114" width="4" height="4" fill="#facc15" class="tw2" />
+    <rect x="456" y="114" width="4" height="4" fill="#4ade80" class="tw1" />
+    <rect x="478" y="114" width="4" height="4" fill="#38bdf8" class="tw2" />
+    <rect x="500" y="114" width="4" height="4" fill="#f43f5e" class="tw1" />
+    <rect x="522" y="114" width="4" height="4" fill="#facc15" class="tw2" />
+    <rect x="544" y="114" width="4" height="4" fill="#4ade80" class="tw1" />
+    <rect x="566" y="114" width="4" height="4" fill="#38bdf8" class="tw2" />
+    <rect x="588" y="114" width="4" height="4" fill="#f43f5e" class="tw1" />
+    <rect x="610" y="114" width="4" height="4" fill="#facc15" class="tw2" />
+    <rect x="632" y="114" width="4" height="4" fill="#4ade80" class="tw1" />
+    <rect x="654" y="82" width="4" height="4" fill="#38bdf8" class="tw2" />
+    <rect x="676" y="82" width="4" height="4" fill="#f43f5e" class="tw1" />
+    <rect x="698" y="82" width="4" height="4" fill="#facc15" class="tw2" />
+    <rect x="720" y="82" width="4" height="4" fill="#4ade80" class="tw1" />
+
+    <!-- Twin Flickering Gatehouse Wall Torches -->
+      <rect x="244" y="198" width="3" height="3" fill="#05070b" />
+      <rect x="247" y="198" width="3" height="3" fill="#facc15" />
+      <rect x="250" y="198" width="3" height="3" fill="#facc15" />
+      <rect x="253" y="198" width="3" height="3" fill="#facc15" />
+      <rect x="256" y="198" width="3" height="3" fill="#facc15" />
+      <rect x="259" y="198" width="3" height="3" fill="#facc15" />
+      <rect x="262" y="198" width="3" height="3" fill="#05070b" />
+      <rect x="247" y="201" width="3" height="3" fill="#05070b" />
+      <rect x="250" y="201" width="3" height="3" fill="#b45309" />
+      <rect x="253" y="201" width="3" height="3" fill="#b45309" />
+      <rect x="256" y="201" width="3" height="3" fill="#b45309" />
+      <rect x="259" y="201" width="3" height="3" fill="#05070b" />
+      <rect x="250" y="204" width="3" height="3" fill="#05070b" />
+      <rect x="253" y="204" width="3" height="3" fill="#475569" />
+      <rect x="256" y="204" width="3" height="3" fill="#05070b" />
+      <rect x="250" y="207" width="3" height="3" fill="#05070b" />
+      <rect x="253" y="207" width="3" height="3" fill="#475569" />
+      <rect x="256" y="207" width="3" height="3" fill="#05070b" />
+      <rect x="250" y="210" width="3" height="3" fill="#05070b" />
+      <rect x="253" y="210" width="3" height="3" fill="#1e293b" />
+      <rect x="256" y="210" width="3" height="3" fill="#05070b" />
+      <rect x="250" y="213" width="3" height="3" fill="#05070b" />
+      <rect x="253" y="213" width="3" height="3" fill="#05070b" />
+      <rect x="256" y="213" width="3" height="3" fill="#05070b" />
+      <rect x="615" y="198" width="3" height="3" fill="#05070b" />
+      <rect x="618" y="198" width="3" height="3" fill="#facc15" />
+      <rect x="621" y="198" width="3" height="3" fill="#facc15" />
+      <rect x="624" y="198" width="3" height="3" fill="#facc15" />
+      <rect x="627" y="198" width="3" height="3" fill="#facc15" />
+      <rect x="630" y="198" width="3" height="3" fill="#facc15" />
+      <rect x="633" y="198" width="3" height="3" fill="#05070b" />
+      <rect x="618" y="201" width="3" height="3" fill="#05070b" />
+      <rect x="621" y="201" width="3" height="3" fill="#b45309" />
+      <rect x="624" y="201" width="3" height="3" fill="#b45309" />
+      <rect x="627" y="201" width="3" height="3" fill="#b45309" />
+      <rect x="630" y="201" width="3" height="3" fill="#05070b" />
+      <rect x="621" y="204" width="3" height="3" fill="#05070b" />
+      <rect x="624" y="204" width="3" height="3" fill="#475569" />
+      <rect x="627" y="204" width="3" height="3" fill="#05070b" />
+      <rect x="621" y="207" width="3" height="3" fill="#05070b" />
+      <rect x="624" y="207" width="3" height="3" fill="#475569" />
+      <rect x="627" y="207" width="3" height="3" fill="#05070b" />
+      <rect x="621" y="210" width="3" height="3" fill="#05070b" />
+      <rect x="624" y="210" width="3" height="3" fill="#1e293b" />
+      <rect x="627" y="210" width="3" height="3" fill="#05070b" />
+      <rect x="621" y="213" width="3" height="3" fill="#05070b" />
+      <rect x="624" y="213" width="3" height="3" fill="#05070b" />
+      <rect x="627" y="213" width="3" height="3" fill="#05070b" />
+    <g class="flameA">
+      <rect x="253" y="180" width="3" height="3" fill="#ef4444" />
+      <rect x="250" y="183" width="3" height="3" fill="#ef4444" />
+      <rect x="253" y="183" width="3" height="3" fill="#f97316" />
+      <rect x="256" y="183" width="3" height="3" fill="#ef4444" />
+      <rect x="247" y="186" width="3" height="3" fill="#ef4444" />
+      <rect x="250" y="186" width="3" height="3" fill="#f97316" />
+      <rect x="253" y="186" width="3" height="3" fill="#fef08a" />
+      <rect x="256" y="186" width="3" height="3" fill="#fef08a" />
+      <rect x="259" y="186" width="3" height="3" fill="#ef4444" />
+      <rect x="247" y="189" width="3" height="3" fill="#f97316" />
+      <rect x="250" y="189" width="3" height="3" fill="#fef08a" />
+      <rect x="253" y="189" width="3" height="3" fill="#fef08a" />
+      <rect x="256" y="189" width="3" height="3" fill="#ffffff" />
+      <rect x="259" y="189" width="3" height="3" fill="#f97316" />
+      <rect x="250" y="192" width="3" height="3" fill="#fef08a" />
+      <rect x="253" y="192" width="3" height="3" fill="#ffffff" />
+      <rect x="256" y="192" width="3" height="3" fill="#f97316" />
+      <rect x="253" y="195" width="3" height="3" fill="#fef08a" />
+    </g>
+    <g class="flameB">
+      <rect x="624" y="180" width="3" height="3" fill="#ef4444" />
+      <rect x="621" y="183" width="3" height="3" fill="#ef4444" />
+      <rect x="624" y="183" width="3" height="3" fill="#f97316" />
+      <rect x="627" y="183" width="3" height="3" fill="#ef4444" />
+      <rect x="618" y="186" width="3" height="3" fill="#ef4444" />
+      <rect x="621" y="186" width="3" height="3" fill="#f97316" />
+      <rect x="624" y="186" width="3" height="3" fill="#fef08a" />
+      <rect x="627" y="186" width="3" height="3" fill="#fef08a" />
+      <rect x="630" y="186" width="3" height="3" fill="#ef4444" />
+      <rect x="618" y="189" width="3" height="3" fill="#f97316" />
+      <rect x="621" y="189" width="3" height="3" fill="#fef08a" />
+      <rect x="624" y="189" width="3" height="3" fill="#fef08a" />
+      <rect x="627" y="189" width="3" height="3" fill="#ffffff" />
+      <rect x="630" y="189" width="3" height="3" fill="#f97316" />
+      <rect x="621" y="192" width="3" height="3" fill="#fef08a" />
+      <rect x="624" y="192" width="3" height="3" fill="#ffffff" />
+      <rect x="627" y="192" width="3" height="3" fill="#f97316" />
+      <rect x="624" y="195" width="3" height="3" fill="#fef08a" />
+    </g>
+
+    <!-- Grand Illuminated Royal Welcome Marquee Signboard Above the Arch (x=250..630, y=52..118) -->
+    <rect x="250" y="52" width="380" height="66" fill="#0d0a1a" fill-opacity="0.94" stroke="#ca8a04" stroke-width="2" />
+    <rect x="254" y="56" width="372" height="58" fill="none" stroke="#4c1d95" stroke-width="1" />
+    <!-- Gold Corner Rivets on Signboard -->
+    <rect x="254" y="56" width="6" height="6" fill="#facc15" />
+    <rect x="620" y="56" width="6" height="6" fill="#facc15" />
+    <rect x="254" y="108" width="6" height="6" fill="#facc15" />
+    <rect x="620" y="108" width="6" height="6" fill="#facc15" />
+
+    <!-- Animated Pixel Saba Banana Knight Greeting Visitors at the Gate! -->
+    <g class="bananaKnight">
+      <rect x="433" y="192" width="3" height="3" fill="#05070b" />
+      <rect x="436" y="192" width="3" height="3" fill="#05070b" />
+      <rect x="439" y="192" width="3" height="3" fill="#05070b" />
+      <rect x="430" y="195" width="3" height="3" fill="#05070b" />
+      <rect x="433" y="195" width="3" height="3" fill="#e11d48" />
+      <rect x="436" y="195" width="3" height="3" fill="#e11d48" />
+      <rect x="439" y="195" width="3" height="3" fill="#9f1239" />
+      <rect x="442" y="195" width="3" height="3" fill="#05070b" />
+      <rect x="433" y="198" width="3" height="3" fill="#05070b" />
+      <rect x="436" y="198" width="3" height="3" fill="#e11d48" />
+      <rect x="439" y="198" width="3" height="3" fill="#e11d48" />
+      <rect x="442" y="198" width="3" height="3" fill="#e11d48" />
+      <rect x="445" y="198" width="3" height="3" fill="#05070b" />
+      <rect x="430" y="201" width="3" height="3" fill="#05070b" />
+      <rect x="433" y="201" width="3" height="3" fill="#05070b" />
+      <rect x="436" y="201" width="3" height="3" fill="#e2e8f0" />
+      <rect x="439" y="201" width="3" height="3" fill="#e2e8f0" />
+      <rect x="442" y="201" width="3" height="3" fill="#e2e8f0" />
+      <rect x="445" y="201" width="3" height="3" fill="#05070b" />
+      <rect x="448" y="201" width="3" height="3" fill="#05070b" />
+      <rect x="427" y="204" width="3" height="3" fill="#05070b" />
+      <rect x="430" y="204" width="3" height="3" fill="#e2e8f0" />
+      <rect x="433" y="204" width="3" height="3" fill="#e2e8f0" />
+      <rect x="436" y="204" width="3" height="3" fill="#fefce8" />
+      <rect x="439" y="204" width="3" height="3" fill="#fefce8" />
+      <rect x="442" y="204" width="3" height="3" fill="#e2e8f0" />
+      <rect x="445" y="204" width="3" height="3" fill="#e2e8f0" />
+      <rect x="448" y="204" width="3" height="3" fill="#94a3b8" />
+      <rect x="451" y="204" width="3" height="3" fill="#05070b" />
+      <rect x="427" y="207" width="3" height="3" fill="#05070b" />
+      <rect x="430" y="207" width="3" height="3" fill="#e2e8f0" />
+      <rect x="433" y="207" width="3" height="3" fill="#475569" />
+      <rect x="436" y="207" width="3" height="3" fill="#475569" />
+      <rect x="439" y="207" width="3" height="3" fill="#475569" />
+      <rect x="442" y="207" width="3" height="3" fill="#475569" />
+      <rect x="445" y="207" width="3" height="3" fill="#475569" />
+      <rect x="448" y="207" width="3" height="3" fill="#e2e8f0" />
+      <rect x="451" y="207" width="3" height="3" fill="#05070b" />
+      <rect x="466" y="207" width="3" height="3" fill="#05070b" />
+      <rect x="469" y="207" width="3" height="3" fill="#05070b" />
+      <rect x="427" y="210" width="3" height="3" fill="#05070b" />
+      <rect x="430" y="210" width="3" height="3" fill="#e2e8f0" />
+      <rect x="433" y="210" width="3" height="3" fill="#e2e8f0" />
+      <rect x="436" y="210" width="3" height="3" fill="#94a3b8" />
+      <rect x="439" y="210" width="3" height="3" fill="#94a3b8" />
+      <rect x="442" y="210" width="3" height="3" fill="#94a3b8" />
+      <rect x="445" y="210" width="3" height="3" fill="#e2e8f0" />
+      <rect x="448" y="210" width="3" height="3" fill="#e2e8f0" />
+      <rect x="451" y="210" width="3" height="3" fill="#05070b" />
+      <rect x="463" y="210" width="3" height="3" fill="#05070b" />
+      <rect x="466" y="210" width="3" height="3" fill="#fefce8" />
+      <rect x="469" y="210" width="3" height="3" fill="#e2e8f0" />
+      <rect x="472" y="210" width="3" height="3" fill="#05070b" />
+      <rect x="430" y="213" width="3" height="3" fill="#05070b" />
+      <rect x="433" y="213" width="3" height="3" fill="#05070b" />
+      <rect x="436" y="213" width="3" height="3" fill="#84cc16" />
+      <rect x="439" y="213" width="3" height="3" fill="#84cc16" />
+      <rect x="442" y="213" width="3" height="3" fill="#05070b" />
+      <rect x="445" y="213" width="3" height="3" fill="#05070b" />
+      <rect x="448" y="213" width="3" height="3" fill="#05070b" />
+      <rect x="460" y="213" width="3" height="3" fill="#05070b" />
+      <rect x="463" y="213" width="3" height="3" fill="#fefce8" />
+      <rect x="466" y="213" width="3" height="3" fill="#e2e8f0" />
+      <rect x="469" y="213" width="3" height="3" fill="#94a3b8" />
+      <rect x="472" y="213" width="3" height="3" fill="#05070b" />
+      <rect x="430" y="216" width="3" height="3" fill="#05070b" />
+      <rect x="436" y="216" width="3" height="3" fill="#fef08a" />
+      <rect x="439" y="216" width="3" height="3" fill="#facc15" />
+      <rect x="442" y="216" width="3" height="3" fill="#facc15" />
+      <rect x="445" y="216" width="3" height="3" fill="#05070b" />
+      <rect x="457" y="216" width="3" height="3" fill="#05070b" />
+      <rect x="460" y="216" width="3" height="3" fill="#fefce8" />
+      <rect x="463" y="216" width="3" height="3" fill="#e2e8f0" />
+      <rect x="466" y="216" width="3" height="3" fill="#94a3b8" />
+      <rect x="469" y="216" width="3" height="3" fill="#05070b" />
+      <rect x="427" y="219" width="3" height="3" fill="#05070b" />
+      <rect x="430" y="219" width="3" height="3" fill="#fefce8" />
+      <rect x="433" y="219" width="3" height="3" fill="#fef08a" />
+      <rect x="436" y="219" width="3" height="3" fill="#facc15" />
+      <rect x="439" y="219" width="3" height="3" fill="#facc15" />
+      <rect x="442" y="219" width="3" height="3" fill="#facc15" />
+      <rect x="445" y="219" width="3" height="3" fill="#eab308" />
+      <rect x="448" y="219" width="3" height="3" fill="#05070b" />
+      <rect x="454" y="219" width="3" height="3" fill="#05070b" />
+      <rect x="457" y="219" width="3" height="3" fill="#fefce8" />
+      <rect x="460" y="219" width="3" height="3" fill="#e2e8f0" />
+      <rect x="463" y="219" width="3" height="3" fill="#94a3b8" />
+      <rect x="466" y="219" width="3" height="3" fill="#05070b" />
+      <rect x="424" y="222" width="3" height="3" fill="#05070b" />
+      <rect x="427" y="222" width="3" height="3" fill="#fefce8" />
+      <rect x="430" y="222" width="3" height="3" fill="#fef08a" />
+      <rect x="433" y="222" width="3" height="3" fill="#facc15" />
+      <rect x="436" y="222" width="3" height="3" fill="#facc15" />
+      <rect x="439" y="222" width="3" height="3" fill="#facc15" />
+      <rect x="442" y="222" width="3" height="3" fill="#eab308" />
+      <rect x="445" y="222" width="3" height="3" fill="#eab308" />
+      <rect x="448" y="222" width="3" height="3" fill="#05070b" />
+      <rect x="451" y="222" width="3" height="3" fill="#05070b" />
+      <rect x="454" y="222" width="3" height="3" fill="#facc15" />
+      <rect x="457" y="222" width="3" height="3" fill="#facc15" />
+      <rect x="460" y="222" width="3" height="3" fill="#facc15" />
+      <rect x="463" y="222" width="3" height="3" fill="#05070b" />
+      <rect x="412" y="225" width="3" height="3" fill="#05070b" />
+      <rect x="415" y="225" width="3" height="3" fill="#05070b" />
+      <rect x="418" y="225" width="3" height="3" fill="#05070b" />
+      <rect x="421" y="225" width="3" height="3" fill="#05070b" />
+      <rect x="424" y="225" width="3" height="3" fill="#05070b" />
+      <rect x="427" y="225" width="3" height="3" fill="#fefce8" />
+      <rect x="430" y="225" width="3" height="3" fill="#fef08a" />
+      <rect x="433" y="225" width="3" height="3" fill="#facc15" />
+      <rect x="436" y="225" width="3" height="3" fill="#facc15" />
+      <rect x="439" y="225" width="3" height="3" fill="#facc15" />
+      <rect x="442" y="225" width="3" height="3" fill="#facc15" />
+      <rect x="445" y="225" width="3" height="3" fill="#eab308" />
+      <rect x="448" y="225" width="3" height="3" fill="#ca8a04" />
+      <rect x="451" y="225" width="3" height="3" fill="#05070b" />
+      <rect x="454" y="225" width="3" height="3" fill="#ca8a04" />
+      <rect x="457" y="225" width="3" height="3" fill="#05070b" />
+      <rect x="460" y="225" width="3" height="3" fill="#05070b" />
+      <rect x="409" y="228" width="3" height="3" fill="#05070b" />
+      <rect x="412" y="228" width="3" height="3" fill="#facc15" />
+      <rect x="415" y="228" width="3" height="3" fill="#e11d48" />
+      <rect x="418" y="228" width="3" height="3" fill="#e11d48" />
+      <rect x="421" y="228" width="3" height="3" fill="#facc15" />
+      <rect x="424" y="228" width="3" height="3" fill="#05070b" />
+      <rect x="427" y="228" width="3" height="3" fill="#fefce8" />
+      <rect x="430" y="228" width="3" height="3" fill="#fef08a" />
+      <rect x="433" y="228" width="3" height="3" fill="#facc15" />
+      <rect x="436" y="228" width="3" height="3" fill="#facc15" />
+      <rect x="439" y="228" width="3" height="3" fill="#facc15" />
+      <rect x="442" y="228" width="3" height="3" fill="#facc15" />
+      <rect x="445" y="228" width="3" height="3" fill="#eab308" />
+      <rect x="448" y="228" width="3" height="3" fill="#ca8a04" />
+      <rect x="451" y="228" width="3" height="3" fill="#05070b" />
+      <rect x="409" y="231" width="3" height="3" fill="#05070b" />
+      <rect x="412" y="231" width="3" height="3" fill="#facc15" />
+      <rect x="415" y="231" width="3" height="3" fill="#fefce8" />
+      <rect x="418" y="231" width="3" height="3" fill="#fefce8" />
+      <rect x="421" y="231" width="3" height="3" fill="#facc15" />
+      <rect x="424" y="231" width="3" height="3" fill="#05070b" />
+      <rect x="427" y="231" width="3" height="3" fill="#fefce8" />
+      <rect x="430" y="231" width="3" height="3" fill="#fef08a" />
+      <rect x="433" y="231" width="3" height="3" fill="#facc15" />
+      <rect x="436" y="231" width="3" height="3" fill="#facc15" />
+      <rect x="439" y="231" width="3" height="3" fill="#facc15" />
+      <rect x="442" y="231" width="3" height="3" fill="#eab308" />
+      <rect x="445" y="231" width="3" height="3" fill="#eab308" />
+      <rect x="448" y="231" width="3" height="3" fill="#ca8a04" />
+      <rect x="451" y="231" width="3" height="3" fill="#05070b" />
+      <rect x="409" y="234" width="3" height="3" fill="#05070b" />
+      <rect x="412" y="234" width="3" height="3" fill="#facc15" />
+      <rect x="415" y="234" width="3" height="3" fill="#e11d48" />
+      <rect x="418" y="234" width="3" height="3" fill="#e11d48" />
+      <rect x="421" y="234" width="3" height="3" fill="#facc15" />
+      <rect x="424" y="234" width="3" height="3" fill="#05070b" />
+      <rect x="427" y="234" width="3" height="3" fill="#fefce8" />
+      <rect x="430" y="234" width="3" height="3" fill="#fef08a" />
+      <rect x="433" y="234" width="3" height="3" fill="#facc15" />
+      <rect x="436" y="234" width="3" height="3" fill="#facc15" />
+      <rect x="439" y="234" width="3" height="3" fill="#facc15" />
+      <rect x="442" y="234" width="3" height="3" fill="#eab308" />
+      <rect x="445" y="234" width="3" height="3" fill="#eab308" />
+      <rect x="448" y="234" width="3" height="3" fill="#ca8a04" />
+      <rect x="451" y="234" width="3" height="3" fill="#05070b" />
+      <rect x="409" y="237" width="3" height="3" fill="#05070b" />
+      <rect x="412" y="237" width="3" height="3" fill="#facc15" />
+      <rect x="415" y="237" width="3" height="3" fill="#e11d48" />
+      <rect x="418" y="237" width="3" height="3" fill="#e11d48" />
+      <rect x="421" y="237" width="3" height="3" fill="#facc15" />
+      <rect x="424" y="237" width="3" height="3" fill="#05070b" />
+      <rect x="427" y="237" width="3" height="3" fill="#fef08a" />
+      <rect x="430" y="237" width="3" height="3" fill="#facc15" />
+      <rect x="433" y="237" width="3" height="3" fill="#facc15" />
+      <rect x="436" y="237" width="3" height="3" fill="#facc15" />
+      <rect x="439" y="237" width="3" height="3" fill="#facc15" />
+      <rect x="442" y="237" width="3" height="3" fill="#eab308" />
+      <rect x="445" y="237" width="3" height="3" fill="#eab308" />
+      <rect x="448" y="237" width="3" height="3" fill="#ca8a04" />
+      <rect x="451" y="237" width="3" height="3" fill="#05070b" />
+      <rect x="412" y="240" width="3" height="3" fill="#05070b" />
+      <rect x="415" y="240" width="3" height="3" fill="#facc15" />
+      <rect x="418" y="240" width="3" height="3" fill="#facc15" />
+      <rect x="421" y="240" width="3" height="3" fill="#05070b" />
+      <rect x="424" y="240" width="3" height="3" fill="#05070b" />
+      <rect x="427" y="240" width="3" height="3" fill="#facc15" />
+      <rect x="430" y="240" width="3" height="3" fill="#facc15" />
+      <rect x="433" y="240" width="3" height="3" fill="#facc15" />
+      <rect x="436" y="240" width="3" height="3" fill="#facc15" />
+      <rect x="439" y="240" width="3" height="3" fill="#eab308" />
+      <rect x="442" y="240" width="3" height="3" fill="#eab308" />
+      <rect x="445" y="240" width="3" height="3" fill="#ca8a04" />
+      <rect x="448" y="240" width="3" height="3" fill="#ca8a04" />
+      <rect x="451" y="240" width="3" height="3" fill="#05070b" />
+      <rect x="415" y="243" width="3" height="3" fill="#05070b" />
+      <rect x="418" y="243" width="3" height="3" fill="#05070b" />
+      <rect x="427" y="243" width="3" height="3" fill="#05070b" />
+      <rect x="430" y="243" width="3" height="3" fill="#facc15" />
+      <rect x="433" y="243" width="3" height="3" fill="#facc15" />
+      <rect x="436" y="243" width="3" height="3" fill="#eab308" />
+      <rect x="439" y="243" width="3" height="3" fill="#eab308" />
+      <rect x="442" y="243" width="3" height="3" fill="#ca8a04" />
+      <rect x="445" y="243" width="3" height="3" fill="#ca8a04" />
+      <rect x="448" y="243" width="3" height="3" fill="#05070b" />
+      <rect x="430" y="246" width="3" height="3" fill="#05070b" />
+      <rect x="433" y="246" width="3" height="3" fill="#05070b" />
+      <rect x="436" y="246" width="3" height="3" fill="#ca8a04" />
+      <rect x="439" y="246" width="3" height="3" fill="#ca8a04" />
+      <rect x="442" y="246" width="3" height="3" fill="#05070b" />
+      <rect x="445" y="246" width="3" height="3" fill="#05070b" />
+      <rect x="433" y="249" width="3" height="3" fill="#05070b" />
+      <rect x="442" y="249" width="3" height="3" fill="#05070b" />
+      <rect x="430" y="252" width="3" height="3" fill="#05070b" />
+      <rect x="433" y="252" width="3" height="3" fill="#5c3a1e" />
+      <rect x="436" y="252" width="3" height="3" fill="#05070b" />
+      <rect x="439" y="252" width="3" height="3" fill="#05070b" />
+      <rect x="442" y="252" width="3" height="3" fill="#5c3a1e" />
+      <rect x="445" y="252" width="3" height="3" fill="#05070b" />
+      <rect x="430" y="255" width="3" height="3" fill="#05070b" />
+      <rect x="433" y="255" width="3" height="3" fill="#05070b" />
+      <rect x="436" y="255" width="3" height="3" fill="#05070b" />
+      <rect x="439" y="255" width="3" height="3" fill="#05070b" />
+      <rect x="442" y="255" width="3" height="3" fill="#05070b" />
+      <rect x="445" y="255" width="3" height="3" fill="#05070b" />
+    </g>
+
+    <!-- Classic RPG Pixel Speech Bubble Beside the Banana Knight -->
+    <g class="greetingBubble">
+      <rect x="476" y="188" width="132" height="22" fill="#0d0a1a" stroke="#facc15" stroke-width="1.5" />
+      <rect x="470" y="198" width="6" height="4" fill="#facc15" />
+      <rect x="474" y="198" width="4" height="4" fill="#0d0a1a" />
+    </g>
+  </g>
 
   <g shape-rendering="crispEdges">
+    <!-- Holiday-Synced Outer Pixel Frame -->
     <rect x="9" y="1" width="862" height="4" fill="#2ea043" />
-    <rect x="9" y="261" width="862" height="4" fill="#2ea043" />
-    <rect x="1" y="9" width="4" height="248" fill="#2ea043" />
-    <rect x="875" y="9" width="4" height="248" fill="#2ea043" />
+    <rect x="9" y="305" width="862" height="4" fill="#2ea043" />
+    <rect x="1" y="9" width="4" height="292" fill="#2ea043" />
+    <rect x="875" y="9" width="4" height="292" fill="#2ea043" />
     <rect x="5" y="5" width="4" height="4" fill="#f85149" />
     <rect x="871" y="5" width="4" height="4" fill="#f85149" />
-    <rect x="5" y="257" width="4" height="4" fill="#f85149" />
-    <rect x="871" y="257" width="4" height="4" fill="#f85149" />
+    <rect x="5" y="301" width="4" height="4" fill="#f85149" />
+    <rect x="871" y="301" width="4" height="4" fill="#f85149" />
 
-    <rect x="5" y="5" width="870" height="32" fill="#131c24" />
+    <!-- Terminal Title Bar -->
+    <rect x="5" y="5" width="870" height="32" fill="#130e24" />
     <rect x="5" y="37" width="870" height="2" fill="#2ea043" />
-
     <rect x="18" y="15" width="12" height="12" fill="#f85149" />
     <rect x="38" y="15" width="12" height="12" fill="#facc15" />
     <rect x="58" y="15" width="12" height="12" fill="#39d353" />
-    <rect x="716" y="17" width="8" height="8" class="sysled" />
+    <rect x="756" y="17" width="8" height="8" class="gateLed" />
   </g>
 
-  <text x="86" y="26" class="mono" font-size="12.5" font-weight="700" fill="#8b949e">pinakro@adnu:~/profile — bash — 88x26</text>
-  <text x="858" y="26" text-anchor="end" class="mono" font-size="12" font-weight="700" fill="#facc15">[PASKO 🎄]</text>
+  <!-- Title Bar Text -->
+  <text x="86" y="26" class="mono" font-size="12.5" font-weight="700" fill="#d8b4fe">pinakro@adnu:~/realm — ./enter_gate.sh</text>
+  <text x="858" y="26" text-anchor="end" class="mono" font-size="11.5" font-weight="800" fill="#facc15">[PASKO 🎄]</text>
 
-  <g shape-rendering="crispEdges">
-    <rect x="26" y="54" width="188" height="186" fill="#080c10" stroke="#2ea043" stroke-width="2" />
-    <rect x="30" y="58" width="180" height="178" fill="none" stroke="#16221c" stroke-width="2" />
-    <rect x="26" y="54" width="8" height="2" fill="#f85149" />
-    <rect x="26" y="54" width="2" height="8" fill="#f85149" />
-    <rect x="206" y="54" width="8" height="2" fill="#f85149" />
-    <rect x="212" y="54" width="2" height="8" fill="#f85149" />
-    <rect x="26" y="238" width="8" height="2" fill="#f85149" />
-    <rect x="26" y="232" width="2" height="8" fill="#f85149" />
-    <rect x="206" y="238" width="8" height="2" fill="#f85149" />
-    <rect x="212" y="232" width="2" height="8" fill="#f85149" />
+  <!-- Grand Welcome Marquee Typography (Zero Repeated Bio Text!) -->
+  <text x="440" y="69" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#c084fc">✦ WELCOME TO THE REALM OF ✦</text>
+  <text x="440" y="95" text-anchor="middle" class="mono" font-size="25" font-weight="900" letter-spacing="4" fill="#fef08a">PINAKRO</text>
+  <text x="440" y="110" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#94a3b8">GARDEN · RUINS · DRAGON · STYX · COSMOS · FLEET</text>
 
-    <!-- Pixel shadow under floating banana -->
-    <rect x="86" y="195" width="68" height="4" fill="#131c24" />
-    <rect x="94" y="199" width="52" height="3" fill="#0e161d" />
+  <!-- Banana Knight Greeting Speech Text (synchronized float with bubble) -->
+  <text x="542" y="203" text-anchor="middle" class="mono greetingBubble" font-size="9.5" font-weight="800" fill="#fef08a">WELCOME, TRAVELER!</text>
 
-    <!-- High-detail pixel sparkles -->
-    <g class="spark1" fill="#facc15">
-      <rect x="48" y="76" width="3" height="15" />
-      <rect x="42" y="82" width="15" height="3" />
-      <rect x="48" y="82" width="3" height="3" fill="#ffffff" />
-    </g>
-    <g class="spark2" fill="#f85149">
-      <rect x="184" y="162" width="3" height="15" />
-      <rect x="178" y="168" width="15" height="3" />
-      <rect x="184" y="168" width="3" height="3" fill="#fef08a" />
-    </g>
-    <rect x="182" y="76" width="4" height="4" fill="#58a6ff" class="spark2" />
-    <rect x="48" y="176" width="4" height="4" fill="#facc15" class="spark1" />
-    <rect x="190" y="116" width="3" height="3" fill="#f85149" class="spark1" />
-
-    <!-- 24x22 High-Detail Saba Banana + Seasonal Pixel Hat -->
-    <g class="sprite">
-      <rect x="138" y="78" width="5" height="5" fill="#05070b" />
-      <rect x="143" y="78" width="5" height="5" fill="#05070b" />
-      <rect x="148" y="78" width="5" height="5" fill="#05070b" />
-      <rect x="133" y="83" width="5" height="5" fill="#05070b" />
-      <rect x="138" y="83" width="5" height="5" fill="#5c3a1e" />
-      <rect x="143" y="83" width="5" height="5" fill="#8c5a32" />
-      <rect x="148" y="83" width="5" height="5" fill="#8c5a32" />
-      <rect x="153" y="83" width="5" height="5" fill="#05070b" />
-      <rect x="133" y="88" width="5" height="5" fill="#05070b" />
-      <rect x="138" y="88" width="5" height="5" fill="#5c3a1e" />
-      <rect x="143" y="88" width="5" height="5" fill="#8c5a32" />
-      <rect x="148" y="88" width="5" height="5" fill="#8c5a32" />
-      <rect x="153" y="88" width="5" height="5" fill="#05070b" />
-      <rect x="128" y="93" width="5" height="5" fill="#05070b" />
-      <rect x="133" y="93" width="5" height="5" fill="#05070b" />
-      <rect x="138" y="93" width="5" height="5" fill="#4d7c0f" />
-      <rect x="143" y="93" width="5" height="5" fill="#84cc16" />
-      <rect x="148" y="93" width="5" height="5" fill="#84cc16" />
-      <rect x="153" y="93" width="5" height="5" fill="#05070b" />
-      <rect x="123" y="98" width="5" height="5" fill="#05070b" />
-      <rect x="128" y="98" width="5" height="5" fill="#4d7c0f" />
-      <rect x="133" y="98" width="5" height="5" fill="#84cc16" />
-      <rect x="138" y="98" width="5" height="5" fill="#bef264" />
-      <rect x="143" y="98" width="5" height="5" fill="#84cc16" />
-      <rect x="148" y="98" width="5" height="5" fill="#84cc16" />
-      <rect x="153" y="98" width="5" height="5" fill="#05070b" />
-      <rect x="123" y="103" width="5" height="5" fill="#05070b" />
-      <rect x="128" y="103" width="5" height="5" fill="#4d7c0f" />
-      <rect x="133" y="103" width="5" height="5" fill="#bef264" />
-      <rect x="138" y="103" width="5" height="5" fill="#fef08a" />
-      <rect x="143" y="103" width="5" height="5" fill="#facc15" />
-      <rect x="148" y="103" width="5" height="5" fill="#84cc16" />
-      <rect x="153" y="103" width="5" height="5" fill="#05070b" />
-      <rect x="118" y="108" width="5" height="5" fill="#05070b" />
-      <rect x="123" y="108" width="5" height="5" fill="#4d7c0f" />
-      <rect x="128" y="108" width="5" height="5" fill="#fefce8" />
-      <rect x="133" y="108" width="5" height="5" fill="#fef08a" />
-      <rect x="138" y="108" width="5" height="5" fill="#facc15" />
-      <rect x="143" y="108" width="5" height="5" fill="#facc15" />
-      <rect x="148" y="108" width="5" height="5" fill="#facc15" />
-      <rect x="153" y="108" width="5" height="5" fill="#05070b" />
-      <rect x="118" y="113" width="5" height="5" fill="#05070b" />
-      <rect x="123" y="113" width="5" height="5" fill="#fefce8" />
-      <rect x="128" y="113" width="5" height="5" fill="#fef08a" />
-      <rect x="133" y="113" width="5" height="5" fill="#facc15" />
-      <rect x="138" y="113" width="5" height="5" fill="#facc15" />
-      <rect x="143" y="113" width="5" height="5" fill="#facc15" />
-      <rect x="148" y="113" width="5" height="5" fill="#eab308" />
-      <rect x="153" y="113" width="5" height="5" fill="#05070b" />
-      <rect x="113" y="118" width="5" height="5" fill="#05070b" />
-      <rect x="118" y="118" width="5" height="5" fill="#fefce8" />
-      <rect x="123" y="118" width="5" height="5" fill="#fef08a" />
-      <rect x="128" y="118" width="5" height="5" fill="#facc15" />
-      <rect x="133" y="118" width="5" height="5" fill="#facc15" />
-      <rect x="138" y="118" width="5" height="5" fill="#facc15" />
-      <rect x="143" y="118" width="5" height="5" fill="#eab308" />
-      <rect x="148" y="118" width="5" height="5" fill="#eab308" />
-      <rect x="153" y="118" width="5" height="5" fill="#05070b" />
-      <rect x="113" y="123" width="5" height="5" fill="#05070b" />
-      <rect x="118" y="123" width="5" height="5" fill="#fefce8" />
-      <rect x="123" y="123" width="5" height="5" fill="#fef08a" />
-      <rect x="128" y="123" width="5" height="5" fill="#facc15" />
-      <rect x="133" y="123" width="5" height="5" fill="#facc15" />
-      <rect x="138" y="123" width="5" height="5" fill="#facc15" />
-      <rect x="143" y="123" width="5" height="5" fill="#eab308" />
-      <rect x="148" y="123" width="5" height="5" fill="#ca8a04" />
-      <rect x="153" y="123" width="5" height="5" fill="#05070b" />
-      <rect x="108" y="128" width="5" height="5" fill="#05070b" />
-      <rect x="113" y="128" width="5" height="5" fill="#fefce8" />
-      <rect x="118" y="128" width="5" height="5" fill="#fef08a" />
-      <rect x="123" y="128" width="5" height="5" fill="#facc15" />
-      <rect x="128" y="128" width="5" height="5" fill="#facc15" />
-      <rect x="133" y="128" width="5" height="5" fill="#facc15" />
-      <rect x="138" y="128" width="5" height="5" fill="#facc15" />
-      <rect x="143" y="128" width="5" height="5" fill="#eab308" />
-      <rect x="148" y="128" width="5" height="5" fill="#ca8a04" />
-      <rect x="153" y="128" width="5" height="5" fill="#05070b" />
-      <rect x="103" y="133" width="5" height="5" fill="#05070b" />
-      <rect x="108" y="133" width="5" height="5" fill="#fefce8" />
-      <rect x="113" y="133" width="5" height="5" fill="#fef08a" />
-      <rect x="118" y="133" width="5" height="5" fill="#facc15" />
-      <rect x="123" y="133" width="5" height="5" fill="#facc15" />
-      <rect x="128" y="133" width="5" height="5" fill="#facc15" />
-      <rect x="133" y="133" width="5" height="5" fill="#facc15" />
-      <rect x="138" y="133" width="5" height="5" fill="#eab308" />
-      <rect x="143" y="133" width="5" height="5" fill="#eab308" />
-      <rect x="148" y="133" width="5" height="5" fill="#ca8a04" />
-      <rect x="153" y="133" width="5" height="5" fill="#05070b" />
-      <rect x="98" y="138" width="5" height="5" fill="#05070b" />
-      <rect x="103" y="138" width="5" height="5" fill="#fefce8" />
-      <rect x="108" y="138" width="5" height="5" fill="#fef08a" />
-      <rect x="113" y="138" width="5" height="5" fill="#facc15" />
-      <rect x="118" y="138" width="5" height="5" fill="#facc15" />
-      <rect x="123" y="138" width="5" height="5" fill="#facc15" />
-      <rect x="128" y="138" width="5" height="5" fill="#facc15" />
-      <rect x="133" y="138" width="5" height="5" fill="#facc15" />
-      <rect x="138" y="138" width="5" height="5" fill="#eab308" />
-      <rect x="143" y="138" width="5" height="5" fill="#eab308" />
-      <rect x="148" y="138" width="5" height="5" fill="#ca8a04" />
-      <rect x="153" y="138" width="5" height="5" fill="#05070b" />
-      <rect x="93" y="143" width="5" height="5" fill="#05070b" />
-      <rect x="98" y="143" width="5" height="5" fill="#fefce8" />
-      <rect x="103" y="143" width="5" height="5" fill="#fef08a" />
-      <rect x="108" y="143" width="5" height="5" fill="#facc15" />
-      <rect x="113" y="143" width="5" height="5" fill="#facc15" />
-      <rect x="118" y="143" width="5" height="5" fill="#facc15" />
-      <rect x="123" y="143" width="5" height="5" fill="#facc15" />
-      <rect x="128" y="143" width="5" height="5" fill="#facc15" />
-      <rect x="133" y="143" width="5" height="5" fill="#eab308" />
-      <rect x="138" y="143" width="5" height="5" fill="#eab308" />
-      <rect x="143" y="143" width="5" height="5" fill="#ca8a04" />
-      <rect x="148" y="143" width="5" height="5" fill="#ca8a04" />
-      <rect x="153" y="143" width="5" height="5" fill="#05070b" />
-      <rect x="88" y="148" width="5" height="5" fill="#05070b" />
-      <rect x="93" y="148" width="5" height="5" fill="#fefce8" />
-      <rect x="98" y="148" width="5" height="5" fill="#fef08a" />
-      <rect x="103" y="148" width="5" height="5" fill="#facc15" />
-      <rect x="108" y="148" width="5" height="5" fill="#facc15" />
-      <rect x="113" y="148" width="5" height="5" fill="#facc15" />
-      <rect x="118" y="148" width="5" height="5" fill="#facc15" />
-      <rect x="123" y="148" width="5" height="5" fill="#facc15" />
-      <rect x="128" y="148" width="5" height="5" fill="#eab308" />
-      <rect x="133" y="148" width="5" height="5" fill="#eab308" />
-      <rect x="138" y="148" width="5" height="5" fill="#ca8a04" />
-      <rect x="143" y="148" width="5" height="5" fill="#ca8a04" />
-      <rect x="148" y="148" width="5" height="5" fill="#ca8a04" />
-      <rect x="153" y="148" width="5" height="5" fill="#05070b" />
-      <rect x="78" y="153" width="5" height="5" fill="#05070b" />
-      <rect x="83" y="153" width="5" height="5" fill="#05070b" />
-      <rect x="88" y="153" width="5" height="5" fill="#05070b" />
-      <rect x="93" y="153" width="5" height="5" fill="#fef08a" />
-      <rect x="98" y="153" width="5" height="5" fill="#facc15" />
-      <rect x="103" y="153" width="5" height="5" fill="#facc15" />
-      <rect x="108" y="153" width="5" height="5" fill="#facc15" />
-      <rect x="113" y="153" width="5" height="5" fill="#facc15" />
-      <rect x="118" y="153" width="5" height="5" fill="#facc15" />
-      <rect x="123" y="153" width="5" height="5" fill="#eab308" />
-      <rect x="128" y="153" width="5" height="5" fill="#eab308" />
-      <rect x="133" y="153" width="5" height="5" fill="#ca8a04" />
-      <rect x="138" y="153" width="5" height="5" fill="#ca8a04" />
-      <rect x="143" y="153" width="5" height="5" fill="#ca8a04" />
-      <rect x="148" y="153" width="5" height="5" fill="#a16207" />
-      <rect x="153" y="153" width="5" height="5" fill="#05070b" />
-      <rect x="73" y="158" width="5" height="5" fill="#05070b" />
-      <rect x="78" y="158" width="5" height="5" fill="#5c3a1e" />
-      <rect x="83" y="158" width="5" height="5" fill="#4d7c0f" />
-      <rect x="88" y="158" width="5" height="5" fill="#4d7c0f" />
-      <rect x="93" y="158" width="5" height="5" fill="#facc15" />
-      <rect x="98" y="158" width="5" height="5" fill="#facc15" />
-      <rect x="103" y="158" width="5" height="5" fill="#facc15" />
-      <rect x="108" y="158" width="5" height="5" fill="#facc15" />
-      <rect x="113" y="158" width="5" height="5" fill="#facc15" />
-      <rect x="118" y="158" width="5" height="5" fill="#eab308" />
-      <rect x="123" y="158" width="5" height="5" fill="#eab308" />
-      <rect x="128" y="158" width="5" height="5" fill="#ca8a04" />
-      <rect x="133" y="158" width="5" height="5" fill="#ca8a04" />
-      <rect x="138" y="158" width="5" height="5" fill="#ca8a04" />
-      <rect x="143" y="158" width="5" height="5" fill="#a16207" />
-      <rect x="148" y="158" width="5" height="5" fill="#05070b" />
-      <rect x="68" y="163" width="5" height="5" fill="#05070b" />
-      <rect x="73" y="163" width="5" height="5" fill="#5c3a1e" />
-      <rect x="78" y="163" width="5" height="5" fill="#8c5a32" />
-      <rect x="83" y="163" width="5" height="5" fill="#4d7c0f" />
-      <rect x="88" y="163" width="5" height="5" fill="#facc15" />
-      <rect x="93" y="163" width="5" height="5" fill="#facc15" />
-      <rect x="98" y="163" width="5" height="5" fill="#facc15" />
-      <rect x="103" y="163" width="5" height="5" fill="#facc15" />
-      <rect x="108" y="163" width="5" height="5" fill="#facc15" />
-      <rect x="113" y="163" width="5" height="5" fill="#eab308" />
-      <rect x="118" y="163" width="5" height="5" fill="#eab308" />
-      <rect x="123" y="163" width="5" height="5" fill="#ca8a04" />
-      <rect x="128" y="163" width="5" height="5" fill="#ca8a04" />
-      <rect x="133" y="163" width="5" height="5" fill="#ca8a04" />
-      <rect x="138" y="163" width="5" height="5" fill="#a16207" />
-      <rect x="143" y="163" width="5" height="5" fill="#05070b" />
-      <rect x="63" y="168" width="5" height="5" fill="#05070b" />
-      <rect x="68" y="168" width="5" height="5" fill="#5c3a1e" />
-      <rect x="73" y="168" width="5" height="5" fill="#5c3a1e" />
-      <rect x="78" y="168" width="5" height="5" fill="#8c5a32" />
-      <rect x="83" y="168" width="5" height="5" fill="#facc15" />
-      <rect x="88" y="168" width="5" height="5" fill="#facc15" />
-      <rect x="93" y="168" width="5" height="5" fill="#facc15" />
-      <rect x="98" y="168" width="5" height="5" fill="#facc15" />
-      <rect x="103" y="168" width="5" height="5" fill="#eab308" />
-      <rect x="108" y="168" width="5" height="5" fill="#eab308" />
-      <rect x="113" y="168" width="5" height="5" fill="#eab308" />
-      <rect x="118" y="168" width="5" height="5" fill="#ca8a04" />
-      <rect x="123" y="168" width="5" height="5" fill="#ca8a04" />
-      <rect x="128" y="168" width="5" height="5" fill="#ca8a04" />
-      <rect x="133" y="168" width="5" height="5" fill="#a16207" />
-      <rect x="138" y="168" width="5" height="5" fill="#05070b" />
-      <rect x="68" y="173" width="5" height="5" fill="#05070b" />
-      <rect x="73" y="173" width="5" height="5" fill="#05070b" />
-      <rect x="78" y="173" width="5" height="5" fill="#05070b" />
-      <rect x="83" y="173" width="5" height="5" fill="#facc15" />
-      <rect x="88" y="173" width="5" height="5" fill="#eab308" />
-      <rect x="93" y="173" width="5" height="5" fill="#eab308" />
-      <rect x="98" y="173" width="5" height="5" fill="#eab308" />
-      <rect x="103" y="173" width="5" height="5" fill="#eab308" />
-      <rect x="108" y="173" width="5" height="5" fill="#ca8a04" />
-      <rect x="113" y="173" width="5" height="5" fill="#ca8a04" />
-      <rect x="118" y="173" width="5" height="5" fill="#ca8a04" />
-      <rect x="123" y="173" width="5" height="5" fill="#a16207" />
-      <rect x="128" y="173" width="5" height="5" fill="#a16207" />
-      <rect x="133" y="173" width="5" height="5" fill="#05070b" />
-      <rect x="78" y="178" width="5" height="5" fill="#05070b" />
-      <rect x="83" y="178" width="5" height="5" fill="#05070b" />
-      <rect x="88" y="178" width="5" height="5" fill="#eab308" />
-      <rect x="93" y="178" width="5" height="5" fill="#eab308" />
-      <rect x="98" y="178" width="5" height="5" fill="#ca8a04" />
-      <rect x="103" y="178" width="5" height="5" fill="#ca8a04" />
-      <rect x="108" y="178" width="5" height="5" fill="#ca8a04" />
-      <rect x="113" y="178" width="5" height="5" fill="#a16207" />
-      <rect x="118" y="178" width="5" height="5" fill="#a16207" />
-      <rect x="123" y="178" width="5" height="5" fill="#05070b" />
-      <rect x="128" y="178" width="5" height="5" fill="#05070b" />
-      <rect x="88" y="183" width="5" height="5" fill="#05070b" />
-      <rect x="93" y="183" width="5" height="5" fill="#05070b" />
-      <rect x="98" y="183" width="5" height="5" fill="#05070b" />
-      <rect x="103" y="183" width="5" height="5" fill="#05070b" />
-      <rect x="108" y="183" width="5" height="5" fill="#05070b" />
-      <rect x="113" y="183" width="5" height="5" fill="#05070b" />
-      <rect x="118" y="183" width="5" height="5" fill="#05070b" />
-      <rect x="139" y="63" width="4" height="4" fill="#05070b" />
-      <rect x="143" y="63" width="4" height="4" fill="#05070b" />
-      <rect x="147" y="63" width="4" height="4" fill="#05070b" />
-      <rect x="151" y="63" width="4" height="4" fill="#05070b" />
-      <rect x="135" y="67" width="4" height="4" fill="#05070b" />
-      <rect x="139" y="67" width="4" height="4" fill="#e11d48" />
-      <rect x="143" y="67" width="4" height="4" fill="#e11d48" />
-      <rect x="147" y="67" width="4" height="4" fill="#9f1239" />
-      <rect x="151" y="67" width="4" height="4" fill="#05070b" />
-      <rect x="131" y="71" width="4" height="4" fill="#05070b" />
-      <rect x="135" y="71" width="4" height="4" fill="#e11d48" />
-      <rect x="139" y="71" width="4" height="4" fill="#e11d48" />
-      <rect x="143" y="71" width="4" height="4" fill="#e11d48" />
-      <rect x="147" y="71" width="4" height="4" fill="#e11d48" />
-      <rect x="151" y="71" width="4" height="4" fill="#05070b" />
-      <rect x="155" y="71" width="4" height="4" fill="#05070b" />
-      <rect x="127" y="75" width="4" height="4" fill="#05070b" />
-      <rect x="131" y="75" width="4" height="4" fill="#e11d48" />
-      <rect x="135" y="75" width="4" height="4" fill="#e11d48" />
-      <rect x="139" y="75" width="4" height="4" fill="#e11d48" />
-      <rect x="143" y="75" width="4" height="4" fill="#e11d48" />
-      <rect x="147" y="75" width="4" height="4" fill="#9f1239" />
-      <rect x="151" y="75" width="4" height="4" fill="#ffffff" />
-      <rect x="155" y="75" width="4" height="4" fill="#ffffff" />
-      <rect x="159" y="75" width="4" height="4" fill="#05070b" />
-      <rect x="123" y="79" width="4" height="4" fill="#05070b" />
-      <rect x="127" y="79" width="4" height="4" fill="#e11d48" />
-      <rect x="131" y="79" width="4" height="4" fill="#e11d48" />
-      <rect x="135" y="79" width="4" height="4" fill="#e11d48" />
-      <rect x="139" y="79" width="4" height="4" fill="#e11d48" />
-      <rect x="143" y="79" width="4" height="4" fill="#9f1239" />
-      <rect x="147" y="79" width="4" height="4" fill="#05070b" />
-      <rect x="151" y="79" width="4" height="4" fill="#ffffff" />
-      <rect x="155" y="79" width="4" height="4" fill="#ffffff" />
-      <rect x="159" y="79" width="4" height="4" fill="#05070b" />
-      <rect x="123" y="83" width="4" height="4" fill="#05070b" />
-      <rect x="127" y="83" width="4" height="4" fill="#ffffff" />
-      <rect x="131" y="83" width="4" height="4" fill="#ffffff" />
-      <rect x="135" y="83" width="4" height="4" fill="#ffffff" />
-      <rect x="139" y="83" width="4" height="4" fill="#ffffff" />
-      <rect x="143" y="83" width="4" height="4" fill="#ffffff" />
-      <rect x="147" y="83" width="4" height="4" fill="#ffffff" />
-      <rect x="151" y="83" width="4" height="4" fill="#05070b" />
-      <rect x="155" y="83" width="4" height="4" fill="#05070b" />
-      <rect x="123" y="87" width="4" height="4" fill="#05070b" />
-      <rect x="127" y="87" width="4" height="4" fill="#ffffff" />
-      <rect x="131" y="87" width="4" height="4" fill="#cbd5e1" />
-      <rect x="135" y="87" width="4" height="4" fill="#ffffff" />
-      <rect x="139" y="87" width="4" height="4" fill="#ffffff" />
-      <rect x="143" y="87" width="4" height="4" fill="#ffffff" />
-      <rect x="147" y="87" width="4" height="4" fill="#ffffff" />
-      <rect x="151" y="87" width="4" height="4" fill="#05070b" />
-      <rect x="127" y="91" width="4" height="4" fill="#05070b" />
-      <rect x="131" y="91" width="4" height="4" fill="#05070b" />
-      <rect x="135" y="91" width="4" height="4" fill="#05070b" />
-      <rect x="139" y="91" width="4" height="4" fill="#05070b" />
-      <rect x="143" y="91" width="4" height="4" fill="#05070b" />
-      <rect x="147" y="91" width="4" height="4" fill="#05070b" />
-    </g>
-
-    <rect x="40" y="208" width="160" height="22" fill="#131c24" />
-    <rect x="40" y="208" width="160" height="2" fill="#30363d" />
-  </g>
-  <text x="120" y="223" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#facc15">SPECIMEN :: ABB GROUP</text>
-
-  <g clip-path="url(#typeClip)">
-    <text x="242" y="76" class="mono" font-size="13"><tspan fill="#39d353">pinakro@adnu</tspan><tspan fill="#8b949e">:~$ </tspan><tspan font-weight="700" fill="#e6edf3">./whoami.sh --verbose</tspan></text>
-  </g>
-
-  <text x="242" y="114" class="mono" font-size="27" font-weight="800" fill="#e6edf3" letter-spacing="0.5">BRIAN MATTHEW RIVERO</text>
-
-  <g shape-rendering="crispEdges">
-    <rect x="602" y="92" width="96" height="26" fill="#1f2d1f" stroke="#2ea043" stroke-width="2" />
-  </g>
-  <text x="650" y="110" text-anchor="middle" class="mono" font-size="13.5" font-weight="700" fill="#facc15">@pinakro</text>
-
-  <g shape-rendering="crispEdges">
-    <rect x="242" y="126" width="604" height="2" fill="#21262d" />
-    <rect x="242" y="126" width="96" height="2" fill="#facc15" />
-    <rect x="344" y="126" width="32" height="2" fill="#2ea043" />
-    <rect x="382" y="126" width="12" height="2" fill="#f85149" />
-  </g>
-
-  <text x="242" y="152" class="mono" font-size="13" fill="#facc15" font-weight="700">&gt; ROLE</text>
-  <text x="344" y="152" class="mono" font-size="13" fill="#c9d1d9">Computer Engineering Student @ Ateneo de Naga University</text>
-
-  <text x="242" y="175" class="mono" font-size="13" fill="#39d353" font-weight="700">&gt; TAXONOMY</text>
-  <text x="344" y="175" class="mono" font-size="13" fill="#c9d1d9">Musa acuminata × balbisiana, ABB Group</text>
-
-  <text x="242" y="198" class="mono" font-size="13" fill="#58a6ff" font-weight="700">&gt; STACK</text>
-  <text x="344" y="198" class="mono" font-size="13" fill="#c9d1d9">Kotlin · TypeScript · Python · Rails · Docker · Tauri</text>
-
-  <text x="242" y="221" class="mono" font-size="13" fill="#d2a8ff" font-weight="700">&gt; AGENTS</text>
-  <text x="344" y="221" class="mono" font-size="13" fill="#c9d1d9">Antigravity · Claude · &amp; the rest of the AI crew</text>
-
-  <text x="242" y="244" class="mono" font-size="13"><tspan fill="#39d353">pinakro@adnu</tspan><tspan fill="#8b949e">:~$ </tspan><tspan fill="#facc15" class="cursor">█</tspan></text>
-
-  <rect x="5" y="39" width="870" height="222" fill="url(#scanlines)" pointer-events="none" />
+  <!-- Classic RPG Scroll-To-Explore Prompt Along Cobblestone Path -->
+  <text x="440" y="294" text-anchor="middle" class="mono scrollHint" font-size="10.5" font-weight="800" fill="#facc15">▼  SCROLL DOWN TO EXPLORE THE REALM  ▼</text>
 </svg>
