@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
 """
 Appends a sanitized visitor entry to guestbook.json and renders an animated
-16-bit pixel-art "Charon the Ferryman — River Styx Note Delivery" SVG
-(assets/guestbook.svg) displaying the live visitor notes from guestbook.json:
-  - Subterranean underworld cavern with stalactites, glowing spectral will-o'-wisps,
-    ancient Greek stone columns, and a Note Delivery Pier on the right shore
-  - Detailed 16-bit pixel Charon in tattered dark hooded robes with glowing cyan
-    eyes, ferryman's oar, hanging spectral bow lantern, and a wooden skiff loaded
-    with wax-sealed parchment visitor notes gliding across the shimmering River Styx
-  - Obsidian & spectral-teal Ferryman's Manifest panel rendering live notes from
-    guestbook.json (strictly XML-escaped for safety)
-  - Ornate underworld obsidian, bronze-gold & spectral-cyan frame with corner Obol coins
+high-definition 16-bit/32-bit pixel-art "Charon the Ferryman — River Styx Note
+Delivery" SVG (assets/guestbook.svg) synced with guestbook.json:
+  - HD px=2 pixel-art Charon sculpted in tattered bronze-charcoal hooded robes,
+    pitch-black shadowed cowl, bony skeletal hands gripping a diagonal crimson-wood
+    staff crowned with skulls, glowing red-sand hourglass at his belt, and a curved
+    weathered-oak gondola with a spiral scroll prow encrusted with skulls & hanging
+    golden brass lantern
+  - Wax-sealed parchment visitor notes stacked inside Charon's boat as he glides
+    across the shimmering River Styx toward the ancient Greek Note Pier
+  - Live Ferryman's Manifest panel rendering entries from guestbook.json
 """
 import argparse
 import datetime
 import html
 import json
+import math
 import os
 import re
 from zoneinfo import ZoneInfo
@@ -31,12 +32,357 @@ MAX_ENTRIES = 8
 DISPLAY_ENTRIES = 4
 
 
-def sanitize(text: str, max_len: int = 66) -> str:
+def sanitize(text: str, max_len: int = 74) -> str:
     cleaned = re.sub(r"[\r\n\t`]+", " ", text or "")
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     if len(cleaned) > max_len:
         cleaned = cleaned[: max_len - 1].rstrip() + "…"
     return cleaned
+
+
+class PixelSprite:
+    """Crisp logical pixel buffer exported via compact color-grouped RLE SVG <path>s."""
+
+    def __init__(self, w: int, h: int):
+        self.w = w
+        self.h = h
+        self.buf: list[list[str | None]] = [[None] * w for _ in range(h)]
+
+    def px(self, x: int, y: int, col: str | None):
+        if 0 <= x < self.w and 0 <= y < self.h:
+            self.buf[y][x] = col
+
+    def rect(self, x: int, y: int, w: int, h: int, col: str):
+        for yy in range(max(0, y), min(self.h, y + h)):
+            row = self.buf[yy]
+            for xx in range(max(0, x), min(self.w, x + w)):
+                row[xx] = col
+
+    def line(self, x0: int, y0: int, x1: int, y1: int, col: str, thickness: int = 1):
+        dx = abs(x1 - x0)
+        dy = abs(y1 - y0)
+        sx = 1 if x0 < x1 else -1
+        sy = 1 if y0 < y1 else -1
+        err = dx - dy
+        x, y = x0, y0
+        half = thickness // 2
+        while True:
+            if thickness == 1:
+                self.px(x, y, col)
+            else:
+                for oy in range(-half, thickness - half):
+                    for ox in range(-half, thickness - half):
+                        self.px(x + ox, y + oy, col)
+            if x == x1 and y == y1:
+                break
+            e2 = 2 * err
+            if e2 > -dy:
+                err -= dy
+                x += sx
+            if e2 < dx:
+                err += dx
+                y += sy
+
+    def poly(self, pts: list[tuple[float, float]], col: str):
+        if len(pts) < 3:
+            return
+        min_y = max(0, int(math.floor(min(p[1] for p in pts))))
+        max_y = min(self.h - 1, int(math.ceil(max(p[1] for p in pts))))
+        n = len(pts)
+        for y in range(min_y, max_y + 1):
+            yc = y + 0.5
+            xs = []
+            for i in range(n):
+                x1, y1 = pts[i]
+                x2, y2 = pts[(i + 1) % n]
+                if (y1 <= yc < y2) or (y2 <= yc < y1):
+                    t = (yc - y1) / (y2 - y1)
+                    xs.append(x1 + t * (x2 - x1))
+            xs.sort()
+            for i in range(0, len(xs) - 1, 2):
+                x_s = max(0, int(math.floor(xs[i])))
+                x_e = min(self.w - 1, int(math.ceil(xs[i + 1])))
+                row = self.buf[y]
+                for x in range(x_s, x_e + 1):
+                    row[x] = col
+
+    def poly_outline(self, pts: list[tuple[float, float]], col: str):
+        n = len(pts)
+        for i in range(n):
+            x1, y1 = pts[i]
+            x2, y2 = pts[(i + 1) % n]
+            self.line(round(x1), round(y1), round(x2), round(y2), col, 1)
+
+    def ellipse(self, cx: float, cy: float, rx: float, ry: float, col: str):
+        for y in range(max(0, int(cy - ry - 1)), min(self.h, int(cy + ry + 2))):
+            for x in range(max(0, int(cx - rx - 1)), min(self.w, int(cx + rx + 2))):
+                if ((x - cx) / max(rx, 0.5)) ** 2 + ((y - cy) / max(ry, 0.5)) ** 2 <= 1.0:
+                    self.buf[y][x] = col
+
+    def to_rle_svg(self, ox: int, oy: int, px: int, indent: str = "      ") -> str:
+        by_color: dict[str, list[str]] = {}
+        for y in range(self.h):
+            row = self.buf[y]
+            py = oy + y * px
+            x = 0
+            while x < self.w:
+                col = row[x]
+                if col is None:
+                    x += 1
+                    continue
+                x_end = x + 1
+                while x_end < self.w and row[x_end] == col:
+                    x_end += 1
+                rw = (x_end - x) * px
+                rx = ox + x * px
+                by_color.setdefault(col, []).append(f"M{rx} {py}h{rw}v{px}h-{rw}z")
+                x = x_end
+        return "\n".join(
+            f'{indent}<path fill="{col}" d="{"".join(cmds)}" />'
+            for col, cmds in by_color.items()
+        )
+
+
+def draw_mini_skull(s: PixelSprite, cx: int, cy: int, scale: int = 1):
+    """Draws a crisp gothic pixel bone skull (5x5 or 7x7) with dark hollow eye sockets & jaw."""
+    K = "#07070c"
+    B0 = "#8c7b68"  # bone shadow
+    B1 = "#c7b69e"  # antique bone
+    B2 = "#ede3cf"  # bright bone highlight
+    if scale == 1:
+        # 5x5 mini carved skull
+        s.rect(cx - 2, cy - 2, 5, 4, B1)
+        s.rect(cx - 1, cy - 2, 3, 2, B2)
+        s.rect(cx - 1, cy + 2, 3, 1, B0)
+        s.px(cx - 1, cy, K)   # Left eye socket
+        s.px(cx + 1, cy, K)   # Right eye socket
+        s.px(cx, cy + 1, K)   # Nasal cavity
+        # Dark contour pixels
+        s.px(cx - 2, cy - 2, K)
+        s.px(cx + 2, cy - 2, K)
+        s.px(cx - 2, cy + 1, B0)
+        s.px(cx + 2, cy + 1, B0)
+    else:
+        # 7x7 detailed prow skull
+        s.rect(cx - 3, cy - 3, 7, 5, B1)
+        s.rect(cx - 2, cy - 3, 5, 2, B2)
+        s.rect(cx - 2, cy + 2, 5, 2, B0)
+        s.rect(cx - 1, cy + 2, 3, 1, B1)
+        # Eye sockets
+        s.rect(cx - 2, cy - 1, 2, 2, K)
+        s.rect(cx + 1, cy - 1, 2, 2, K)
+        # Nose & teeth
+        s.px(cx, cy + 1, K)
+        s.px(cx - 1, cy + 3, K)
+        s.px(cx + 1, cy + 3, K)
+        # Crisp corner rounding
+        s.px(cx - 3, cy - 3, K)
+        s.px(cx + 3, cy - 3, K)
+        s.px(cx - 3, cy + 1, K)
+        s.px(cx + 3, cy + 1, K)
+
+
+def build_hd_charon_gondola() -> str:
+    """Draws a high-definition 96x74 (px=2 -> 192x148px) pixel-art sculpture of Charon the
+    Ferryman standing tall in tattered hooded robes with a skull-crowned crimson staff,
+    skeletal hands, red-sand belt hourglass, wax-sealed visitor notes, and a spiral-prow
+    weathered wooden gondola encrusted with skulls and a hanging golden brass lantern."""
+    s = PixelSprite(96, 74)
+
+    # Gothic Bronze-Umber, Antique Oak & Crimson Staff Palette
+    K = "#07070c"     # deep ink outline
+    R0 = "#151419"    # darkest cloak shadow / hollow hood void
+    R1 = "#2a2524"    # deep charcoal-umber robe
+    R2 = "#473e39"    # mid weathered bronze-gray cloth
+    R3 = "#6e6155"    # lit bronze-pewter robe fold
+    R4 = "#9c8b78"    # bright tattered cloak edge highlight
+    R5 = "#cbbba4"    # specular bone/bronze rim
+
+    W0 = "#2d1e14"    # dark boat oak shadow
+    W1 = "#523a28"    # weathered dark oak plank
+    W2 = "#7d5e45"    # antique warm wood midtone
+    W3 = "#a88768"    # sunlit carved oak highlight
+    W4 = "#d4b996"    # polished scroll prow glint
+
+    ST0 = "#450a0a"   # dark mahogany staff shadow
+    ST1 = "#7f1d1d"   # crimson-mahogany ferryman staff
+    ST2 = "#b91c1c"   # lit crimson wood highlight
+    ST3 = "#dc2626"   # bright crimson accent
+
+    G0 = "#854d0e"    # antique brass shadow
+    G1 = "#ca8a04"    # warm brass lantern body
+    G2 = "#facc15"    # glowing golden lantern light
+    G3 = "#fef08a"    # bright lantern core
+    GW = "#ffffff"    # white-hot candle sparkle
+
+    # =========================================================================
+    # 1. TALL DRAPED HOODED CHARON STANDING IN TATTERED ROBES (x=14..54, y=6..60)
+    # =========================================================================
+    # Sweeping outer tattered robe silhouette (wind-blown leftward like the sculpture!)
+    robe_pts = [
+        (34, 13), (44, 13), (47, 16), (49, 20), (50, 32), (48, 42),
+        (52, 54), (53, 59), (20, 59), (16, 53), (20, 48), (15, 46),
+        (23, 38), (27, 34), (18, 34), (22, 28), (26, 20), (22, 16), (30, 14),
+    ]
+    s.poly(robe_pts, R1)
+
+    # Wind-swept ragged upper shoulder mantle & dramatic draped cloth folds
+    s.poly([(22, 16), (32, 14), (47, 17), (46, 26), (25, 29), (20, 26), (24, 21)], R2)
+    # Flowing diagonal draped highlight ridges down the robes (catching warm golden lantern light!)
+    fold_lines = [
+        ((31, 18), (22, 31), R3),
+        ((35, 19), (26, 33), R4),
+        ((38, 22), (24, 48), R3),
+        ((42, 25), (30, 56), R2),
+        ((44, 34), (36, 57), R3),
+        ((47, 38), (44, 57), R4),
+        ((48, 45), (49, 57), R3),
+        ((27, 38), (19, 55), R3),
+        ((32, 42), (25, 57), R4),
+    ]
+    for (x0, y0), (x1, y1), col in fold_lines:
+        s.line(x0, y0, x1, y1, col, 2)
+    # Deep shadow creases between draped folds
+    for (x0, y0), (x1, y1) in [((34, 21), (22, 42)), ((40, 28), (29, 55)), ((45, 39), (40, 57))]:
+        s.line(x0, y0, x1, y1, R0, 1)
+    # Subtle pale hem highlights catching light along lower skirt folds
+    s.line(24, 57, 35, 57, R4, 1)
+    s.line(39, 57, 50, 57, R4, 1)
+    s.poly_outline(robe_pts, K)
+
+    # Smooth Draped Gothic Overhanging Hood & Pitch-Black Hollow Cowl Face
+    hood_pts = [(36, 5), (41, 5), (44, 7), (46, 11), (45, 16), (33, 16), (33, 10), (34, 7)]
+    s.poly(hood_pts, R2)
+    s.poly([(36, 6), (41, 6), (44, 8), (45, 11), (36, 10), (34, 8)], R3)
+    s.line(36, 6, 41, 6, R5, 1)
+    s.line(35, 7, 43, 8, R4, 1)
+    s.poly_outline(hood_pts, K)
+    # Pitch-black shadowed hollow hood cavity (just like the sculpture!)
+    s.poly([(38, 10), (43, 10), (44, 15), (39, 17), (36, 14)], R0)
+    # Two very subtle eerie glowing spectral glints deep inside the shadow hood
+    s.px(39, 13, "#2dd4bf")
+    s.px(42, 13, "#2dd4bf")
+
+    # =========================================================================
+    # 2. GLOWING RED-SAND HOURGLASS HANGING AT CHARON'S BELT (x=42..47, y=31..40)
+    # =========================================================================
+    s.rect(42, 31, 6, 10, K)
+    s.rect(42, 31, 6, 1, R4)     # Top bronze cap
+    s.rect(42, 40, 6, 1, R4)     # Bottom bronze cap
+    s.rect(43, 32, 4, 8, "#1e1b24")
+    # Glowing crimson sand in upper & lower bulbs
+    s.rect(44, 33, 2, 2, "#ef4444")
+    s.px(44, 33, "#fca5a5")
+    s.px(45, 35, "#dc2626")
+    s.px(44, 36, "#ef4444")
+    s.rect(43, 38, 4, 2, "#dc2626")
+    s.px(44, 38, "#f87171")
+
+    # =========================================================================
+    # 3. WAX-SEALED PARCHMENT VISITOR NOTES NESTLED INSIDE THE BOAT (x=51..72, y=47..58)
+    # =========================================================================
+    for nx, ny in [(53, 50), (61, 49), (58, 52), (66, 51)]:
+        s.rect(nx, ny, 7, 6, K)
+        s.rect(nx + 1, ny + 1, 5, 4, "#fef3c7")
+        s.rect(nx + 1, ny + 4, 5, 1, "#d6c096")
+        # Tiny crimson royal wax seal on each visitor note!
+        s.rect(nx + 3, ny + 2, 2, 2, "#dc2626")
+        s.px(nx + 3, ny + 2, "#f87171")
+
+    # =========================================================================
+    # 4. CURVED WEATHERED-OAK GONDOLA SKIFF + SPIRAL SCROLL PROW (x=4..91, y=22..70)
+    # =========================================================================
+    # Tall Curved Spiral Scroll Prow Neck on Right (x=72..91, y=22..64)
+    prow_pts = [
+        (76, 48), (79, 34), (79, 25), (82, 22), (88, 22), (91, 26),
+        (90, 31), (86, 31), (85, 28), (87, 27), (85, 25), (83, 26),
+        (83, 35), (86, 46), (86, 54), (79, 64), (71, 68),
+    ]
+    s.poly(prow_pts, W2)
+    # Sunlit wood ridge along spiral volute curl
+    s.line(80, 24, 86, 22, W4, 1)
+    s.line(87, 23, 90, 26, W3, 1)
+    s.line(79, 26, 79, 38, W3, 1)
+    # Spiral inner eye of the wooden volute
+    s.rect(85, 26, 2, 2, W0)
+    s.px(86, 26, W4)
+    s.poly_outline(prow_pts, K)
+
+    # Main Sweeping Wooden Gondola Hull (x=5..84, y=51..69)
+    hull_pts = [
+        (5, 53), (18, 56), (38, 58), (60, 57), (73, 52), (83, 45),
+        (85, 53), (78, 63), (68, 68), (48, 69), (24, 68), (11, 64), (5, 57),
+    ]
+    s.poly(hull_pts, W2)
+    # Bright sunlit upper gunwale rim
+    s.poly([(5, 53), (18, 56), (38, 58), (60, 57), (73, 52), (83, 45),
+            (83, 48), (73, 55), (60, 60), (38, 61), (18, 59), (5, 56)], W3)
+    # Deep shadowed lower hull belly
+    s.poly([(10, 62), (26, 65), (50, 66), (70, 64), (82, 55),
+            (78, 63), (68, 68), (48, 69), (24, 68), (11, 64)], W1)
+    # Carved oak plank seams & bronze hull rivets (matching sculpture planks!)
+    for (x0, y0), (x1, y1) in [
+        ((7, 56), (74, 59)),
+        ((9, 60), (76, 62)),
+        ((12, 63), (72, 65)),
+    ]:
+        s.line(x0, y0, x1, y1, W0, 1)
+    for rx in [16, 29, 43, 58, 70]:
+        s.line(rx, 58, rx - 1, 66, W0, 1)
+        s.px(rx + 1, 60, W4)
+        s.px(rx + 1, 64, W4)
+    s.poly_outline(hull_pts, K)
+
+    # =========================================================================
+    # 5. SKULL-ENCRUSTED PROW FIGUREHEAD & HANGING GOLDEN BRASS LANTERN!
+    # =========================================================================
+    # Cluster of 3 weathered bone skulls cascading down the tall curved prow (matching image.png!)
+    draw_mini_skull(s, 82, 43, scale=1)
+    draw_mini_skull(s, 87, 47, scale=1)
+    draw_mini_skull(s, 81, 52, scale=2)
+    draw_mini_skull(s, 75, 57, scale=1)
+
+    # Hanging Warm Golden Brass Lantern suspended right inside the curled prow scroll!
+    s.px(85, 29, K)          # Iron hanging ring
+    s.rect(83, 30, 5, 1, G0) # Lantern dome cap
+    s.rect(82, 31, 7, 7, K)
+    s.rect(83, 31, 5, 6, G1)
+    s.rect(84, 32, 3, 4, G2)
+    s.rect(85, 33, 1, 2, G3)
+    s.px(85, 33, GW)         # Bright lantern flame heart
+    s.rect(83, 37, 5, 1, G0) # Brass base rim
+
+    # =========================================================================
+    # 6. DIAGONAL CRIMSON-MAHOGANY STAFF CROWNED WITH SKULLS + SKELETAL HANDS!
+    # =========================================================================
+    # Tall diagonal wooden staff slicing from top-right (52, 9) straight down-left into Styx (18, 72)
+    s.line(53, 9, 19, 72, K, 3)
+    s.line(52, 9, 18, 72, ST1, 2)
+    s.line(52, 9, 18, 71, ST2, 1)
+    # Subtle wood grain highlights along staff
+    for t in [0.18, 0.36, 0.56, 0.78]:
+        gx = round(52 + (18 - 52) * t)
+        gy = round(9 + (72 - 9) * t)
+        s.px(gx, gy, ST3)
+
+    # Cluster of 3 Carved Bone Skulls Crowning the Top of Charon's Staff (x=49..57, y=2..12)
+    draw_mini_skull(s, 54, 4, scale=1)   # Topmost crown skull
+    draw_mini_skull(s, 51, 8, scale=1)   # Left cluster skull
+    draw_mini_skull(s, 55, 9, scale=1)   # Right cluster skull
+
+    # Charon's TWO Skeletal Bony Hands gripping the diagonal staff (just like the sculpture!)
+    # Upper right skeletal hand gripping at (41, 28)
+    s.rect(40, 26, 5, 5, K)
+    s.rect(41, 27, 3, 1, "#e7dec8")
+    s.rect(41, 29, 3, 1, "#c7b69e")
+    s.px(42, 28, "#8c7b68")
+    # Lower left skeletal hand gripping at (32, 43)
+    s.rect(31, 41, 5, 5, K)
+    s.rect(32, 42, 3, 1, "#e7dec8")
+    s.rect(32, 44, 3, 1, "#c7b69e")
+    s.px(33, 43, "#8c7b68")
+
+    return s.to_rle_svg(ox=0, oy=0, px=2, indent="      ")
 
 
 def grid_to_rects(grid, palette, ox, oy, px, indent="      "):
@@ -52,61 +398,7 @@ def grid_to_rects(grid, palette, ox, oy, px, indent="      "):
     return "\n".join(rects)
 
 
-# =============================================================================
-# 16-BIT PIXEL CHARON THE FERRYMAN, BOAT, LANTERN & DELIVERED SCROLLS
-# =============================================================================
-# Combined high-detail Charon + Skiff + Wax-Sealed Notes + Hanging Bow Lantern
-# Grid: 46x26 at px=3 -> 138x78px!
-CHARON_PALETTE = {
-    "K": "#05070c",  # crisp ink outline
-    "C": "#1e293b",  # dark underworld cloak mid
-    "c": "#0f172a",  # deep cloak shadow
-    "H": "#334155",  # tattered cloak rim highlight
-    "T": "#2dd4bf",  # glowing spectral cyan eye / lantern glow
-    "W": "#ccfbf1",  # bright spectral core
-    "w": "#78350f",  # weathered dark oak skiff wood
-    "B": "#92400e",  # warm oak hull plank
-    "b": "#451a03",  # deep shadowed skiff hull
-    "Y": "#facc15",  # golden lantern frame & obol glint
-    "D": "#ca8a04",  # antique bronze-gold trim
-    "P": "#fef3c7",  # glowing parchment visitor note scroll
-    "p": "#e7d5a8",  # parchment shadow
-    "R": "#dc2626",  # crimson wax seal on visitor note!
-    "S": "#a16207",  # ferryman's wooden oar shaft
-    "s": "#713f12",  # oar blade shadow
-}
-
-CHARON_BOAT_GRID = [
-    "..............KKKK............................",
-    ".............KccccK...........................",
-    "............KccHHccK..........................",
-    "...........KccKKKKccK.........................",
-    "...........KcKTKKTKcK.........................",
-    "...........KccKKKKccK.........................",
-    "............KccHHccK................KKKK......",
-    "...........KcccHHcccK..............KDDDDK.....",
-    "..........KccCCHHCCccK............KD....KDK...",
-    ".........KccCCCHHCCCccKS..........KD...KYK....",
-    "........KccCCCCHHCCCccKSS.........KD..KYWYK...",
-    ".......KccCCCCCHHCCCccK.SS........KD..KWTWK...",
-    "......KccCCCCCCHHCCCCcK..SS.......KD...KYK....",
-    "......KccCCCCCCHHCCCCcK...SS......KD....K.....",
-    ".....KccCCCCCCCHHCCCCcK....SS.....KD..........",
-    "....KccCCCCCCCCHHCCCCcK.KKK.SS.KKKDK..........",
-    "KK..KccCCCCCCCCHHCCCCcKPPPPK.SKPPPPK..........",
-    "KDK.KccCCCCCCCCHHCCCCcKPPRPK..KPPRPK..........",
-    ".KDK.KccccccccCHHCCCCcKppppK..KppppK..........",
-    ".KBDKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKBDK.........",
-    "..KBBBBBBwBBBBBBwBBBBBBwBBBBBBBBBBBBK.........",
-    "...KwwwwwwwwwwwwwwwwwwwwwwwSSwwwwwwK..........",
-    "....KbbbbbbbbbbbbbbbbbbbbbbbSSbbbbK...........",
-    ".....KKKKKKKKKKKKKKKKKKKKKKKKssKKK............",
-    ".............................KssK.............",
-    "..............................KK..............",
-]
-
 # Ancient Cracked Greek Stone Delivery Pier + Glowing Note Lectern (Right Shore)
-# 26x22 at px=3 -> 78x66px
 PIER_PALETTE = {
     "K": "#05070c", "L": "#94a3b8", "M": "#64748b", "D": "#334155", "d": "#1e293b",
     "Y": "#facc15", "G": "#ca8a04", "T": "#2dd4bf", "W": "#ccfbf1",
@@ -137,7 +429,6 @@ PIER_GRID = [
     "..KKKKK......KKKKK....KKKK",
 ]
 
-# Left Shore Ancient Greek Ruined Column Silhouette (12x22 at px=3 -> 36x66px)
 COLUMN_GRID = [
     "..KKKKKKKK..",
     ".KLLLLLLLLK.",
@@ -168,29 +459,26 @@ def build_styx_border() -> str:
     lines = ['    <!-- Underworld Obsidian, Bronze-Gold & Spectral-Styx Border -->']
     lines.extend([
         '    <rect x="1" y="1" width="878" height="6" fill="#131622" />',
-        '    <rect x="1" y="303" width="878" height="6" fill="#131622" />',
-        '    <rect x="1" y="1" width="6" height="308" fill="#131622" />',
-        '    <rect x="873" y="1" width="6" height="308" fill="#131622" />',
+        '    <rect x="1" y="341" width="878" height="6" fill="#131622" />',
+        '    <rect x="1" y="1" width="6" height="346" fill="#131622" />',
+        '    <rect x="873" y="1" width="6" height="346" fill="#131622" />',
 
-        # Spectral teal + antique bronze dual rail
         '    <rect x="12" y="2" width="856" height="2" fill="#2dd4bf" />',
         '    <rect x="12" y="5" width="856" height="1" fill="#ca8a04" />',
-        '    <rect x="12" y="306" width="856" height="2" fill="#2dd4bf" />',
-        '    <rect x="12" y="304" width="856" height="1" fill="#ca8a04" />',
+        '    <rect x="12" y="344" width="856" height="2" fill="#2dd4bf" />',
+        '    <rect x="12" y="342" width="856" height="1" fill="#ca8a04" />',
 
-        '    <rect x="2" y="12" width="2" height="286" fill="#2dd4bf" />',
-        '    <rect x="5" y="12" width="1" height="286" fill="#ca8a04" />',
-        '    <rect x="876" y="12" width="2" height="286" fill="#2dd4bf" />',
-        '    <rect x="874" y="12" width="1" height="286" fill="#ca8a04" />',
+        '    <rect x="2" y="12" width="2" height="324" fill="#2dd4bf" />',
+        '    <rect x="5" y="12" width="1" height="324" fill="#ca8a04" />',
+        '    <rect x="876" y="12" width="2" height="324" fill="#2dd4bf" />',
+        '    <rect x="874" y="12" width="1" height="324" fill="#ca8a04" />',
     ])
 
-    # Greek meander bronze notches along top & bottom rails
     for x in range(44, 836, 48):
         lines.append(f'    <rect x="{x}" y="2" width="10" height="2" fill="#facc15" />')
-        lines.append(f'    <rect x="{x}" y="306" width="10" height="2" fill="#facc15" />')
+        lines.append(f'    <rect x="{x}" y="344" width="10" height="2" fill="#facc15" />')
 
-    # Four Corner Golden Charon's Obol Coins
-    for cx, cy in [(1, 1), (869, 1), (1, 299), (869, 299)]:
+    for cx, cy in [(1, 1), (869, 1), (1, 337), (869, 337)]:
         lines.append(f'    <rect x="{cx}" y="{cy}" width="10" height="10" fill="#090b12" />')
         lines.append(f'    <rect x="{cx + 1}" y="{cy + 1}" width="8" height="8" fill="#ca8a04" />')
         lines.append(f'    <rect x="{cx + 2}" y="{cy + 2}" width="6" height="6" fill="#facc15" />')
@@ -200,10 +488,9 @@ def build_styx_border() -> str:
 
 
 def build_cavern_stalactites() -> str:
-    """Renders jagged underworld cavern ceiling stalactites along y=39..64."""
     lines = ['    <!-- Underworld Cavern Ceiling Stalactites -->']
     specs = [
-        (16, 18, 16), (48, 12, 10), (96, 22, 20), (144, 14, 12), (206, 20, 18),
+        (16, 18, 18), (48, 12, 12), (96, 22, 22), (144, 14, 12), (206, 20, 18),
         (268, 16, 14), (336, 24, 22), (402, 14, 12), (476, 20, 18), (546, 16, 14),
         (612, 22, 18), (682, 14, 12), (748, 20, 18), (814, 16, 14), (848, 18, 16),
     ]
@@ -219,18 +506,17 @@ def build_cavern_stalactites() -> str:
 
 
 def build_river_styx_waves() -> str:
-    """Renders dark shimmering River Styx surface with glowing spectral cyan wave streaks."""
+    """Renders dark shimmering River Styx surface (y=170..206) with glowing spectral ripples."""
     lines = ['    <!-- Shimmering River Styx Waters -->']
-    lines.append('    <rect x="7" y="132" width="866" height="36" fill="#06141f" />')
-    lines.append('    <rect x="7" y="132" width="866" height="3" fill="#0f3443" />')
-    lines.append('    <rect x="7" y="142" width="866" height="26" fill="#040d15" />')
+    lines.append('    <rect x="7" y="170" width="866" height="36" fill="#06141f" />')
+    lines.append('    <rect x="7" y="170" width="866" height="3" fill="#0f3443" />')
+    lines.append('    <rect x="7" y="180" width="866" height="26" fill="#040d15" />')
 
-    # Animated spectral cyan water wave ripples
     lines.append('    <g class="styxWaveA">')
     for wx, wy, ww in [
-        (24, 136, 42), (120, 140, 56), (228, 136, 48), (344, 144, 64),
-        (468, 138, 52), (590, 146, 58), (706, 137, 46), (802, 142, 44),
-        (76, 154, 48), (290, 156, 54), (522, 154, 62), (748, 156, 42),
+        (24, 174, 42), (120, 178, 56), (228, 174, 48), (344, 182, 64),
+        (468, 176, 52), (590, 184, 58), (706, 175, 46), (802, 180, 44),
+        (76, 192, 48), (290, 194, 54), (522, 192, 62), (748, 194, 42),
     ]:
         lines.append(f'      <rect x="{wx}" y="{wy}" width="{ww}" height="2" fill="#14b8a6" fill-opacity="0.55" />')
         lines.append(f'      <rect x="{wx + 6}" y="{wy}" width="{ww // 3}" height="2" fill="#5eead4" fill-opacity="0.75" />')
@@ -238,8 +524,8 @@ def build_river_styx_waves() -> str:
 
     lines.append('    <g class="styxWaveB">')
     for wx, wy, ww in [
-        (68, 146, 44), (178, 150, 50), (398, 137, 46), (512, 144, 52),
-        (648, 140, 48), (766, 150, 42), (240, 160, 44), (618, 160, 46),
+        (68, 184, 44), (178, 188, 50), (398, 175, 46), (512, 182, 52),
+        (648, 178, 48), (766, 188, 42), (240, 198, 44), (618, 198, 46),
     ]:
         lines.append(f'      <rect x="{wx}" y="{wy}" width="{ww}" height="2" fill="#0d9488" fill-opacity="0.5" />')
     lines.append('    </g>')
@@ -247,20 +533,19 @@ def build_river_styx_waves() -> str:
 
 
 def render_guestbook_svg(entries: list) -> str:
-    charon_svg = grid_to_rects(CHARON_BOAT_GRID, CHARON_PALETTE, ox=0, oy=0, px=3)
-    pier_svg = grid_to_rects(PIER_GRID, PIER_PALETTE, ox=780, oy=94, px=3)
-    col_l_svg = grid_to_rects(COLUMN_GRID, PIER_PALETTE, ox=16, oy=96, px=3)
+    charon_svg = build_hd_charon_gondola()
+    pier_svg = grid_to_rects(PIER_GRID, PIER_PALETTE, ox=780, oy=132, px=3)
+    col_l_svg = grid_to_rects(COLUMN_GRID, PIER_PALETTE, ox=16, oy=134, px=3)
 
     stalactites_svg = build_cavern_stalactites()
     waves_svg = build_river_styx_waves()
     border_svg = build_styx_border()
 
-    # Format up to DISPLAY_ENTRIES notes safely into the Ferryman's Manifest panel (y=184..288)
     shown = entries[:DISPLAY_ENTRIES]
     note_rows = []
     note_coins = []
     for idx, entry in enumerate(shown):
-        ry = 204 + idx * 21
+        ry = 242 + idx * 21
         date = html.escape(str(entry.get("date", "----")))
         user = html.escape(f"@{entry.get('user', 'guest')}")
         msg = html.escape(sanitize(str(entry.get("message", "")), max_len=74))
@@ -277,7 +562,7 @@ def render_guestbook_svg(entries: list) -> str:
         )
 
     for idx in range(len(shown), DISPLAY_ENTRIES):
-        ry = 204 + idx * 21
+        ry = 242 + idx * 21
         note_coins.append(
             f'    <rect x="27" y="{ry - 7}" width="5" height="5" fill="#1e293b" stroke="#334155" stroke-width="1" />'
         )
@@ -293,37 +578,37 @@ def render_guestbook_svg(entries: list) -> str:
     total_count = len(entries)
     count_label = f"{total_count} NOTE" if total_count == 1 else f"{total_count} NOTES"
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 310" width="880" height="310" role="img" aria-label="Charon the Ferryman Delivering Visitor Notes Across the River Styx">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 348" width="880" height="348" role="img" aria-label="Charon the Ferryman Delivering Visitor Notes Across the River Styx">
   <defs>
     <linearGradient id="styxSky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#05070e" />
-      <stop offset="48%" stop-color="#0a1322" />
+      <stop offset="50%" stop-color="#0a1322" />
       <stop offset="100%" stop-color="#0d2633" />
     </linearGradient>
-    <radialGradient id="lanternAura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.68" />
-      <stop offset="45%" stop-color="#14b8a6" stop-opacity="0.26" />
+    <radialGradient id="goldLanternAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.72" />
+      <stop offset="42%" stop-color="#f59e0b" stop-opacity="0.30" />
       <stop offset="100%" stop-color="#0a1322" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="pierGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#facc15" stop-opacity="0.34" />
+      <stop offset="0%" stop-color="#facc15" stop-opacity="0.36" />
       <stop offset="55%" stop-color="#2dd4bf" stop-opacity="0.14" />
       <stop offset="100%" stop-color="#0a1322" stop-opacity="0" />
     </radialGradient>
     <clipPath id="styxClip">
-      <rect x="7" y="39" width="866" height="129" />
+      <rect x="7" y="39" width="866" height="167" />
     </clipPath>
     <style>
       .mono {{
         font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       }}
       @keyframes ferryCross {{
-        0% {{ transform: translate(76px, 78px); }}
-        25% {{ transform: translate(236px, 75px); }}
-        50% {{ transform: translate(404px, 79px); }}
-        75% {{ transform: translate(556px, 75px); }}
-        90% {{ transform: translate(602px, 77px); }}
-        100% {{ transform: translate(76px, 78px); }}
+        0% {{ transform: translate(74px, 50px); }}
+        25% {{ transform: translate(224px, 47px); }}
+        50% {{ transform: translate(380px, 51px); }}
+        75% {{ transform: translate(524px, 47px); }}
+        90% {{ transform: translate(566px, 49px); }}
+        100% {{ transform: translate(74px, 50px); }}
       }}
       @keyframes waveDriftA {{
         0%, 100% {{ transform: translateX(0px); }}
@@ -335,14 +620,13 @@ def render_guestbook_svg(entries: list) -> str:
       }}
       @keyframes wispFloat {{
         0%, 100% {{ transform: translateY(0px); opacity: 0.9; }}
-        50% {{ transform: translateY(-9px); opacity: 0.35; }}
+        50% {{ transform: translateY(-10px); opacity: 0.35; }}
       }}
       @keyframes styxLed {{
         0%, 49% {{ fill: #2dd4bf; }}
         50%, 100% {{ fill: #facc15; }}
       }}
 
-      /* Negative delay places Charon gliding gloriously near center-right on static load */
       .charonFerry {{ animation: ferryCross 22s ease-in-out -10.5s infinite; }}
       .styxWaveA {{ animation: waveDriftA 4.2s ease-in-out infinite; }}
       .styxWaveB {{ animation: waveDriftB 5.4s ease-in-out infinite; }}
@@ -354,43 +638,42 @@ def render_guestbook_svg(entries: list) -> str:
   </defs>
 
   <!-- Crisp dark outer contrast halo for GitHub Light Mode -->
-  <rect x="0" y="0" width="880" height="310" fill="#0d1117" />
-  <rect x="7" y="7" width="866" height="296" fill="#080c14" />
-  <rect x="7" y="39" width="866" height="129" fill="url(#styxSky)" />
+  <rect x="0" y="0" width="880" height="348" fill="#0d1117" />
+  <rect x="7" y="7" width="866" height="334" fill="#080c14" />
+  <rect x="7" y="39" width="866" height="167" fill="url(#styxSky)" />
 
   <!-- Clipped River Styx Cavern Scene -->
   <g clip-path="url(#styxClip)">
-    <!-- Soft Spectral Glow Over Right-Shore Note Shrine Pier -->
-    <circle cx="804" cy="116" r="46" fill="url(#pierGlow)" />
+    <circle cx="804" cy="154" r="48" fill="url(#pierGlow)" />
   </g>
 
   <g clip-path="url(#styxClip)" shape-rendering="crispEdges">
     <!-- Distant Underworld Cavern Mist Horizon -->
-    <rect x="7" y="114" width="866" height="18" fill="#0e2a38" fill-opacity="0.45" />
-    <rect x="7" y="124" width="866" height="8" fill="#14b8a6" fill-opacity="0.14" />
+    <rect x="7" y="148" width="866" height="22" fill="#0e2a38" fill-opacity="0.45" />
+    <rect x="7" y="162" width="866" height="8" fill="#14b8a6" fill-opacity="0.16" />
 
     <!-- Hanging Cavern Stalactites -->
 {stalactites_svg}
 
     <!-- Ghostly Spectral Will-o'-the-Wisp Soul Embers -->
     <g class="wisp1">
-      <rect x="138" y="72" width="4" height="4" fill="#2dd4bf" />
-      <rect x="139" y="73" width="2" height="2" fill="#ccfbf1" />
+      <rect x="138" y="88" width="4" height="4" fill="#2dd4bf" />
+      <rect x="139" y="89" width="2" height="2" fill="#ccfbf1" />
     </g>
     <g class="wisp2">
-      <rect x="292" y="62" width="4" height="4" fill="#5eead4" />
-      <rect x="293" y="63" width="2" height="2" fill="#ffffff" />
+      <rect x="278" y="72" width="4" height="4" fill="#5eead4" />
+      <rect x="279" y="73" width="2" height="2" fill="#ffffff" />
     </g>
     <g class="wisp3">
-      <rect x="520" y="68" width="4" height="4" fill="#2dd4bf" />
-      <rect x="521" y="69" width="2" height="2" fill="#ccfbf1" />
+      <rect x="598" y="80" width="4" height="4" fill="#2dd4bf" />
+      <rect x="599" y="81" width="2" height="2" fill="#ccfbf1" />
     </g>
     <g class="wisp1">
-      <rect x="698" y="64" width="4" height="4" fill="#facc15" />
-      <rect x="699" y="65" width="2" height="2" fill="#fefce8" />
+      <rect x="708" y="74" width="4" height="4" fill="#facc15" />
+      <rect x="709" y="75" width="2" height="2" fill="#fefce8" />
     </g>
     <g class="wisp2">
-      <rect x="418" y="56" width="3" height="3" fill="#5eead4" />
+      <rect x="196" y="114" width="3" height="3" fill="#5eead4" />
     </g>
 
     <!-- Shimmering River Styx Waters -->
@@ -400,13 +683,13 @@ def render_guestbook_svg(entries: list) -> str:
 {col_l_svg}
 {pier_svg}
 
-    <!-- CHARON THE FERRYMAN Rowing His Note-Laden Skiff Across the Styx! -->
+    <!-- HD PIXEL-ART CHARON THE FERRYMAN Rowing His Skull-Prow Gondola Across the Styx! -->
     <g class="charonFerry">
-      <!-- Spectral Lantern Glow Halo Traveling with the Hanging Bow Lantern -->
-      <circle cx="122" cy="34" r="32" fill="url(#lanternAura)" />
-      <!-- Water Wake Trail Behind Charon's Skiff -->
-      <rect x="-34" y="69" width="34" height="3" fill="#2dd4bf" fill-opacity="0.45" />
-      <rect x="-56" y="73" width="26" height="2" fill="#5eead4" fill-opacity="0.30" />
+      <!-- Warm Golden Brass Lantern Glow Halo Traveling with the Spiral Prow -->
+      <circle cx="170" cy="68" r="42" fill="url(#goldLanternAura)" />
+      <!-- Spectral Rippling Wake Behind Charon's Gondola -->
+      <rect x="-38" y="136" width="42" height="3" fill="#2dd4bf" fill-opacity="0.45" />
+      <rect x="-64" y="140" width="32" height="2" fill="#5eead4" fill-opacity="0.30" />
 {charon_svg}
     </g>
   </g>
@@ -421,12 +704,12 @@ def render_guestbook_svg(entries: list) -> str:
     <rect x="668" y="18" width="8" height="8" class="ferryLed" />
 
     <!-- Divider Between River Styx Panorama & Ferryman's Manifest Ledger -->
-    <rect x="7" y="168" width="866" height="2" fill="#1e293b" />
-    <rect x="7" y="170" width="866" height="1" fill="#ca8a04" fill-opacity="0.65" />
+    <rect x="7" y="206" width="866" height="2" fill="#1e293b" />
+    <rect x="7" y="208" width="866" height="1" fill="#ca8a04" fill-opacity="0.65" />
 
-    <!-- Illuminated Obsidian Ferryman's Manifest Panel (y=176..296) -->
-    <rect x="18" y="178" width="844" height="116" fill="#0a0f1a" stroke="#1e3a4c" stroke-width="1.5" />
-    <rect x="18" y="178" width="844" height="2" fill="#2dd4bf" fill-opacity="0.55" />
+    <!-- Illuminated Obsidian Ferryman's Manifest Panel (y=216..332) -->
+    <rect x="18" y="216" width="844" height="116" fill="#0a0f1a" stroke="#1e3a4c" stroke-width="1.5" />
+    <rect x="18" y="216" width="844" height="2" fill="#2dd4bf" fill-opacity="0.55" />
 
     <!-- Golden Obol Note Bullets -->
 {chr(10).join(note_coins)}
@@ -440,13 +723,13 @@ def render_guestbook_svg(entries: list) -> str:
   <text x="858" y="27" text-anchor="end" class="mono" font-size="11.5" font-weight="800" fill="#facc15">[CHARON'S FERRY · {count_label}]</text>
 
   <!-- Subtle River Pier Inscription -->
-  <text x="774" y="84" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#5eead4" opacity="0.85">NOTE PIER →</text>
+  <text x="774" y="122" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#5eead4" opacity="0.85">NOTE PIER →</text>
 
   <!-- Delivered Visitor Notes from guestbook.json -->
 {chr(10).join(note_rows)}
 
   <!-- Bottom Manifest Status Whisper -->
-  <text x="850" y="287" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#ca8a04">✦ FARE: 1 OBOL — CLICK BELOW TO FERRY YOUR NOTE ACROSS THE STYX ✦</text>
+  <text x="850" y="325" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#ca8a04">✦ FARE: 1 OBOL — CLICK BELOW TO FERRY YOUR NOTE ACROSS THE STYX ✦</text>
 </svg>
 '''
 
@@ -503,7 +786,7 @@ def main():
         f.write(render_guestbook_svg(entries))
 
     update_readme(entries)
-    print(f"Synced Charon guestbook SVG ({len(entries)} entries).")
+    print(f"Synced HD Charon guestbook SVG ({len(entries)} entries).")
 
 
 if __name__ == "__main__":
