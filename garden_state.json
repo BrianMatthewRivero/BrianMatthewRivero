@@ -6,14 +6,14 @@
     "timezone": "Asia/Manila"
   },
   "weather": {
-    "condition": "clear",
+    "condition": "cloudy",
     "prev_condition": "clear",
     "time_of_day": "day",
-    "temp_c": 28,
-    "wind_kmh": 9,
-    "humidity": 74,
+    "temp_c": 30,
+    "wind_kmh": 19,
+    "humidity": 58,
     "holiday": "christmas",
-    "updated_pht": "08:27 PHT"
+    "updated_pht": "11:33 PHT"
   },
   "garden": {
     "last_gardener": "pinakro",
