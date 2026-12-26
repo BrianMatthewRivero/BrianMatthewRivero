@@ -147,14 +147,138 @@ FLAME_GRID = [
 
 
 def build_hanging_vines() -> str:
-    """Draws lush multi-tone overgrowing pixel jungle vines draped from the temple lintel & pillars."""
-    vines = ['    <!-- Overgrowing Pixel Jungle Vines & Golden Temple Blossoms -->']
+    """Draws lush multi-tone overgrowing pixel jungle vines wrapping the entire outer temple border,
+    corners, central pillar, lintel, and sanctuary archway with golden & coral temple blossoms."""
+    vines = ['    <!-- Overgrowing Pixel Jungle Vines Wrapping Outer Borders & Temple Ruins -->']
+
+    # Helper for crisp 3-tone pixel leaf clusters
+    def leaf_cluster(x: int, y: int, flip: int = 1, blossom: str | None = None):
+        out = [
+            f'    <rect x="{x}" y="{y}" width="5" height="3" fill="#15803d" />',
+            f'    <rect x="{x + (1 if flip > 0 else -1)}" y="{y - 1}" width="4" height="3" fill="#22c55e" />',
+            f'    <rect x="{x + (2 if flip > 0 else 0)}" y="{y - 1}" width="2" height="2" fill="#86efac" />',
+        ]
+        if blossom:
+            out.append(f'    <rect x="{x + (3 if flip > 0 else -2)}" y="{y + 1}" width="3" height="3" fill="{blossom}" />')
+            out.append(f'    <rect x="{x + (4 if flip > 0 else -1)}" y="{y + 1}" width="1" height="1" fill="#fefce8" />')
+        return out
+
+    # 1. TOP OUTER BORDER CREEPING VINES (wrapping y=0..10, cleanly above title text y=15..28)
+    top_runs = [
+        (10, 148), (186, 336), (390, 560), (610, 742), (776, 868),
+    ]
+    for x0, x1 in top_runs:
+        for idx, x in enumerate(range(x0, x1, 6)):
+            vy = 1 + (idx % 3)
+            vines.append(f'    <rect x="{x}" y="{vy}" width="7" height="3" fill="#166534" />')
+            vines.append(f'    <rect x="{x + 1}" y="{vy}" width="4" height="2" fill="#22c55e" />')
+            if idx % 3 == 0:
+                # Overhanging leaf dipping gently onto upper bezel
+                vines.append(f'    <rect x="{x + 1}" y="{vy + 3}" width="5" height="3" fill="#15803d" />')
+                vines.append(f'    <rect x="{x + 2}" y="{vy + 3}" width="3" height="2" fill="#4ade80" />')
+            if idx % 5 == 2:
+                vines.append(f'    <rect x="{x + 2}" y="{vy + 4}" width="3" height="3" fill="#22c55e" />')
+            if idx % 9 == 4:
+                vines.append(f'    <rect x="{x + 2}" y="{vy + 2}" width="3" height="3" fill="#facc15" />')
+                vines.append(f'    <rect x="{x + 3}" y="{vy + 2}" width="1" height="1" fill="#fefce8" />')
+
+    # 2. BOTTOM OUTER BORDER CREEPING VINES & MOSS (wrapping y=254..271)
+    bottom_runs = [
+        (10, 224), (248, 434), (446, 650), (674, 868),
+    ]
+    for x0, x1 in bottom_runs:
+        for idx, x in enumerate(range(x0, x1, 6)):
+            vy = 266 - (idx % 3)
+            vines.append(f'    <rect x="{x}" y="{vy}" width="7" height="3" fill="#166534" />')
+            vines.append(f'    <rect x="{x + 1}" y="{vy - 1}" width="5" height="2" fill="#22c55e" />')
+            if idx % 3 == 1:
+                # Lush upward creeping leaf tuft
+                vines.append(f'    <rect x="{x}" y="{vy - 4}" width="6" height="4" fill="#15803d" />')
+                vines.append(f'    <rect x="{x + 1}" y="{vy - 5}" width="4" height="3" fill="#22c55e" />')
+                vines.append(f'    <rect x="{x + 2}" y="{vy - 5}" width="2" height="2" fill="#86efac" />')
+            if idx % 8 == 3:
+                blossom_col = "#facc15" if (x % 2 == 0) else "#fb7185"
+                vines.append(f'    <rect x="{x + 2}" y="{vy - 4}" width="3" height="3" fill="{blossom_col}" />')
+                vines.append(f'    <rect x="{x + 3}" y="{vy - 4}" width="1" height="1" fill="#fefce8" />')
+
+    # 3. LEFT VERTICAL OUTER BORDER COILING VINES (x=0..18, y=6..266)
+    for idx, y in enumerate(range(8, 264, 6)):
+        vx = 1 + (2 if (idx % 4 in (1, 2)) else 0)
+        vines.append(f'    <rect x="{vx}" y="{y}" width="4" height="7" fill="#166534" />')
+        vines.append(f'    <rect x="{vx + 1}" y="{y + 1}" width="2" height="4" fill="#22c55e" />')
+        # Skip inward leaf protrusion right beside the red traffic light (y=12..30)
+        if y >= 36 or y <= 10:
+            if idx % 2 == 0:
+                blossom = "#facc15" if idx % 10 == 6 else ("#fb7185" if idx % 14 == 12 else None)
+                vines.extend(leaf_cluster(vx + 4, y + 1, flip=1, blossom=blossom))
+            if idx % 4 == 3 and y >= 48:
+                # Reaching tendril inward toward temple stone
+                vines.append(f'    <rect x="{vx + 5}" y="{y + 2}" width="6" height="2" fill="#15803d" />')
+                vines.append(f'    <rect x="{vx + 9}" y="{y}" width="5" height="3" fill="#22c55e" />')
+                vines.append(f'    <rect x="{vx + 11}" y="{y}" width="2" height="2" fill="#86efac" />')
+
+    # 4. RIGHT VERTICAL OUTER BORDER COILING VINES (x=860..879, y=6..266)
+    for idx, y in enumerate(range(8, 264, 6)):
+        vx = 875 - (2 if (idx % 4 in (1, 2)) else 0)
+        vines.append(f'    <rect x="{vx}" y="{y}" width="4" height="7" fill="#166534" />')
+        vines.append(f'    <rect x="{vx + 1}" y="{y + 1}" width="2" height="4" fill="#22c55e" />')
+        # Keep clear of timestamp text on title bar (y=14..32)
+        if y >= 36 or y <= 10:
+            if idx % 2 == 1:
+                blossom = "#facc15" if idx % 10 == 5 else ("#fb7185" if idx % 14 == 11 else None)
+                vines.extend(leaf_cluster(vx - 5, y + 1, flip=-1, blossom=blossom))
+            if idx % 4 == 0 and y >= 48:
+                vines.append(f'    <rect x="{vx - 7}" y="{y + 2}" width="6" height="2" fill="#15803d" />')
+                vines.append(f'    <rect x="{vx - 10}" y="{y}" width="5" height="3" fill="#22c55e" />')
+                vines.append(f'    <rect x="{vx - 9}" y="{y}" width="2" height="2" fill="#86efac" />')
+
+    # 5. LUSH OVERGROWN CORNER FOLIAGE BURSTS (all 4 outer corners)
+    corners = [
+        # Top-left corner
+        (2, 2, 10, 6), (4, 6, 8, 5), (10, 2, 12, 4),
+        # Top-right corner
+        (868, 2, 10, 6), (868, 6, 8, 5), (858, 2, 12, 4),
+        # Bottom-left corner
+        (2, 262, 14, 8), (6, 256, 12, 7), (14, 260, 10, 8),
+        # Bottom-right corner
+        (864, 262, 14, 8), (862, 256, 12, 7), (856, 260, 10, 8),
+    ]
+    for cx, cy, cw, ch in corners:
+        vines.append(f'    <rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" fill="#15803d" />')
+        vines.append(f'    <rect x="{cx + 2}" y="{cy + 1}" width="{max(2, cw - 4)}" height="{max(2, ch - 3)}" fill="#22c55e" />')
+        vines.append(f'    <rect x="{cx + 3}" y="{cy + 1}" width="{max(2, cw // 3)}" height="2" fill="#86efac" />')
+    # Corner golden temple blossoms
+    for bx, by in [(8, 7), (868, 7), (11, 260), (865, 260)]:
+        vines.append(f'    <rect x="{bx}" y="{by}" width="4" height="4" fill="#facc15" />')
+        vines.append(f'    <rect x="{bx + 1}" y="{by + 1}" width="2" height="2" fill="#fefce8" />')
+
+    # 6. HORIZONTAL LINTEL OVERGROWTH (y=36..41)
+    for lx in [12, 46, 108, 198, 294, 412, 434, 514, 570, 668, 732, 816, 852]:
+        vines.append(f'    <rect x="{lx}" y="36" width="14" height="4" fill="#15803d" />')
+        vines.append(f'    <rect x="{lx + 2}" y="35" width="9" height="3" fill="#22c55e" />')
+        vines.append(f'    <rect x="{lx + 4}" y="35" width="4" height="2" fill="#86efac" />')
+
+    # 7. FULL-HEIGHT COILING VINE WRAPPING CENTRAL STONE PILLAR (x=435..445, y=44..256)
+    for idx, py in enumerate(range(46, 254, 8)):
+        px = 434 + ((idx * 3) % 9)
+        vines.append(f'    <rect x="{px}" y="{py}" width="4" height="8" fill="#15803d" />')
+        vines.append(f'    <rect x="{px + 1}" y="{py + 1}" width="2" height="5" fill="#22c55e" />')
+        if idx % 2 == 0:
+            vines.append(f'    <rect x="{px - 4}" y="{py + 2}" width="5" height="3" fill="#22c55e" />')
+            vines.append(f'    <rect x="{px - 3}" y="{py + 1}" width="2" height="2" fill="#86efac" />')
+        else:
+            vines.append(f'    <rect x="{px + 3}" y="{py + 2}" width="5" height="3" fill="#22c55e" />')
+            vines.append(f'    <rect x="{px + 5}" y="{py + 1}" width="2" height="2" fill="#86efac" />')
+        if idx in (7, 17):
+            vines.append(f'    <rect x="{px + 1}" y="{py + 3}" width="3" height="3" fill="#facc15" />')
+
+    # 8. HANGING SWAYING INTERIOR VINE STRANDS (draping from lintel & sanctuary arch)
     # (x, length_steps, sway_cls)
     strands = [
-        (14, 9, "vineA"), (32, 5, "vineB"), (116, 4, "vineA"),
-        (216, 5, "vineB"), (316, 4, "vineA"), (436, 13, "vineB"),
-        (444, 8, "vineA"), (572, 3, "vineB"), (684, 4, "vineA"),
-        (736, 10, "vineB"), (854, 12, "vineA"),
+        (18, 12, "vineA"), (34, 5, "vineB"), (118, 5, "vineA"),
+        (218, 6, "vineB"), (318, 5, "vineA"), (426, 11, "vineB"),
+        (446, 9, "vineA"), (572, 4, "vineB"), (684, 5, "vineA"),
+        (735, 13, "vineB"), (744, 7, "vineA"), (854, 15, "vineA"),
     ]
     for vx, steps, cls in strands:
         vines.append(f'    <g class="{cls}">')
@@ -162,24 +286,23 @@ def build_hanging_vines() -> str:
             vy = 39 + s * 6
             dx = 2 if (s % 2 == 1) else 0
             vines.append(f'      <rect x="{vx + dx}" y="{vy}" width="3" height="6" fill="#15803d" />')
-            # Alternating emerald pixel leaves
             if s % 2 == 0:
                 vines.append(f'      <rect x="{vx + dx - 4}" y="{vy + 2}" width="4" height="3" fill="#22c55e" />')
                 vines.append(f'      <rect x="{vx + dx - 3}" y="{vy + 1}" width="2" height="2" fill="#86efac" />')
             else:
                 vines.append(f'      <rect x="{vx + dx + 3}" y="{vy + 2}" width="4" height="3" fill="#22c55e" />')
                 vines.append(f'      <rect x="{vx + dx + 4}" y="{vy + 1}" width="2" height="2" fill="#86efac" />')
-            # Tiny golden temple blossom on select vines
             if s == steps - 1 and steps >= 5:
                 vines.append(f'      <rect x="{vx + dx}" y="{vy + 5}" width="4" height="4" fill="#facc15" />')
                 vines.append(f'      <rect x="{vx + dx + 1}" y="{vy + 6}" width="2" height="2" fill="#fef08a" />')
         vines.append('    </g>')
 
-    # Creeping floor moss & vines along bottom temple flagstones
-    for mx in [18, 62, 148, 260, 382, 434, 492, 628, 740, 824]:
-        vines.append(f'    <rect x="{mx}" y="256" width="12" height="4" fill="#15803d" />')
-        vines.append(f'    <rect x="{mx + 2}" y="254" width="6" height="3" fill="#22c55e" />')
-        vines.append(f'    <rect x="{mx + 4}" y="252" width="3" height="2" fill="#86efac" />')
+    # 9. CREEPING TEMPLE FLOOR MOSS MOUNDS (along bottom flagstones y=252..260)
+    for mx in [24, 62, 114, 158, 214, 264, 326, 382, 432, 488, 552, 624, 688, 738, 822]:
+        vines.append(f'    <rect x="{mx}" y="256" width="14" height="4" fill="#15803d" />')
+        vines.append(f'    <rect x="{mx + 2}" y="254" width="8" height="3" fill="#22c55e" />')
+        vines.append(f'    <rect x="{mx + 4}" y="252" width="4" height="2" fill="#86efac" />')
+
     return "\n".join(vines)
 
 
