@@ -144,32 +144,11 @@
 
 ---
 
-### `> $ cat ~/.toolchain`
+### `> $ ./toolchain.sh --orbital`
 
-**Languages & Systems**
-
-![Kotlin](https://img.shields.io/badge/KOTLIN-0d1117?style=flat-square&logo=kotlin&logoColor=7F52FF&labelColor=161b22)
-![TypeScript](https://img.shields.io/badge/TYPESCRIPT-0d1117?style=flat-square&logo=typescript&logoColor=3178C6&labelColor=161b22)
-![Python](https://img.shields.io/badge/PYTHON-0d1117?style=flat-square&logo=python&logoColor=FACC15&labelColor=161b22)
-![Ruby](https://img.shields.io/badge/RUBY-0d1117?style=flat-square&logo=ruby&logoColor=CC342D&labelColor=161b22)
-![HTML5](https://img.shields.io/badge/HTML5-0d1117?style=flat-square&logo=html5&logoColor=E34F26&labelColor=161b22)
-
-**Frameworks, Desktop & Data**
-
-![React](https://img.shields.io/badge/REACT_19-0d1117?style=flat-square&logo=react&logoColor=61DAFB&labelColor=161b22)
-![Tauri](https://img.shields.io/badge/TAURI_V2-0d1117?style=flat-square&logo=tauri&logoColor=FFC131&labelColor=161b22)
-![FastAPI](https://img.shields.io/badge/FASTAPI-0d1117?style=flat-square&logo=fastapi&logoColor=009688&labelColor=161b22)
-![Ruby on Rails](https://img.shields.io/badge/RAILS_8-0d1117?style=flat-square&logo=rubyonrails&logoColor=D30001&labelColor=161b22)
-![DuckDB](https://img.shields.io/badge/DUCKDB-0d1117?style=flat-square&logo=duckdb&logoColor=FFF000&labelColor=161b22)
-![MySQL](https://img.shields.io/badge/MYSQL-0d1117?style=flat-square&logo=mysql&logoColor=4479A1&labelColor=161b22)
-![Docker](https://img.shields.io/badge/DOCKER-0d1117?style=flat-square&logo=docker&logoColor=2496ED&labelColor=161b22)
-![Android](https://img.shields.io/badge/ANDROID_/_CAMERA2-0d1117?style=flat-square&logo=android&logoColor=3DDC84&labelColor=161b22)
-
-**AI Agents & Co-pilots**
-
-![Antigravity](https://img.shields.io/badge/ANTIGRAVITY-0d1117?style=flat-square&color=0d1117&labelColor=161b22&label=%E2%96%B8)
-![Claude](https://img.shields.io/badge/CLAUDE-0d1117?style=flat-square&logo=claude&logoColor=D97757&labelColor=161b22)
-![AI Agents](https://img.shields.io/badge/%26_OTHER_AI_COPILOTS-0d1117?style=flat-square&color=0d1117&labelColor=161b22&label=%E2%96%B8)
+<p align="center">
+  <img src="./assets/toolchain.svg" alt="pinakro's Cosmic Space Toolchain — Kotlin, TypeScript, Python, Ruby, React 19, Tauri v2, FastAPI, Rails 8, DuckDB, MySQL, Docker, Android, Antigravity &amp; Claude" width="100%" />
+</p>
 
 ---
 
