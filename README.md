@@ -12,18 +12,9 @@
 
 ### `> $ neofetch --profile`
 
-```text
-           ███            pinakro@adnu
-          █▓▓█            ───────────────────────────────────────────────────────
-         █▒▒█             NAME      :: Brian Matthew Rivero (pinakro)
-        █░░▒█             ROLE      :: Computer Engineering Student
-       █░░▒▒█             SCHOOL    :: Ateneo de Naga University
-      █░░░▒▒█             SPECIMEN  :: Musa acuminata × balbisiana, ABB Group 🍌
-     █░░░▒▒▓█             FOCUS     :: On-device AI, Quant Terminals & Web Apps
-   ██░░░▒▒▓█              COPILOTS  :: Antigravity · Claude · & the AI crew
-  █▓░░░▒▒▓█               SHELL     :: bash / tmux / caffeine-powered
-   ███████                STATUS    :: [ONLINE] shipping ideas under Mt. Isarog
-```
+<p align="center">
+  <img src="./assets/neofetch.svg" alt="pinakro Medieval Mystical Banana Codex — Neofetch Profile" width="100%" />
+</p>
 
 ---
 
