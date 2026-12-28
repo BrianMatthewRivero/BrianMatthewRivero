@@ -2540,7 +2540,7 @@
 
   <!-- Title Bar Text -->
   <text x="86" y="26" class="mono" font-size="12.5" font-weight="700" fill="#d6d3d1">pinakro@adnu:~/ruins — ./telemetry.sh --lost-city</text>
-  <text x="858" y="26" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#facc15">Dec 28 · 16:55 PHT</text>
+  <text x="858" y="26" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#facc15">Dec 29 · 04:26 PHT</text>
 
   <!-- Relic Pedestal Values -->
   <text x="74" y="94" text-anchor="middle" class="mono" font-size="19" font-weight="800" fill="#fef08a">10</text>
