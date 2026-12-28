@@ -7,34 +7,34 @@
   },
   "weather": {
     "condition": "rain",
-    "prev_condition": "cloudy",
+    "prev_condition": "rain",
     "time_of_day": "day",
-    "temp_c": 30,
-    "wind_kmh": 4,
-    "humidity": 68,
+    "temp_c": 28,
+    "wind_kmh": 6,
+    "humidity": 81,
     "holiday": "christmas",
-    "updated_pht": "09:45 PHT"
+    "updated_pht": "16:55 PHT"
   },
   "garden": {
     "last_gardener": "pinakro",
     "last_watered_plant": "col_lab4",
-    "total_waters": 83
+    "total_waters": 87
   },
   "plants": {
     "framesight": {
-      "waters": 17,
+      "waters": 18,
       "max_waters": 20
     },
     "meridian": {
-      "waters": 19,
+      "waters": 20,
       "max_waters": 20
     },
     "vantageBase": {
-      "waters": 12,
+      "waters": 13,
       "max_waters": 20
     },
     "acousticmanifold": {
-      "waters": 15,
+      "waters": 16,
       "max_waters": 20
     },
     "col_lab4": {
