@@ -6,23 +6,23 @@
     "timezone": "Asia/Manila"
   },
   "weather": {
-    "condition": "clear",
-    "prev_condition": "rain",
-    "time_of_day": "night",
-    "temp_c": 25,
-    "wind_kmh": 3,
-    "humidity": 98,
+    "condition": "rain",
+    "prev_condition": "clear",
+    "time_of_day": "day",
+    "temp_c": 32,
+    "wind_kmh": 10,
+    "humidity": 63,
     "holiday": "christmas",
-    "updated_pht": "04:26 PHT"
+    "updated_pht": "12:03 PHT"
   },
   "garden": {
     "last_gardener": "pinakro",
     "last_watered_plant": "col_lab4",
-    "total_waters": 87
+    "total_waters": 90
   },
   "plants": {
     "framesight": {
-      "waters": 18,
+      "waters": 19,
       "max_waters": 20
     },
     "meridian": {
@@ -30,11 +30,11 @@
       "max_waters": 20
     },
     "vantageBase": {
-      "waters": 13,
+      "waters": 14,
       "max_waters": 20
     },
     "acousticmanifold": {
-      "waters": 16,
+      "waters": 17,
       "max_waters": 20
     },
     "col_lab4": {
