@@ -85,14 +85,14 @@
 
   <g shape-rendering="crispEdges">
     <!-- Holiday-synced outer pixel frame -->
-    <rect x="9" y="1" width="862" height="4" fill="#2ea043" />
-    <rect x="9" y="313" width="862" height="4" fill="#2ea043" />
-    <rect x="1" y="9" width="4" height="300" fill="#2ea043" />
-    <rect x="875" y="9" width="4" height="300" fill="#2ea043" />
-    <rect x="5" y="5" width="4" height="4" fill="#f85149" />
-    <rect x="871" y="5" width="4" height="4" fill="#f85149" />
-    <rect x="5" y="309" width="4" height="4" fill="#f85149" />
-    <rect x="871" y="309" width="4" height="4" fill="#f85149" />
+    <rect x="9" y="1" width="862" height="4" fill="#eab308" />
+    <rect x="9" y="313" width="862" height="4" fill="#eab308" />
+    <rect x="1" y="9" width="4" height="300" fill="#eab308" />
+    <rect x="875" y="9" width="4" height="300" fill="#eab308" />
+    <rect x="5" y="5" width="4" height="4" fill="#818cf8" />
+    <rect x="871" y="5" width="4" height="4" fill="#818cf8" />
+    <rect x="5" y="309" width="4" height="4" fill="#818cf8" />
+    <rect x="871" y="309" width="4" height="4" fill="#818cf8" />
 
     <!-- Title Bar -->
     <rect x="5" y="5" width="870" height="32" fill="#14090e" />

@@ -122,93 +122,16 @@
     </g>
 
     <!-- Holiday-Synced Courtyard Decorations (Pasko Parol / Lights / Snow) -->
-    <!-- Pasko Parol Star Lantern Suspended Beneath the Central Keep Entablature -->
-    <g shape-rendering="crispEdges" class="parolGlow">
-      <rect x="439" y="231" width="2" height="6" fill="#facc15" />
-      <rect x="439" y="236" width="2" height="2" fill="#1a0b05" />
-      <rect x="437" y="238" width="2" height="2" fill="#1a0b05" />
-      <rect x="439" y="238" width="2" height="2" fill="#facc15" />
-      <rect x="441" y="238" width="2" height="2" fill="#1a0b05" />
-      <rect x="435" y="240" width="2" height="2" fill="#1a0b05" />
-      <rect x="437" y="240" width="2" height="2" fill="#facc15" />
-      <rect x="439" y="240" width="2" height="2" fill="#fefce8" />
-      <rect x="441" y="240" width="2" height="2" fill="#facc15" />
-      <rect x="443" y="240" width="2" height="2" fill="#1a0b05" />
-      <rect x="429" y="242" width="2" height="2" fill="#1a0b05" />
-      <rect x="431" y="242" width="2" height="2" fill="#1a0b05" />
-      <rect x="433" y="242" width="2" height="2" fill="#1a0b05" />
-      <rect x="435" y="242" width="2" height="2" fill="#fefce8" />
-      <rect x="437" y="242" width="2" height="2" fill="#f43f5e" />
-      <rect x="439" y="242" width="2" height="2" fill="#facc15" />
-      <rect x="441" y="242" width="2" height="2" fill="#f43f5e" />
-      <rect x="443" y="242" width="2" height="2" fill="#fefce8" />
-      <rect x="445" y="242" width="2" height="2" fill="#1a0b05" />
-      <rect x="447" y="242" width="2" height="2" fill="#1a0b05" />
-      <rect x="449" y="242" width="2" height="2" fill="#1a0b05" />
-      <rect x="431" y="244" width="2" height="2" fill="#1a0b05" />
-      <rect x="433" y="244" width="2" height="2" fill="#4ade80" />
-      <rect x="435" y="244" width="2" height="2" fill="#facc15" />
-      <rect x="437" y="244" width="2" height="2" fill="#fefce8" />
-      <rect x="439" y="244" width="2" height="2" fill="#fefce8" />
-      <rect x="441" y="244" width="2" height="2" fill="#fefce8" />
-      <rect x="443" y="244" width="2" height="2" fill="#facc15" />
-      <rect x="445" y="244" width="2" height="2" fill="#4ade80" />
-      <rect x="447" y="244" width="2" height="2" fill="#1a0b05" />
-      <rect x="433" y="246" width="2" height="2" fill="#1a0b05" />
-      <rect x="435" y="246" width="2" height="2" fill="#38bdf8" />
-      <rect x="437" y="246" width="2" height="2" fill="#fefce8" />
-      <rect x="439" y="246" width="2" height="2" fill="#fefce8" />
-      <rect x="441" y="246" width="2" height="2" fill="#fefce8" />
-      <rect x="443" y="246" width="2" height="2" fill="#38bdf8" />
-      <rect x="433" y="248" width="2" height="2" fill="#1a0b05" />
-      <rect x="435" y="248" width="2" height="2" fill="#4ade80" />
-      <rect x="437" y="248" width="2" height="2" fill="#facc15" />
-      <rect x="439" y="248" width="2" height="2" fill="#fefce8" />
-      <rect x="441" y="248" width="2" height="2" fill="#facc15" />
-      <rect x="443" y="248" width="2" height="2" fill="#4ade80" />
-      <rect x="431" y="250" width="2" height="2" fill="#1a0b05" />
-      <rect x="433" y="250" width="2" height="2" fill="#f43f5e" />
-      <rect x="435" y="250" width="2" height="2" fill="#facc15" />
-      <rect x="437" y="250" width="2" height="2" fill="#1a0b05" />
-      <rect x="441" y="250" width="2" height="2" fill="#1a0b05" />
-      <rect x="443" y="250" width="2" height="2" fill="#facc15" />
-      <rect x="445" y="250" width="2" height="2" fill="#f43f5e" />
-      <rect x="447" y="250" width="2" height="2" fill="#1a0b05" />
-      <rect x="431" y="252" width="2" height="2" fill="#1a0b05" />
-      <rect x="433" y="252" width="2" height="2" fill="#1a0b05" />
-      <rect x="435" y="252" width="2" height="2" fill="#1a0b05" />
-      <rect x="443" y="252" width="2" height="2" fill="#1a0b05" />
-      <rect x="445" y="252" width="2" height="2" fill="#1a0b05" />
-      <rect x="447" y="252" width="2" height="2" fill="#1a0b05" />
-      <rect x="433" y="254" width="2" height="2" fill="#f43f5e" />
-      <rect x="445" y="254" width="2" height="2" fill="#f43f5e" />
-      <rect x="433" y="256" width="2" height="2" fill="#facc15" />
-      <rect x="445" y="256" width="2" height="2" fill="#facc15" />
+    <!-- New Year Golden Starburst Sparks Over Castle Sky -->
+    <g shape-rendering="crispEdges" class="tw1" fill="#fef08a">
+      <rect x="382" y="72" width="4" height="4" /><rect x="372" y="72" width="4" height="4" />
+      <rect x="392" y="72" width="4" height="4" /><rect x="382" y="62" width="4" height="4" />
+      <rect x="382" y="82" width="4" height="4" />
     </g>
-    <!-- Festive Twinkling Battlement Fairy Lights -->
-    <g shape-rendering="crispEdges" class="tw1">
-      <rect x="308" y="232" width="4" height="4" fill="#f43f5e" />
-      <rect x="326" y="232" width="4" height="4" fill="#facc15" />
-      <rect x="344" y="232" width="4" height="4" fill="#4ade80" />
-      <rect x="362" y="232" width="4" height="4" fill="#38bdf8" />
-      <rect x="380" y="232" width="4" height="4" fill="#f43f5e" />
-      <rect x="398" y="232" width="4" height="4" fill="#facc15" />
-      <rect x="416" y="232" width="4" height="4" fill="#4ade80" />
-      <rect x="434" y="232" width="4" height="4" fill="#38bdf8" />
-      <rect x="452" y="232" width="4" height="4" fill="#f43f5e" />
-      <rect x="470" y="232" width="4" height="4" fill="#facc15" />
-      <rect x="488" y="232" width="4" height="4" fill="#4ade80" />
-      <rect x="506" y="232" width="4" height="4" fill="#38bdf8" />
-      <rect x="524" y="232" width="4" height="4" fill="#f43f5e" />
-      <rect x="542" y="232" width="4" height="4" fill="#facc15" />
-      <rect x="560" y="232" width="4" height="4" fill="#4ade80" />
-    </g>
-    <!-- Soft Drifting Starlight Snowflakes in the Sunlit Courtyard -->
-    <g shape-rendering="crispEdges" class="snowFall" fill="#ffffff" fill-opacity="0.72">
-      <rect x="128" y="88" width="3" height="3" /><rect x="242" y="132" width="2" height="2" />
-      <rect x="356" y="74" width="3" height="3" /><rect x="524" y="82" width="2" height="2" />
-      <rect x="644" y="118" width="3" height="3" /><rect x="752" y="96" width="2" height="2" />
-      <rect x="392" y="186" width="2" height="2" /><rect x="496" y="204" width="3" height="3" />
+    <g shape-rendering="crispEdges" class="tw2" fill="#38bdf8">
+      <rect x="502" y="68" width="4" height="4" /><rect x="492" y="68" width="4" height="4" />
+      <rect x="512" y="68" width="4" height="4" /><rect x="502" y="58" width="4" height="4" />
+      <rect x="502" y="78" width="4" height="4" />
     </g>
 
     <!-- Armored Sir Saba Banana Knight Standing Guard at the Sunlit Castle Steps -->
@@ -283,13 +206,13 @@
     <rect x="1" y="1" width="7" height="514" fill="#111624" />
     <rect x="872" y="1" width="7" height="514" fill="#111624" />
     <rect x="12" y="2" width="856" height="2" fill="#ca8a04" />
-    <rect x="12" y="5" width="856" height="2" fill="#2ea043" fill-opacity="0.85" />
+    <rect x="12" y="5" width="856" height="2" fill="#eab308" fill-opacity="0.85" />
     <rect x="12" y="512" width="856" height="2" fill="#ca8a04" />
-    <rect x="12" y="509" width="856" height="2" fill="#2ea043" fill-opacity="0.85" />
+    <rect x="12" y="509" width="856" height="2" fill="#eab308" fill-opacity="0.85" />
     <rect x="2" y="12" width="2" height="492" fill="#ca8a04" />
-    <rect x="5" y="12" width="2" height="492" fill="#2ea043" fill-opacity="0.85" />
+    <rect x="5" y="12" width="2" height="492" fill="#eab308" fill-opacity="0.85" />
     <rect x="876" y="12" width="2" height="492" fill="#ca8a04" />
-    <rect x="873" y="12" width="2" height="492" fill="#2ea043" fill-opacity="0.85" />
+    <rect x="873" y="12" width="2" height="492" fill="#eab308" fill-opacity="0.85" />
     <rect x="56" y="2" width="12" height="2" fill="#facc15" />
     <rect x="61" y="1" width="2" height="4" fill="#fef08a" />
     <rect x="56" y="512" width="12" height="2" fill="#facc15" />
@@ -345,28 +268,28 @@
     <rect x="1" y="1" width="12" height="12" fill="#0b0e18" />
     <rect x="2" y="2" width="10" height="10" fill="#ca8a04" />
     <rect x="3" y="3" width="8" height="8" fill="#facc15" />
-    <rect x="5" y="5" width="4" height="4" fill="#f85149" />
+    <rect x="5" y="5" width="4" height="4" fill="#818cf8" />
     <rect x="6" y="6" width="2" height="2" fill="#ffffff" />
     <rect x="867" y="1" width="12" height="12" fill="#0b0e18" />
     <rect x="868" y="2" width="10" height="10" fill="#ca8a04" />
     <rect x="869" y="3" width="8" height="8" fill="#facc15" />
-    <rect x="871" y="5" width="4" height="4" fill="#f85149" />
+    <rect x="871" y="5" width="4" height="4" fill="#818cf8" />
     <rect x="872" y="6" width="2" height="2" fill="#ffffff" />
     <rect x="1" y="503" width="12" height="12" fill="#0b0e18" />
     <rect x="2" y="504" width="10" height="10" fill="#ca8a04" />
     <rect x="3" y="505" width="8" height="8" fill="#facc15" />
-    <rect x="5" y="507" width="4" height="4" fill="#f85149" />
+    <rect x="5" y="507" width="4" height="4" fill="#818cf8" />
     <rect x="6" y="508" width="2" height="2" fill="#ffffff" />
     <rect x="867" y="503" width="12" height="12" fill="#0b0e18" />
     <rect x="868" y="504" width="10" height="10" fill="#ca8a04" />
     <rect x="869" y="505" width="8" height="8" fill="#facc15" />
-    <rect x="871" y="507" width="4" height="4" fill="#f85149" />
+    <rect x="871" y="507" width="4" height="4" fill="#818cf8" />
     <rect x="872" y="508" width="2" height="2" fill="#ffffff" />
   </g>
 
   <!-- Title Bar Text -->
   <text x="86" y="28" class="mono" font-size="12.5" font-weight="700" fill="#dbeafe">pinakro@adnu:~/citadel — ./enter_realm.sh</text>
-  <text x="858" y="28" text-anchor="end" class="mono" font-size="11.5" font-weight="800" fill="#facc15">[PASKO 🎄]</text>
+  <text x="858" y="28" text-anchor="end" class="mono" font-size="11.5" font-weight="800" fill="#fef08a">[NEW YEAR 🎆]</text>
 
   <!-- Sir Saba Greeting Speech Text -->
   <text x="539" y="340" text-anchor="middle" class="mono greetingBubble" font-size="8.4" font-weight="800" fill="#fef08a">WELCOME, TRAVELER!</text>
