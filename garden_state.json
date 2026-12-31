@@ -8,12 +8,12 @@
   "weather": {
     "condition": "clear",
     "prev_condition": "clear",
-    "time_of_day": "night",
-    "temp_c": 24,
-    "wind_kmh": 2,
-    "humidity": 96,
+    "time_of_day": "day",
+    "temp_c": 28,
+    "wind_kmh": 5,
+    "humidity": 76,
     "holiday": "new_year",
-    "updated_pht": "02:47 PHT"
+    "updated_pht": "08:42 PHT"
   },
   "garden": {
     "last_gardener": "pinakro",
